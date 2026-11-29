@@ -106,12 +106,12 @@ def page(slug, title, h1, desc, lede, body, faqs, related, keywords, crumbs_name
 <div class="crumbs">{crumbs}</div>
 <h1>{h1}</h1>
 <p class="lede">{lede}</p>
-<p class="meta">更新：{DATE}・由 <a href="https://sectools.tw/" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護</p>
+<p class="meta">更新：{DATE}・由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護</p>
 {body}
 {'<h2>常見問題</h2>' + faq_html if faqs else ''}
 {'<h2>延伸閱讀</h2><div class="related">' + rel_html + '</div>' if related else ''}
 </main>
-<footer><div class="wrap"><p class="maker">停好停滿（Park Formosa）由 <a href="https://sectools.tw/" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護。</p><p>教學內容為一般駕駛技巧整理，不同車型、座椅位置和考場的參考點都不一樣，請以駕訓班教練指導和報考監理站公告為準。遊戲只能幫你熟悉步驟，不能取代實車練習。</p></div></footer>
+<footer><div class="wrap"><p class="maker">停好停滿（Park Formosa）由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護。</p><p>教學內容為一般駕駛技巧整理，不同車型、座椅位置和考場的參考點都不一樣，請以駕訓班教練指導和報考監理站公告為準。遊戲只能幫你熟悉步驟，不能取代實車練習。</p></div></footer>
 </body>
 </html>
 """
