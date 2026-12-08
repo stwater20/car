@@ -36,8 +36,8 @@ jobs:
               echo '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">'
               echo "<title>$3</title>"
               echo "<meta name=\"description\" content=\"$4\">"
-              echo "<link rel=\"canonical\" href=\"https://stwater20.github.io/car/$5\">"
-              echo '<meta property="og:image" content="https://stwater20.github.io/car/assets/nightmarket.jpg">'
+              echo "<link rel=\"canonical\" href=\"https://car.sectools.tw/$5\">"
+              echo '<meta property="og:image" content="https://car.sectools.tw/assets/nightmarket.jpg">'
               echo '<meta name="theme-color" content="#0b0c1c">'
               echo '<meta name="author" content="sectools.tw">'
               echo '<link rel="icon" href="../favicon.svg" type="image/svg+xml">'
@@ -49,6 +49,6 @@ jobs:
           }
           wrap index.html _site/play/index.html '開始停車｜停好停滿 Park Formosa' '高難度停車網頁遊戲：倒車入庫、路邊停車、曲線進退、夜市巷口、地下停車場、透天厝車庫，共 8 關。' 'play/'
           wrap drive.html _site/drive/index.html '花蓮公路行｜開放世界模式' '在瀏覽器裡開車環花蓮：花蓮市區、七星潭、清水斷崖、太魯閣。' 'drive/'
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
       - id: deployment
         uses: actions/deploy-pages@v4

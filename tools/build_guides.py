@@ -1,8 +1,8 @@
 # Generates site/guide/*, site/sitemap.xml and site/favicon.svg. Run: python3 tools/build_guides.py
 import json, os, html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-BASE = 'https://stwater20.github.io/car/'
-DATE = '2026-11-06'
+BASE = 'https://car.sectools.tw/'
+DATE = '2026-12-08'
 MAKER = {"@type": "Organization", "name": "sectools.tw", "url": "https://sectools.tw/"}
 
 CSS = """
