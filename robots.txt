@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://car.sectools.tw/sitemap.xml
