@@ -1,0 +1,43 @@
+/* Shared by the landing page and the driving guides. */
+:root {
+  --ink: #090b13;
+  --tint: #10121e;
+  --paper: #fffaf3;
+  --muted: #b6b9ca;
+  --go: #3df49c;
+  --line: #ffffff29;
+  --sky: #3fe0ff;
+  --warn: #ffc23a;
+  --display: "Avenir Next Condensed", Impact, "Arial Narrow", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; color: var(--paper); background: var(--ink); font: 16px/1.7 "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+::selection { background: var(--go); color: var(--ink) }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px }
+.top { background: #090b13fa; border-bottom: 1px solid var(--line) }
+.top .wrap { display: flex; align-items: center; justify-content: space-between }
+.brand { display: inline-flex; align-items: center; gap: 7px; font: italic 950 20px/.84 var(--display); letter-spacing: -.03em; color: white; text-decoration: none }
+.brand img { width: 47px; height: auto }
+.brand span { transform: skewX(-6deg) }
+.links { display: flex; align-items: stretch; gap: clamp(24px, 3vw, 48px) }
+.links a { position: relative; display: flex; align-items: center; font-weight: 700; font-size: 16px; text-decoration: none; color: #d2d4e0 }
+.links a:hover, .links a[aria-current] { color: var(--go) }
+h2 { display: flex; align-items: center; gap: 15px; font-size: clamp(26px, 2.2vw, 34px); font-weight: 900; line-height: 1.35; letter-spacing: .01em; -webkit-text-stroke: .6px }
+h2::before {
+  content: "";
+  flex: none;
+  width: .18em;
+  height: .8em;
+  background: var(--go);
+  box-shadow: .29em 0 #3df49c66;
+  transform: skewX(-21deg);
+  margin: 0 .28em 0 .14em;
+}
+h2 small { font: italic 850 .52em/1 var(--display); letter-spacing: .08em; color: #969db5; -webkit-text-stroke: 0; margin-top: .35em }
+@media (max-width: 760px) {
+  .brand { font-size: 16px; gap: 4px }
+  .brand img { width: 38px }
+  h2 { gap: 11px; font-size: 24px }
+}

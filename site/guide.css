@@ -1,0 +1,64 @@
+html { scroll-padding-top: 20px }
+body { font-size: 17px; line-height: 1.85 }
+a { color: var(--go); text-underline-offset: .25em }
+.wrap { width: min(89%, 780px); margin: 0 auto }
+.top .wrap { width: min(87%, 1440px); height: 72px }
+.links a:last-child { padding: 6px 22px; background: var(--go); color: var(--ink); transform: skewX(-9deg) }
+.links a:last-child:hover { background: #9affc9 }
+.crumbs { font-size: 15px; margin: 28px 0 18px; color: var(--muted) }
+.crumbs a { color: var(--muted) }
+h1 { font-size: clamp(29px, 4vw, 43px); line-height: 1.35; margin: 0; font-weight: 900; text-wrap: balance }
+.lede { font-size: 18px; color: var(--muted); margin: 16px 0 8px }
+.meta, figcaption { font-size: 14px; color: var(--muted); margin: 10px 0 0 }
+h2 { font-size: clamp(23px, 3.6vw, 28px); margin: 40px 0 14px }
+ol.steps { list-style: none; padding: 0; margin: 14px 0; counter-reset: step }
+ol.steps li { counter-increment: step; position: relative; padding: 14px 0 14px 48px; border-top: 1px solid var(--line) }
+ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 14px; width: 32px; height: 32px; transform: skewX(-10deg); background: var(--go); color: var(--ink); font: 800 18px/32px system-ui,sans-serif; text-align: center }
+ul { padding-left: 1.2em }
+li { margin: 4px 0 }
+.callout { border-left: 4px solid #ffcb1d; background: #ffc23a0c; padding: 14px 18px; margin: 18px 0; font-size: 16px }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 }
+.btn, .demo button { display: inline-flex; align-items: center; font: inherit; font-weight: 800; text-decoration: none; padding: 10px 20px; background: var(--go); color: var(--ink); transform: skewX(-8deg); border: 0; cursor: pointer }
+.btn.ghost { background: var(--tint); color: var(--go) }
+.btn:hover, .demo button:hover { background: #9affc9; color: var(--ink) }
+figure { margin: 24px 0; background: var(--tint); padding: 16px; border: 1px solid var(--line) }
+figure svg { width: 100%; height: auto; display: block; border-radius: 2px }
+.demo:not([hidden]) { display: flex; align-items: center; margin-top: 14px; gap: 16px }
+.demo button { flex: none; font-size: 16px; padding: 8px 16px }
+.demo input { flex: 1; min-width: 0; height: 36px; cursor: pointer; accent-color: var(--go) }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); margin: 14px 0; border-radius: 2px }
+table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 16px }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top }
+thead th { background: var(--tint); font-size: 15px; color: var(--muted) }
+td.pts { font-weight: 900; color: #ff91b1; white-space: nowrap }
+details { border-top: 1px solid var(--line); padding: 14px 0 }
+details:last-of-type { border-bottom: 1px solid var(--line) }
+summary { cursor: pointer; font-weight: 800; font-size: 18px }
+details[open] summary { color: var(--go) }
+details p { margin: 8px 0 0; color: var(--muted) }
+.related { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 24px 0 }
+.related a { display: block; padding: 18px; border: 1px solid var(--line); background: var(--tint); text-decoration: none; color: var(--paper); font-weight: 800; line-height: 1.5 }
+.related a span { display: block; font-weight: 500; font-size: 15px; color: var(--muted); margin-top: 8px }
+.related a:hover { border-color: var(--go); color: var(--go) }
+footer { margin-top: 56px; background: #05060b; padding-block: 26px calc(env(safe-area-inset-bottom,0px) + 30px); font-size: 15px; color: #c5d0e3 }
+footer a { color: white }
+@media (max-width: 760px) {
+  .top .wrap { height: 60px; width: 89% }
+  .links a:not(:last-child) { display: none }
+  .links a:last-child { padding: 6px 14px; font-size: 15px }
+  .related { grid-template-columns: 1fr }
+  figure { margin-inline: -8px; padding: 10px }
+}
+
+.missions { list-style: none; padding: 0 }
+.missions a { display: grid; grid-template-columns: 31% 1fr; gap: 20px; text-decoration: none; padding: 20px 0; border-top: 1px solid var(--line); color: var(--paper) }
+.missions img { width: 100%; height: auto; clip-path: polygon(0 0,93% 0,100% 12%,100% 100%,0 100%) }
+.missions h3 { margin: 0; line-height: 1.5; font-size: 21px }
+.missions b { font-size: 16px; color: var(--warn) }
+.missions p { margin: 6px 0 0; font-size: 16px; color: var(--muted) }
+.missions span { float: right; font-size: 16px; color: var(--go) }
+.missions a:hover h3 { color: var(--go) }
+@media(max-width:600px) {
+  .missions a { grid-template-columns: 1fr; gap: 12px }
+  .missions img { aspect-ratio: 2.5; object-fit: cover }
+}

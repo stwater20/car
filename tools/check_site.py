@@ -1,0 +1,99 @@
+"""Check public HTML, links, game deep links and sitemap before deploying."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+from build_site import ORIGIN, SITE
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.ids, self.links, self.graph, self.canonicals = set(), [], [], []
+        self.meta = {}
+        self.title = ''
+        self.headings = self.titles = 0
+        self.in_head = self.in_title = self.in_graph = False
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        assert len(attrs) == len(dict(attrs)), ('Repeated HTML attribute', tag, attrs)
+        attrs = dict(attrs)
+        if tag == 'head':
+            self.in_head = True
+        if tag == 'h1':
+            self.headings += 1
+        if self.in_head and tag == 'title':
+            self.titles += 1
+            self.in_title = True
+        if tag == 'meta' and self.in_head:
+            self.meta[attrs.get('property') or attrs.get('name')] = attrs.get('content', '')
+        if tag == 'link' and attrs.get('rel') == 'canonical' and self.in_head:
+            self.canonicals.append(attrs['href'])
+        if tag == 'script' and attrs.get('type') == 'application/ld+json':
+            self.in_graph = True
+        if 'id' in attrs:
+            assert attrs['id'] not in self.ids, ('Duplicate id', attrs['id'])
+            self.ids.add(attrs['id'])
+        if tag == 'img':
+            assert 'alt' in attrs, attrs
+        self.links.extend(attrs[key] for key in ('href', 'src') if attrs.get(key))
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        if self.in_graph:
+            self.graph.append(json.loads(data))
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+        elif tag == 'head':
+            self.in_head = False
+        elif tag == 'script':
+            self.in_graph = False
+
+
+def check():
+    urls = [el.text for el in ElementTree.parse(SITE / 'sitemap.xml').iterfind('.//{*}loc')]
+    assert len(urls) == len(set(urls)), 'Duplicate sitemap entries'
+    assert f'Sitemap: {ORIGIN}sitemap.xml' in (SITE / 'robots.txt').read_text()
+    pages = {ORIGIN + path.relative_to(SITE).as_posix()[:-len('index.html')]: Page(path.read_text())
+             for path in SITE.rglob('index.html')}
+    assert set(pages) == set(urls), set(pages) ^ set(urls)
+    game = (SITE / 'play/index.html').read_text()
+    levels = json.loads(game.split('id="contracts">', 1)[1].split('</script>', 1)[0])
+    exam = game.split('const EXAM = [', 1)[1].split('// ---------- exam flow')[0]
+    stations = re.findall(r"id: '([a-z]+)'", exam)
+    assert len(levels) == 12 and len(stations) == 8
+    for level in levels:
+        assert f"id: '{level}'" in game and (SITE / f'assets/stages/{level}.webp').is_file(), level
+    actions = {'exam', 'levels', 'garage'} | {'lv-' + k for k in levels} | {'exam-' + k for k in stations}
+    for url, page in pages.items():
+        assert page.canonicals == [url] and page.meta.get('og:url') == url, url
+        assert page.headings == page.titles == 1 and page.title.strip(), url
+        assert all(obj.get('@context') == 'https://schema.org' for obj in page.graph) and page.graph, url
+        for key in ['description', 'og:title', 'og:description', 'og:image', 'og:image:alt', 'twitter:image']:
+            assert page.meta.get(key, '').strip(), (url, key)
+        for link in page.links + [page.meta['og:image'], page.meta['twitter:image']]:
+            u = urlsplit(urljoin(url, link))
+            if u.netloc != urlsplit(ORIGIN).netloc:
+                continue
+            target = ORIGIN + u.path.lstrip('/')
+            if target in pages:
+                if u.fragment:
+                    options = actions if target == ORIGIN + 'play/' else pages[target].ids
+                    assert u.fragment in options, (url, link)
+            else:
+                assert (SITE / u.path.lstrip('/')).is_file(), (url, link)
+    for field in [lambda p: p.title, lambda p: p.meta['description']]:
+        assert len({field(page) for page in pages.values()}) == len(pages), 'Duplicate title or description'
+    print(f'Checked {len(pages)} pages, {sum(len(p.links) for p in pages.values())} references and sitemap.')
+
+
+if __name__ == '__main__':
+    check()

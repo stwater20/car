@@ -1,80 +1,49 @@
-# Generates site/guide/*, site/sitemap.xml and site/favicon.svg. Run: python3 tools/build_guides.py
+# Generates site/guide/*, site/sitemap.xml. Run: python3 tools/build_guides.py
 import json, os, html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 BASE = 'https://car.sectools.tw/'
-DATE = '2026-12-08'
+PUBLISHED = '2026-12-08'
+DATE = '2026-12-16'
+COVERS = {
+    'reverse-parking': ('reverse-bay', '俯視駕訓班倒車入庫的綠色車格與黃線'),
+    'parallel-parking': ('parallel', '路邊停車場地和前後紅白桿'),
+    's-curve': ('s-curve', '藍色跑車從黃線之間駛入 S 彎'),
+    'parking-missions': ('nightmarket', '夜市巷口的路邊停車委託'),
+    'parking-tips': ('garage-b3', 'B3 停車場裡的柱子與車格'),
+    'driving-test-2026': ('reverse-bay', '場考模擬使用的倒車入庫練習場地'),
+    'license-steps': ('parallel', '停好停滿的駕訓班路邊停車場地'),
+    '': ('hint-route', '俯視停車軌跡和目標車格'),
+}
 MAKER = {"@type": "Organization", "name": "sectools.tw", "url": "https://sectools.tw/"}
-
-CSS = """
-:root{--ink:#0b0c1c;--ink-2:#14162b;--line:rgba(255,248,242,.14);--paper:#fff8f2;--mute:rgba(255,248,242,.72);--go:#2fe08a;--hot:#ff2e6a;--sky:#3fe0ff;--warn:#ffc23a;
---f-display:'Barlow Condensed','Noto Sans TC','Arial Narrow',sans-serif;--f-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
-a{color:var(--sky)}
-.wrap{max-width:780px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-header.top{border-bottom:1px solid var(--line);padding-block:14px}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;color:var(--paper)}
-.brand i{font-family:var(--f-display);font-style:normal;font-weight:900;background:var(--sky);color:var(--ink);width:30px;height:30px;display:grid;place-items:center;font-size:20px;border-radius:7px}
-nav.links{display:flex;gap:16px;font-size:15px;font-weight:700;flex-wrap:wrap}
-nav.links a{color:var(--mute);text-decoration:none}
-nav.links a:hover{color:var(--paper)}
-.crumbs{font-size:14px;color:var(--mute);margin-top:22px}
-.crumbs a{color:var(--mute)}
-h1{font-size:clamp(30px,5.4vw,44px);line-height:1.25;margin:10px 0 8px;font-weight:900;text-wrap:balance}
-.lede{font-size:18px;color:rgba(255,248,242,.9);margin:0 0 6px}
-.meta{font-size:14px;color:var(--mute);margin-bottom:22px}
-.meta a{color:var(--mute)}
-h2{font-size:clamp(23px,3.6vw,28px);margin:40px 0 10px;font-weight:900;line-height:1.35;text-wrap:balance}
-h3{font-size:20px;margin:24px 0 6px;font-weight:900}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
-ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 52px;border-top:1px solid var(--line)}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;background:var(--go);color:var(--ink);font-family:var(--f-display);font-weight:900;font-size:20px;display:grid;place-items:center}
-ol.steps b{color:var(--paper)}
-ul{padding-left:1.2em}
-li{margin:4px 0}
-.callout{border-left:4px solid var(--warn);background:rgba(255,194,58,.08);padding:12px 16px;margin:18px 0;font-size:16px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;font-weight:900;font-size:18px;text-decoration:none;padding:13px 24px;background:var(--go);color:var(--ink);border-radius:2px;min-height:48px}
-.btn.ghost{background:none;border:2px solid var(--line);color:var(--paper)}
-.btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-figure{margin:20px 0;background:var(--ink-2);padding:14px;border:1px solid var(--line)}
-figure svg{width:100%;height:auto;display:block}
-figcaption{font-size:14px;color:var(--mute);margin-top:8px}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);margin:14px 0}
-table{border-collapse:collapse;width:100%;min-width:480px;font-size:16px}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{background:var(--ink-2);font-size:14px;color:var(--mute)}
-td.pts{font-family:var(--f-display);font-weight:900;color:#ff8aa8;white-space:nowrap}
-details{border-top:1px solid var(--line);padding:14px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:800;font-size:18px}
-details p{margin:8px 0 0;color:var(--mute)}
-.related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-.related a{display:block;padding:14px;border:1px solid var(--line);text-decoration:none;color:var(--paper);font-weight:800;line-height:1.4}
-.related a span{display:block;font-weight:500;font-size:14px;color:var(--mute);margin-top:4px}
-.related a:hover{border-color:var(--go)}
-footer{margin-top:56px;border-top:1px solid var(--line);padding-block:26px calc(env(safe-area-inset-bottom,0px) + 30px);font-size:15px;color:var(--mute)}
-footer .maker a{font-weight:800}
-@media (max-width:620px){.related{grid-template-columns:1fr}}
-"""
 
 def page(slug, title, h1, desc, lede, body, faqs, related, keywords, crumbs_name):
     url = BASE + 'guide/' + (slug + '/' if slug else '')
+    cover, image_alt = COVERS[slug]
+    image = BASE + 'assets/' + cover + '.jpg'
     ld = [
       {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "inLanguage": "zh-Hant-TW",
-       "datePublished": DATE, "dateModified": DATE, "author": MAKER, "publisher": MAKER, "mainEntityOfPage": url,
-       "image": BASE + "assets/nightmarket.jpg", "keywords": ", ".join(keywords)},
+       "datePublished": DATE if slug == "parking-missions" else PUBLISHED, "dateModified": DATE, "author": MAKER, "publisher": MAKER, "mainEntityOfPage": url,
+       "image": image, "keywords": ", ".join(keywords)},
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "停好停滿", "item": BASE},
         {"@type": "ListItem", "position": 2, "name": "教學", "item": BASE + "guide/"}] + ([{"@type": "ListItem", "position": 3, "name": crumbs_name, "item": url}] if slug else [])},
     ]
+    if not slug:
+        ld[0] = {
+            "@context": "https://schema.org", "@type": "CollectionPage", "name": h1,
+            "url": url, "description": desc, "image": image, "inLanguage": "zh-Hant-TW",
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": g["crumb"], "url": url + k + "/"}
+                for i, (k, g) in enumerate(GUIDES.items(), 1)
+            ]},
+        }
     if faqs:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     faq_html = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faqs)
     rel_html = ''.join(f'<a href="../{s}/">{t}<span>{d}</span></a>' for s, t, d in related)
     crumbs = f'<a href="../../">停好停滿</a> › <a href="../">教學</a> › {crumbs_name}' if slug else '<a href="../">停好停滿</a> › 教學'
     up = '../../' if slug else '../'
+    demo_script = f'<script src="{up}route.js" defer></script>' if 'class="route"' in body else ''
     return f"""<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -84,34 +53,41 @@ def page(slug, title, h1, desc, lede, body, faqs, related, keywords, crumbs_name
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="author" content="sectools.tw">
-<meta name="theme-color" content="#0b0c1c">
+<meta name="theme-color" content="#090b13">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="article">
+<meta property="og:type" content="{'article' if slug else 'website'}">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="停好停滿 Park Formosa">
 <meta property="og:title" content="{html.escape(h1)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}assets/nightmarket.jpg">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{image_alt}">
+<meta name="robots" content="max-image-preview:large">
+<meta name="twitter:title" content="{html.escape(h1)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{image_alt}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="{up}park.css">
+<link rel="stylesheet" href="{up}guide.css">
+{demo_script}
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)}
-<style>{CSS}</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="{up}"><i>P</i>停好停滿</a><nav class="links" aria-label="教學導覽"><a href="{up}guide/reverse-parking/">倒車入庫</a><a href="{up}guide/parallel-parking/">路邊停車</a><a href="{up}guide/driving-test-2026/">場考扣分</a><a href="{up}play/">開始玩</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="{up}" aria-label="停好停滿 Park Formosa 首頁"><img src="{up}favicon.svg" width="48" height="42" alt=""><span>PARK<br>FORMOSA</span></a><nav class="links" aria-label="教學導覽"><a href="{up}guide/reverse-parking/">倒車入庫</a><a href="{up}guide/parallel-parking/">路邊停車</a><a href="{up}guide/driving-test-2026/">場考扣分</a><a href="{up}play/#levels">開始遊戲</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs">{crumbs}</div>
 <h1>{h1}</h1>
 <p class="lede">{lede}</p>
-<p class="meta">更新：{DATE}・由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護</p>
+<p class="meta">更新於 <time datetime="{DATE}">{DATE}</time>・由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護</p>
 {body}
 {'<h2>常見問題</h2>' + faq_html if faqs else ''}
 {'<h2>延伸閱讀</h2><div class="related">' + rel_html + '</div>' if related else ''}
 </main>
-<footer><div class="wrap"><p class="maker">停好停滿（Park Formosa）由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護。</p><p>教學內容為一般駕駛技巧整理，不同車型、座椅位置和考場的參考點都不一樣，請以駕訓班教練指導和報考監理站公告為準。遊戲只能幫你熟悉步驟，不能取代實車練習。</p></div></footer>
+<footer><div class="wrap"><p><a href="{up}guide/parking-missions/">車手委託攻略</a>　<a href="{up}play/">停車遊戲</a>　<a href="{up}drive/">花蓮自由駕駛</a></p><p class="maker">停好停滿（Park Formosa）由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護。</p><p>教學內容為一般駕駛技巧整理，不同車型、座椅位置和考場的參考點都不一樣，請以駕訓班教練指導和報考監理站公告為準。遊戲只能幫你熟悉步驟，不能取代實車練習。</p></div></footer>
 </body>
 </html>
 """
@@ -121,41 +97,73 @@ def cta(primary, label, more=()):
     for h, t in more: s += f'<a class="btn ghost" href="../../play/#{h}">{t}</a>'
     return s + '</div>'
 
-# ---------- diagrams (inline SVG, drawn to the same proportions as the game) ----------
-SVG_BAY = """<svg viewBox="0 0 640 420" role="img" aria-labelledby="t1"><title id="t1">倒車入庫路線示意：車子先開過車庫，再方向盤打到底倒進去</title>
-<rect width="640" height="420" fill="#14162b"/>
-<path d="M0 300 H640 M0 170 H240 M400 170 H640" stroke="#f2b531" stroke-width="6"/>
-<path d="M240 170 V20 H400 V170" fill="rgba(47,224,138,.18)" stroke="#f2b531" stroke-width="6"/>
-<text x="320" y="62" fill="#2fe08a" font-size="34" font-weight="900" text-anchor="middle" font-family="sans-serif">車庫</text>
-<path d="M470 236 C 380 236, 320 210, 320 160 L320 90" fill="none" stroke="#ffc23a" stroke-width="6" stroke-dasharray="14 10"/>
-<polygon points="320,76 306,104 334,104" fill="#ffc23a"/>
-<rect x="450" y="206" width="170" height="62" rx="14" fill="#3fe0ff"/><text x="535" y="248" font-size="30" font-weight="900" text-anchor="middle" fill="#0b0c1c" font-family="sans-serif">①停這裡</text>
-<text x="20" y="250" fill="#fff8f2" font-size="30" font-weight="800" font-family="sans-serif">②打到底倒車</text>
-<text x="20" y="130" fill="#fff8f2" font-size="30" font-weight="800" font-family="sans-serif">③正了就回正</text>
-<text x="420" y="130" fill="#fff8f2" font-size="30" font-weight="800" font-family="sans-serif">④直退到底</text>
-<text x="320" y="370" fill="rgba(255,248,242,.7)" font-size="26" text-anchor="middle" font-family="sans-serif">← 從左邊開過來</text>
-</svg>"""
-SVG_PAR = """<svg viewBox="0 0 640 400" role="img" aria-labelledby="t2"><title id="t2">路邊停車路線示意：與前方標竿並排後，右打倒車，45 度回正，再左打擺正</title>
-<rect width="640" height="400" fill="#14162b"/>
-<rect x="0" y="320" width="640" height="80" fill="#5c5852"/><path d="M0 320 H640" stroke="#d8352a" stroke-width="8"/>
-<rect x="150" y="236" width="290" height="80" fill="rgba(47,224,138,.18)" stroke="#f2b531" stroke-width="5"/>
-<circle cx="150" cy="236" r="9" fill="#ff2e6a"/><circle cx="440" cy="236" r="9" fill="#ff2e6a"/>
-<path d="M450 150 C 390 150, 370 180, 330 220 L 300 250 C 270 275, 230 278, 190 278" fill="none" stroke="#ffc23a" stroke-width="6" stroke-dasharray="14 10"/>
-<polygon points="176,278 204,264 204,292" fill="#ffc23a"/>
-<rect x="450" y="118" width="170" height="62" rx="14" fill="#3fe0ff"/><text x="535" y="160" font-size="30" font-weight="900" text-anchor="middle" fill="#0b0c1c" font-family="sans-serif">①並排停</text>
-<text x="20" y="60" fill="#fff8f2" font-size="30" font-weight="800" font-family="sans-serif">②右打到底倒車</text>
-<text x="20" y="110" fill="#fff8f2" font-size="30" font-weight="800" font-family="sans-serif">③約 45° 回正</text>
-<text x="20" y="160" fill="#fff8f2" font-size="30" font-weight="800" font-family="sans-serif">④左打到底擺正</text>
-<text x="320" y="372" fill="rgba(255,255,255,.8)" font-size="26" text-anchor="middle" font-family="sans-serif">人行道・路緣</text>
-</svg>"""
-SVG_S = """<svg viewBox="0 0 640 360" role="img" aria-labelledby="t3"><title id="t3">S 型曲線示意：前進時車頭貼外側線走，後退時看照後鏡讓後輪在線內</title>
-<rect width="640" height="360" fill="#14162b"/>
-<path d="M90 330 C 90 150, 300 150, 320 180 S 550 210, 550 50" fill="none" stroke="#f2b531" stroke-width="78"/>
-<path d="M90 330 C 90 150, 300 150, 320 180 S 550 210, 550 50" fill="none" stroke="#3a3a42" stroke-width="66"/>
-<path d="M90 330 C 90 150, 300 150, 320 180 S 550 210, 550 50" fill="none" stroke="#2fe08a" stroke-width="5" stroke-dasharray="14 10"/>
-<text x="20" y="44" fill="#fff8f2" font-size="28" font-weight="800" font-family="sans-serif">左彎：車頭貼右（外）側</text>
-<text x="620" y="330" fill="#fff8f2" font-size="28" font-weight="800" font-family="sans-serif" text-anchor="end">右彎：車頭貼左（外）側</text>
-</svg>"""
+# The path traces the rear axle. Keep the initial pose in the SVG for readers without JS.
+def diagram(title, scenery, path, start, reverse=True):
+    return f"""<svg viewBox="0 0 640 320" role="img" aria-labelledby="route-title" data-reverse="{int(reverse)}">
+<title id="route-title">{title}</title>
+<defs>
+  <pattern id="curb" width="52" height="10" patternUnits="userSpaceOnUse"><rect width="52" height="10" fill="#fff"/><rect width="26" height="10" fill="#f56650"/></pattern>
+  <pattern id="grass" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#508776"/><path d="M9 12l4 5 3-8m10 19 3 4 4-7" fill="none" stroke="#67a28c" stroke-width="3"/></pattern>
+  <g id="sign"><rect width="44" height="44" rx="8" fill="#1156eb" stroke="white" stroke-width="3"/><path fill="white" fill-rule="evenodd" d="M11 36V8h14c15 0 15 20 0 20h-6v8zm8-15h6c5 0 5-6 0-6h-6z"/></g>
+  <g id="car">
+    <rect x="-20" y="-16" width="88" height="42" rx="9" fill="#101934" opacity=".55"/>
+    <rect x="-20" y="-21" width="88" height="42" rx="9" stroke="#101934" stroke-width="2.5" fill="currentColor"/>
+    <path d="M-9-17H43L48-11V11L43 17H-9L-13 12V-12Z" fill="#123352"/>
+    <path d="M31-14 42-11V11L31 14ZM-4-14H-8L-10-10V10L-8 14H-4Z" fill="#5686ac"/>
+    <path d="M0-14H30V14H0Z" fill="currentColor"/>
+    <path d="M35-10 38-5V6L35 2ZM50-12H61V-8H50ZM3-12H27V-9H3Z" fill="#fff" opacity=".6"/>
+    <path d="M-20-14v9m0 10v9" stroke="#f84626" stroke-width="5"/>
+    <path d="M65-14v9m0 10v9" stroke="#fff" stroke-width="5"/>
+    <path d="M33-20v-5m0 45v5" stroke="#192c46" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect width="640" height="320" fill="#354564"/>
+{scenery}
+<path class="route" d="{path}" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12" fill="none"/>
+<g class="driver" transform="translate({start})"><use href="#car" color="#3b7dff"/></g>
+</svg>
+<div class="demo" hidden>
+  <button type="button">播放路線</button>
+  <input type="range" min="0" max="1000" value="0" aria-label="拖曳查看車輛位置，往左可倒回前一步">
+</div>"""
+
+SVG_BAY = diagram('倒車入庫。先開過車庫，再沿白色虛線倒進車位。', """
+<rect width="640" height="19" fill="url(#grass)"/>
+<rect width="640" y="19" height="8" fill="url(#curb)"/>
+<rect width="640" y="295" height="25" fill="url(#grass)"/>
+<path d="M0 292H640M0 152H264V34H338V152H640" fill="none" stroke="#ffce52" stroke-width="5"/>
+<path d="M112 34V152M188 34V152M414 34V152M490 34V152" stroke="#afc0d9" stroke-width="4"/>
+<rect x="267" y="37" width="68" height="115" fill="#1dbb8d" opacity=".55"/>
+<use href="#sign" x="549" y="67"/>
+<use href="#car" color="#e9edf4" transform="translate(150 66) rotate(90)"/>
+<use href="#car" color="#71acfa" transform="translate(226 66) rotate(90)"/>
+<use href="#car" color="#ee705a" transform="translate(376 66) rotate(90)"/>
+<path d="M288 81l13-22 13 22" fill="none" stroke="white" stroke-width="5"/>
+<path d="M38 216H130m-20-19 20 19-20 19" fill="none" stroke="#899aba" stroke-width="8"/>""",
+    'M476 216H406 A105 105 0 0 1 301 111V62', '476 216')
+
+SVG_PAR = diagram('右側路邊停車。從並排的位置倒車，回正後再反方向轉入車位。', """
+<rect width="640" height="41" fill="url(#grass)"/>
+<path d="M0 57H640" stroke="#ffce52" stroke-width="6"/>
+<rect width="640" y="262" height="58" fill="#8a9eb4"/>
+<rect width="640" y="258" height="8" fill="url(#curb)"/>
+<rect x="186" y="191" width="166" height="66" fill="#1dbb8d" fill-opacity=".55" stroke="#ffce52" stroke-width="5"/>
+<path d="M0 191H186M352 191H640M20 191V257M518 191V257" stroke="#afc0d9" stroke-width="4"/>
+<use href="#car" color="#71acfa" x="80" y="224"/>
+<use href="#car" color="#e9edf4" x="411" y="224"/>
+<use href="#sign" x="559" y="203"/>
+<path d="M266 212l-21 13 21 13" fill="none" stroke="white" stroke-width="5"/>
+<path d="M90 123H184m-20-19 20 19-20 19" fill="none" stroke="#899aba" stroke-width="8"/>""",
+    'M452 130H428 A106 106 0 0 0 353 161L320 194 A106 106 0 0 1 245 225', '452 130')
+
+SVG_S = diagram('曲線進退。沿著 S 彎前進，往回拖曳可查看倒車時的車身位置。', """
+<rect width="640" height="320" fill="url(#grass)"/>
+<path id="lane" d="M0 246H158C302 246 287 74 431 74H640" fill="none"/>
+<use href="#lane" stroke="#ffce52" stroke-width="126"/>
+<use href="#lane" stroke="#354564" stroke-width="114"/>
+<path d="M520 61l21 13-21 13" fill="none" stroke="white" stroke-width="5"/>
+<path d="M70 85h88m-20-18 20 18-20 18M479 236h88m-20-18 20 18-20 18" fill="none" stroke="#add9b8" stroke-width="8"/>""",
+    'M51 246H158C302 246 287 74 431 74H540', '51 246', reverse=False)
 
 TEST_TABLE = """<div class="table-wrap"><table><thead><tr><th>項目</th><th>常見扣分</th><th>扣分</th></tr></thead><tbody>
 <tr><td>起駛</td><td>未繫安全帶</td><td class="pts">−32</td></tr>
@@ -178,6 +186,7 @@ GUIDES['reverse-parking'] = dict(
   h1='倒車入庫技巧與口訣：5 個步驟一次停進去',
   desc='倒車入庫怎麼停才不會壓線？從停車點、方向盤打到底的時機、什麼時候回正，到場考壓線扣 16 分的規則，用圖解一次講清楚，還能直接在網頁遊戲裡免費練習。',
   lede='倒車入庫是汽車場考必考、也是日常最常用的停車方式。重點只有三個：停車點要對、方向盤要一次打到底、車身正了就回正。',
+  summary='播放倒車路線，觀察車尾何時轉入車庫、車身何時回正。',
   crumb='倒車入庫技巧', kw=['倒車入庫', '倒車入庫技巧', '倒車入庫口訣', '倒車入庫 方向盤', '倒車入庫 壓線', '汽車場考'],
   body=f"""<figure>{SVG_BAY}<figcaption>示意圖，比例已簡化。實際參考點會因車型和座椅位置不同。</figcaption></figure>
 <h2>倒車入庫 5 個步驟</h2>
@@ -211,6 +220,7 @@ GUIDES['parallel-parking'] = dict(
   h1='路邊停車技巧與口訣：三個轉向點記住就會',
   desc='路邊停車（平行停車）怎麼停？與前車並排的距離、方向盤右打到底、約 45 度回正、再左打擺正，圖解每一步，加上場考壓線扣分規則和免費網頁練習。',
   lede='路邊停車（平行路邊停車）看起來難，其實只有三個轉向點：並排停好、右打到底倒到約 45 度、回正後左打擺正。',
+  summary='從並排到倒進車格，拖曳進度條查看每一步的轉向。',
   crumb='路邊停車技巧', kw=['路邊停車', '路邊停車技巧', '路邊停車口訣', '平行停車', '平行路邊停車', '路邊停車 新手'],
   body=f"""<figure>{SVG_PAR}<figcaption>示意圖：右側路邊停車。在台灣，路邊停車格通常在行車方向的右側。</figcaption></figure>
 <h2>路邊停車 4 個步驟</h2>
@@ -243,8 +253,9 @@ GUIDES['s-curve'] = dict(
   h1='曲線進退（S 型）技巧：前進貼外側，後退看後輪',
   desc='汽車場考曲線進退（S 型彎道）怎麼開？前進時車頭貼外側線、後退時看照後鏡讓後輪留在線內，加上前進壓線扣 32 分、後退修正扣 8 分的規則與免費練習。',
   lede='曲線進退要開進一條 S 型彎道再整段倒退出來。前進的關鍵是「車頭貼外側」，後退的關鍵是「看照後鏡顧後輪」。',
+  summary='沿著 S 彎前進或倒退，觀察車頭和後輪走過的路線。',
   crumb='曲線進退技巧', kw=['曲線進退', 'S型', 'S 型 倒車', '曲線前進', '曲線後退', '汽車場考 S 型'],
-  body=f"""<figure>{SVG_S}<figcaption>示意圖。後輪會走在前輪內側（內輪差），所以前進時車頭要貼外側線。</figcaption></figure>
+  body=f"""<figure>{SVG_S}<figcaption>白色虛線代表後輪軸中心的路線。車頭和後輪在轉彎時會走過不同的位置。</figcaption></figure>
 <h2>前進：車頭貼外側線</h2>
 <ol class="steps">
 <li><b>入彎前放慢，用怠速慢慢走。</b></li>
@@ -271,6 +282,7 @@ GUIDES['driving-test-2026'] = dict(
   h1='汽車駕照場考扣分標準（2026 新制整理）',
   desc='小型車場考 100 分起扣、70 分及格。整理起駛、行人穿越道、平交道、倒車入庫、路邊停車、上坡起步、曲線進退的扣分項目，以及 2026 年 3 月 31 日起新增的停讓行人與轉頭確認死角規定。',
   lede='汽車駕照（小型車）場考滿分 100、70 分及格。一次扣 32 分的動作只要漏三次就一定不及格，所以最重要的是把「繫安全帶、轉頭看、打方向燈、停讓」練成習慣。',
+  summary='查看小型車場考的常見扣分項目，練習容易漏掉的動作。',
   crumb='場考扣分標準', kw=['汽車場考', '汽車駕照 扣分', '場考扣分標準', '2026 考照新制', '停讓行人 扣32分', '考駕照'],
   body=f"""<h2>2026 年 3 月 31 日起的新制</h2>
 <ul>
@@ -303,6 +315,7 @@ GUIDES['license-steps'] = dict(
   h1='考汽車駕照流程懶人包：從報名到拿到駕照',
   desc='第一次考汽車駕照要怎麼準備？整理網路預約報名、駕訓班或自學、筆試、場考、路考的順序、自行報考的費用，以及 2026 年起未到考會暫停預約的規定。',
   lede='考汽車駕照大致分成：上網預約、筆試、場地駕駛考驗（場考）、道路駕駛考驗（路考）。下面是新手最常問的流程與注意事項。',
+  summary='從報名、筆試到場考和路考，整理費用與預約方式。',
   crumb='考駕照流程', kw=['考汽車駕照', '考駕照流程', '汽車駕照 費用', '汽車駕照 報名', '駕訓班', '自學考駕照'],
   body=f"""<h2>考照流程</h2>
 <ol class="steps">
@@ -334,6 +347,7 @@ GUIDES['parking-tips'] = dict(
   h1='新手停車技巧：生活中最常遇到的 5 種停車',
   desc='拿到駕照後最常遇到的停車情境：賣場停車格、斜角停車、加油站、三點迴轉、地下停車場柱子旁倒車入位、透天厝車庫，整理新手技巧並附免費停車遊戲練習關卡。',
   lede='考完駕照才是開始。停車場的柱子、旁邊的休旅車、巷口的機車，才是新手最常擦撞的地方。',
+  summary='挑選斜角停車、加油站、三點迴轉或地下停車場練習。',
   crumb='新手停車技巧', kw=['新手停車', '停車技巧', '斜角停車', '三點迴轉', '地下停車場 停車', '停車遊戲'],
   body=f"""<h2>1. 賣場停車格（車頭朝內）</h2>
 <p>車頭朝內最簡單：開到車位正前方再轉進去。太早轉，後輪會切到旁邊的車（內輪差）。</p>
@@ -361,25 +375,70 @@ GUIDES['parking-tips'] = dict(
         ('有免費的停車遊戲可以練習嗎？', '「停好停滿」是免費網頁停車遊戲，有 12 個停車關卡和汽車場考模擬，手機、電腦都能玩。')],
   related=[('reverse-parking', '倒車入庫技巧', '5 步驟圖解'), ('parallel-parking', '路邊停車技巧', '並排、45 度、擺正'), ('driving-test-2026', '場考扣分標準', '2026 新制'), ('license-steps', '考駕照流程與費用', '報名、預約、重考')])
 
+# Generate one useful, crawlable walk-through from the same objectives shown in the game.
+with open(os.path.join(ROOT, '..', 'index.html')) as game:
+    contracts = json.loads(game.read().split('id="contracts">', 1)[1].split('</script>', 1)[0])
+strategies = {
+    'mall': ('新手上路', '先在直道加速。看小地圖上的綠格，讓車頭對準開口再轉進去，預留最後停穩的一秒。'),
+    'angle': ('斜角停車', '選小車，沿車道左側留出轉彎空間。進格前用煞車減速，別用倒車鍵代替。'),
+    'bay': ('倒車入庫', '切俯視看兩邊空隙。車尾進去一半就開始回正，左右間距不均時往前拉直再倒。'),
+    'parallel': ('路邊停車', '先超過前方紅白桿，倒進去後再往前拉齊。中途停車觀察可以放開踏板，不會多算一次換向。'),
+    'gas': ('加油站', '起點就對著加油位。保持方向盤正中，用直線滑行進格，靠近加油機時輕踩煞車。'),
+    'scurve': ('曲線前進', '把方向盤回正的時間留在兩彎交界處。快碰黃線時先煞停，再慢慢打方向盤。'),
+    'uturn': ('三點迴轉', '小車比較好轉。向左前進、向右倒車，再向左前進。停穩後才換方向，避免浪費修正次數。'),
+    'screv': ('曲線後退', '慢慢倒回去。看小地圖的虛線確認後輪軸走向，曲率變化時先停下來調整轉角。'),
+    'night': ('夜市巷口', '先進車庫選小柚的小車。等機車通過再往前，和計程車並排後，利用車尾顯影倒入空格。'),
+    'lookout': ('斷崖觀景台', '車頭朝海。俯視時比較車身和格線的夾角，接近垂直入格時提早回正。'),
+    'b3': ('地下停車場', '換成阿嵐的跑車。留意入口柱子和另一側的休旅車，切俯視確認車頭也有空間擺動。'),
+    'house': ('透天厝車庫', '先從巷子外側拉大轉彎半徑。進入車庫後，若左右間距差太多，往前一小段再調整。'),
+}
+assert contracts.keys() == strategies.keys()
+missions = []
+for number, (key, (job, requirement, _, _)) in enumerate(contracts.items(), 1):
+    level, strategy = strategies[key]
+    missions.append(f"""<li><a href="../../play/#lv-{key}"><img src="../../assets/stages/{key}.webp" alt="" width="480" height="264" loading="lazy">
+<div><h3>{number:02}　{level} <span>進關 →</span></h3><b>{job} · {requirement}</b><p>{strategy}</p></div></a></li>""")
+GUIDES['parking-missions'] = dict(
+  title='停好停滿攻略｜12 關車手委託、三星條件與車色解鎖',
+  h1='停好停滿攻略｜12 關車手委託怎麼過？',
+  desc='查詢《停好停滿》12 關的委託目標、轉向和停車技巧，直接進入指定關卡練習。了解三星評分、換向次數，以及隱藏車色與車款的解鎖方式。',
+  lede='停進格子算過關，車手委託是另外一個挑戰。想拿到限定車色，可以先從新手上路、斜角停車和加油站這三關開始。',
+  summary='12 關實景、委託條件、三星與隱藏車色。', crumb='車手委託攻略', kw=['停好停滿', '遊戲攻略', '車手委託'],
+  body=f"""<div class="callout">先關閉練習模式。委託需要在同一趟完成指定條件並停妥，全程不用提示路線或倒帶。小地圖、倒車顯影和切換視角都能照常使用。</div>
+<h2>每關的目標與過關技巧</h2>
+<p>點關卡圖就能直接挑戰。小地圖裡的白車是你，綠格內的箭頭是最後車頭該朝的方向，虛線則依現在的轉角推算後輪軸會走的路線。</p>
+<ol class="missions">{''.join(missions)}</ol>
+<h2>三星怎麼拿？</h2>
+<ol class="steps"><li>整台車停進綠框並對準方向，放開踏板停穩一秒，拿到第一顆星。</li>
+<li>在關卡的目標時間內完成，再多一顆星。畫面右上方大字是剩餘時間。</li>
+<li>同時達到目標時間、左右偏移不超過 15 公分、角度誤差不超過 1.5°，就能拿到三星。用了提示或倒帶最多兩星，練習模式最多一星。</li></ol>
+<h2>解鎖車款與限定車色</h2>
+<p>每一關只採計最高星數。收集 10 顆星解鎖休旅車，20 顆解鎖發財車。委託按完成的關卡數計算，重複過同一關不會累加。</p>
+<ul><li>3 份委託解鎖薄荷汽水。</li><li>8 份委託解鎖暮光紫。</li><li>12 份委託全完成就能使用海岸金。</li></ul>
+{cta('garage', '進車庫換色', [('levels','查看關卡進度')])}""",
+  faqs=[('換向次數怎麼算？','車子從前進變倒車，或從倒車變前進，各算一次。停住、轉方向盤或繼續往原方向開，都不會增加次數。'),
+        ('完成委託一定要拿三星嗎？','不用。委託與星星分開記錄。即使超過三星的目標時間，只要還在關卡時限內，也符合委託條件，就能完成。')],
+  related=[('parking-tips','新手停車技巧','常見的停車情境'), ('parallel-parking','路邊停車','動態圖解'), ('reverse-parking','倒車入庫','動態圖解'), ('s-curve','S 彎','曲線進退')])
+
 for slug, g in GUIDES.items():
     os.makedirs(f'{ROOT}/guide/{slug}', exist_ok=True)
     with open(f'{ROOT}/guide/{slug}/index.html', 'w') as f:
         f.write(page(slug, g['title'], g['h1'], g['desc'], g['lede'], g['body'], g['faqs'], g['related'], g['kw'], g['crumb']))
 
 # guide hub
-cards = ''.join(f'<a href="../guide/{s}/">{g["h1"]}<span>{g["desc"][:60]}…</span></a>'.replace('../guide/', './') for s, g in GUIDES.items())
+cards = ''.join(f'<a href="./{s}/">{g["crumb"]}<span>{g["summary"]}</span></a>' for s, g in GUIDES.items())
 hub = page('', '停車技巧與考駕照教學：倒車入庫、路邊停車、場考扣分｜停好停滿', '停車技巧與考駕照教學',
   '新手停車與汽車駕照考試教學整理：倒車入庫技巧、路邊停車口訣、S 型曲線進退、2026 場考扣分新制、考駕照流程費用，每篇都能直接在免費網頁遊戲裡練習。',
-  '從考駕照到日常停車，最常被搜尋的問題都整理在這裡。每篇都附免費練習關卡。',
-  f'<div class="related">{cards}</div><div class="cta"><a class="btn" href="../play/">開始玩停好停滿 →</a><a class="btn ghost" href="../play/#exam">場考模擬考</a></div>',
+  '看倒車入庫、路邊停車和 S 彎的動態圖解，或查閱 12 關車手委託，從攻略直接進入練習關卡。',
+  f'<div class="related">{cards}</div><div class="cta"><a class="btn" href="../play/#levels">開始玩停好停滿 →</a><a class="btn ghost" href="../play/#exam">場考模擬考</a></div>',
   [], [], ['停車技巧', '倒車入庫', '路邊停車', '考駕照', '汽車場考'], '教學')
-hub = hub.replace('href="../../', 'href="../')  # hub sits one level up
 os.makedirs(f'{ROOT}/guide', exist_ok=True)
 open(f'{ROOT}/guide/index.html', 'w').write(hub)
 
 # sitemap
-urls = [('', '1.0', 'weekly'), ('play/', '0.9', 'weekly'), ('guide/', '0.8', 'weekly')] + [(f'guide/{s}/', '0.8', 'monthly') for s in GUIDES] + [('drive/', '0.4', 'monthly')]
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{DATE}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u, p, c in urls) + '</urlset>\n'
+urls = ['', 'play/', 'drive/', 'guide/'] + [f'guide/{s}/' for s in GUIDES]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+sm += ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{DATE}</lastmod></url>\n' for u in urls)
+sm += '</urlset>\n'
 open(f'{ROOT}/sitemap.xml', 'w').write(sm)
-open(f'{ROOT}/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3fe0ff"/><text x="32" y="47" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="#0b0c1c">P</text></svg>')
 print('ok', len(GUIDES))

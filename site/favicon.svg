@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3fe0ff"/><text x="32" y="47" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="#0b0c1c">P</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 48">
+  <path fill="#3df49c" d="M14 2h35l6 8-8 32-6 4H3z"/>
+  <path fill="#090b13" fill-rule="evenodd" d="m23 9-8 30h9l2-8h9l8-5 3-11-4-6zm7 8h7l-1.6 6H28z"/>
+  <path fill="#fff" d="M2 30h12l-1.1 4H1zm-2 7h11.9l-1.1 4H0z"/>
+</svg>

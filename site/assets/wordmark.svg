@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435 104">
+  <title>停好停滿</title>
+  <defs>
+    <path id="ting" fill-rule="evenodd" d="M17 0l13 4-5 19v78H9V49l-6 7-3-22Q9 23 17 0Zm36 0h18l2 7h26v12H31V7h24zM33 22h62v26H33zm16 10v6h30v-6zM28 51h71v21H85V62H42v10H28zm17 14h37v12H72v14q0 10-11 10H46l-3-13h11q2 0 2-3v-8H45z"/>
+    <path id="hao" fill-rule="evenodd" d="M17 0l16 2-3 16h17q-1 33-10 52l11 10-10 14-9-11q-6 10-19 19L1 89q11-7 17-15L2 64l10-31H3V18h12zm10 33-7 24 6 4q5-11 7-28zM50 6h49v14L82 40v5h19v16H82v26q0 14-13 14H52l-4-16h13q4 0 4-4V61H49V45h16V32l10-11H50z"/>
+    <path id="man" fill-rule="evenodd" d="M10 1l19 12-10 14L1 14zm-2 27 19 11-9 14L0 41zm6 30 13 7-12 36L0 93zM30 9h12V1h14v8h15V1h14v8h14v13H85v14H70v5h28v49q0 11-10 11H75l-3-12h11q2 0 2-3V53H69v46H57V53H41v48H28V41h29v-5H42V22H30zM56 22v5h15v-5z"/>
+    <path id="inner" d="M2 0h10q0 13 5 21l-4 10q-3-4-5-13-1 9-5 14l-4-9q5-6 6-16H2Z"/>
+  </defs>
+  <g transform="translate(26 1) skewX(-14)">
+    <use href="#ting" fill="#fffdf3"/>
+    <use href="#hao" x="102" fill="#fffdf3"/>
+    <use href="#ting" x="206" fill="#3df49c"/>
+    <g transform="translate(308)" fill="#3df49c">
+      <use href="#man"/>
+      <use href="#inner" x="41" y="58"/>
+      <use href="#inner" x="69" y="58"/>
+    </g>
+  </g>
+</svg>
