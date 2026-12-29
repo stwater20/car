@@ -6,6 +6,7 @@
 
 - **駕照場考模擬（小型車）**：起步檢查、行人穿越道、號誌右轉、平交道、坡道起步、路邊停車、倒車入庫、S 形彎道，依公路局扣分表評分（含 2026-03-31 新制）
 - **4 種車款**包括小車、跑車、休旅車與發財車。後兩款分別需要 10 顆和 20 顆星星
+- **[雨港夜班](https://car.sectools.tw/harbor/)** 提供 PF-07 發財車，三趟碼頭任務都要先取貨再交貨。夜班的 9 顆星和個人最佳時間獨立存放在 `park.harbor`
 - **車手委託**每關一份，累積完成 3、8、12 份可解鎖限定車色。委託條件與三星評分各自計算
 - **小地圖**顯示附近障礙、停車格與預估後輪軸路線，可在關卡左上角開關
 - **路線提示**：以遊戲本身的車輛運動模型跑 Hybrid A* 規劃
@@ -37,7 +38,7 @@ python3 tools/check_site.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory _site
 ```
 
-開啟 [本機首頁](http://127.0.0.1:8080/) 即可預覽。遊戲放在 `/play/` 和 `/drive/`。修改委託時請同步檢查 `index.html` 裡的 `contracts`、判定函式與 `tools/build_guides.py` 裡的攻略。網站地圖的更新日期請依實際內容修改時間維護。
+開啟 [本機首頁](http://127.0.0.1:8080/) 即可預覽。遊戲放在 `/play/` 和 `/drive/`。雨港夜班的路線和攻略在 `site/harbor/`，入口為 `/play/#port-pier`、`/play/#port-crossing` 和 `/play/#port-berth`，對應 `index.html` 裡的 `PORT`。修改委託時請同步檢查 `index.html` 裡的 `contracts`、判定函式與 `tools/build_guides.py` 裡的攻略。網站地圖的更新日期請依實際內容修改時間維護。
 
 ## English
 

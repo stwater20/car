@@ -117,7 +117,7 @@ function showDriver(id) {
   });
   // Only an explicit pick overrides a player's saved garage vehicle.
   parkingLinks.forEach(link => {
-    link.search = selected ? '?driver=' + selected : '';
+    link.search = selected && selected !== 'harbor' ? '?driver=' + selected : '';
   });
 }
 drivers.forEach(button => button.addEventListener('click', () => {
@@ -140,7 +140,16 @@ function refreshProgress() {
   const next = counts.indexOf(0);
   $('#start').href = next === -1 ? 'play/#levels' : levels[next].href;
   $('#start span').textContent = !total ? '開始遊戲' : next === -1 ? '選擇關卡' : '繼續挑戰';
-  showDriver(selected || (saved('veh') === 'kei' ? 'kei' : 'gt'));
+  const harbor = saved('harbor');
+  const routes = ['pier', 'crossing', 'berth'];
+  const delivered = routes.filter(id => harbor?.[id]?.stars > 0);
+  const unfinished = routes.find(id => !delivered.includes(id));
+  $('#dispatch').href = unfinished ? 'play/#port-' + unfinished : 'harbor/#routes';
+  $('#dispatch span').textContent = !unfinished ? '查看成績' : delivered.length ? '繼續送貨' : '開始送貨';
+  $('.pier + .mode-info p').textContent = delivered.length ? '已送達 ' + delivered.length + ' / 3 趟' : '3 趟發財車送貨任務';
+  const regular = saved('veh') === 'kei' ? 'kei' : 'gt';
+  const resumeParking = !unfinished || (total && !delivered.length);
+  showDriver(selected || (resumeParking ? regular : 'harbor'));
 }
 refreshProgress();
 window.addEventListener('pageshow', event => {

@@ -4,6 +4,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 BASE = 'https://car.sectools.tw/'
 PUBLISHED = '2026-12-08'
 DATE = '2026-12-16'
+HARBOR_DATE = '2026-12-29'
 COVERS = {
     'reverse-parking': ('reverse-bay', '俯視駕訓班倒車入庫的綠色車格與黃線'),
     'parallel-parking': ('parallel', '路邊停車場地和前後紅白桿'),
@@ -17,12 +18,13 @@ COVERS = {
 MAKER = {"@type": "Organization", "name": "sectools.tw", "url": "https://sectools.tw/"}
 
 def page(slug, title, h1, desc, lede, body, faqs, related, keywords, crumbs_name):
+    modified = HARBOR_DATE if slug in ('', 'parking-missions') else DATE
     url = BASE + 'guide/' + (slug + '/' if slug else '')
     cover, image_alt = COVERS[slug]
     image = BASE + 'assets/' + cover + '.jpg'
     ld = [
       {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "inLanguage": "zh-Hant-TW",
-       "datePublished": DATE if slug == "parking-missions" else PUBLISHED, "dateModified": DATE, "author": MAKER, "publisher": MAKER, "mainEntityOfPage": url,
+       "datePublished": DATE if slug == "parking-missions" else PUBLISHED, "dateModified": modified, "author": MAKER, "publisher": MAKER, "mainEntityOfPage": url,
        "image": image, "keywords": ", ".join(keywords)},
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "停好停滿", "item": BASE},
@@ -37,6 +39,8 @@ def page(slug, title, h1, desc, lede, body, faqs, related, keywords, crumbs_name
                 for i, (k, g) in enumerate(GUIDES.items(), 1)
             ]},
         }
+        items = ld[0]["mainEntity"]["itemListElement"]
+        items.append({"@type":"ListItem", "position":len(items)+1, "name":"雨港夜班送貨攻略", "url":BASE+"harbor/"})
     if faqs:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     faq_html = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faqs)
@@ -82,7 +86,7 @@ def page(slug, title, h1, desc, lede, body, faqs, related, keywords, crumbs_name
 <div class="crumbs">{crumbs}</div>
 <h1>{h1}</h1>
 <p class="lede">{lede}</p>
-<p class="meta">更新於 <time datetime="{DATE}">{DATE}</time>・由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護</p>
+<p class="meta">更新於 <time datetime="{modified}">{modified}</time>・由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener author">sectools.tw</a> 製作與維護</p>
 {body}
 {'<h2>常見問題</h2>' + faq_html if faqs else ''}
 {'<h2>延伸閱讀</h2><div class="related">' + rel_html + '</div>' if related else ''}
@@ -415,6 +419,7 @@ GUIDES['parking-missions'] = dict(
 <h2>解鎖車款與限定車色</h2>
 <p>每一關只採計最高星數。收集 10 顆星解鎖休旅車，20 顆解鎖發財車。委託按完成的關卡數計算，重複過同一關不會累加。</p>
 <ul><li>3 份委託解鎖薄荷汽水。</li><li>8 份委託解鎖暮光紫。</li><li>12 份委託全完成就能使用海岸金。</li></ul>
+<p>想先試開發財車？<a href="../../harbor/">雨港夜班的三趟碼頭送貨任務</a>提供專用的 PF-07。夜班另外記錄星星和成績，不影響這 12 關的解鎖進度。</p>
 {cta('garage', '進車庫換色', [('levels','查看關卡進度')])}""",
   faqs=[('換向次數怎麼算？','車子從前進變倒車，或從倒車變前進，各算一次。停住、轉方向盤或繼續往原方向開，都不會增加次數。'),
         ('完成委託一定要拿三星嗎？','不用。委託與星星分開記錄。即使超過三星的目標時間，只要還在關卡時限內，也符合委託條件，就能完成。')],
@@ -427,18 +432,31 @@ for slug, g in GUIDES.items():
 
 # guide hub
 cards = ''.join(f'<a href="./{s}/">{g["crumb"]}<span>{g["summary"]}</span></a>' for s, g in GUIDES.items())
+cards += '<a href="../harbor/">雨港夜班送貨攻略<span>開發財車取貨、避讓堆高機和倒車交貨。</span></a>'
 hub = page('', '停車技巧與考駕照教學：倒車入庫、路邊停車、場考扣分｜停好停滿', '停車技巧與考駕照教學',
   '新手停車與汽車駕照考試教學整理：倒車入庫技巧、路邊停車口訣、S 型曲線進退、2026 場考扣分新制、考駕照流程費用，每篇都能直接在免費網頁遊戲裡練習。',
-  '看倒車入庫、路邊停車和 S 彎的動態圖解，或查閱 12 關車手委託，從攻略直接進入練習關卡。',
+  '看倒車入庫、路邊停車和 S 彎的動態圖解，或查閱 12 關車手委託和雨港夜班的發財車送貨攻略。每一關都能直接進入遊戲。',
   f'<div class="related">{cards}</div><div class="cta"><a class="btn" href="../play/#levels">開始玩停好停滿 →</a><a class="btn ghost" href="../play/#exam">場考模擬考</a></div>',
   [], [], ['停車技巧', '倒車入庫', '路邊停車', '考駕照', '汽車場考'], '教學')
 os.makedirs(f'{ROOT}/guide', exist_ok=True)
 open(f'{ROOT}/guide/index.html', 'w').write(hub)
 
 # sitemap
-urls = ['', 'play/', 'drive/', 'guide/'] + [f'guide/{s}/' for s in GUIDES]
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-sm += ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{DATE}</lastmod></url>\n' for u in urls)
+updated = {'', 'play/', 'harbor/', 'guide/', 'guide/parking-missions/'}
+urls = ['', 'play/', 'drive/', 'harbor/', 'guide/'] + [f'guide/{s}/' for s in GUIDES]
+images = {
+    '': ['harbor.webp', 'tw9.webp', 'kei.webp'],
+    'harbor/': ['harbor.webp', 'stages/port-pier.webp', 'stages/port-crossing.webp', 'stages/port-berth.webp'],
+    'guide/parking-missions/': [f'stages/{key}.webp' for key in contracts],
+}
+sm = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+      'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n')
+for u in urls:
+    sm += f'  <url><loc>{BASE}{u}</loc><lastmod>{HARBOR_DATE if u in updated else DATE}</lastmod>'
+    for asset in images.get(u, []):
+        sm += f'\n    <image:image><image:loc>{BASE}assets/{asset}</image:loc></image:image>'
+    sm += ('\n  ' if u in images else '') + '</url>\n'
 sm += '</urlset>\n'
 open(f'{ROOT}/sitemap.xml', 'w').write(sm)
 print('ok', len(GUIDES))

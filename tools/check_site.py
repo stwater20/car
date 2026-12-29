@@ -59,12 +59,21 @@ class Page(HTMLParser):
 
 
 def check():
-    urls = [el.text for el in ElementTree.parse(SITE / 'sitemap.xml').iterfind('.//{*}loc')]
+    entries = ElementTree.parse(SITE / 'sitemap.xml').findall('{*}url')
+    urls = [entry.findtext('{*}loc') for entry in entries]
     assert len(urls) == len(set(urls)), 'Duplicate sitemap entries'
     assert f'Sitemap: {ORIGIN}sitemap.xml' in (SITE / 'robots.txt').read_text()
     pages = {ORIGIN + path.relative_to(SITE).as_posix()[:-len('index.html')]: Page(path.read_text())
              for path in SITE.rglob('index.html')}
     assert set(pages) == set(urls), set(pages) ^ set(urls)
+    image_count = 0
+    for entry, url in zip(entries, urls):
+        images = [image.text for image in entry.findall('{*}image/{*}loc')]
+        assert len(images) == len(set(images)), ('Duplicate sitemap images', url)
+        for image in images:
+            assert image.startswith(ORIGIN + 'assets/'), image
+            assert any(urljoin(url, link) == image for link in pages[url].links), (url, image)
+        image_count += len(images)
     game = (SITE / 'play/index.html').read_text()
     levels = json.loads(game.split('id="contracts">', 1)[1].split('</script>', 1)[0])
     exam = game.split('const EXAM = [', 1)[1].split('// ---------- exam flow')[0]
@@ -73,6 +82,18 @@ def check():
     for level in levels:
         assert f"id: '{level}'" in game and (SITE / f'assets/stages/{level}.webp').is_file(), level
     actions = {'exam', 'levels', 'garage'} | {'lv-' + k for k in levels} | {'exam-' + k for k in stations}
+    dispatch = pages[ORIGIN + 'harbor/']
+    port = game.split('const PORT = [', 1)[1].split('];', 1)[0]
+    routes = re.findall(r"id: '([a-z]+)', name: '([^']+)'", port)
+    items = dispatch.graph[0]['@graph'][0]['mainEntity']['itemListElement']
+    assert len(routes) == len(items) == len(set(k for k, _ in routes)) == 3
+    for i, (slug, name) in enumerate(routes):
+        action = 'port-' + slug
+        actions.add(action)
+        assert slug in dispatch.ids and '../play/#' + action in dispatch.links, slug
+        assert '../assets/stages/' + action + '.webp' in dispatch.links, slug
+        assert items[i]['url'] == ORIGIN + 'harbor/#' + slug, slug
+        assert items[i]['name'] == name and items[i]['position'] == i + 1, slug
     for url, page in pages.items():
         assert page.canonicals == [url] and page.meta.get('og:url') == url, url
         assert page.headings == page.titles == 1 and page.title.strip(), url
@@ -92,7 +113,7 @@ def check():
                 assert (SITE / u.path.lstrip('/')).is_file(), (url, link)
     for field in [lambda p: p.title, lambda p: p.meta['description']]:
         assert len({field(page) for page in pages.values()}) == len(pages), 'Duplicate title or description'
-    print(f'Checked {len(pages)} pages, {sum(len(p.links) for p in pages.values())} references and sitemap.')
+    print(f'Checked {len(pages)} pages, {sum(len(p.links) for p in pages.values())} references and sitemap with {image_count} images.')
 
 
 if __name__ == '__main__':

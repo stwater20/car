@@ -531,6 +531,8 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
   body.is-touch .exam .status{max-width:52vw;top:62px}
 }
 @media(max-width:374px){body.is-touch .exam-score span{display:none}}
+.harbor .screen,.harbor .coach,.harbor .lvchip .a,.harbor .timer,.harbor .status{--go:#ffc23a}
+.harbor .toast{font-size:clamp(24px,5vw,48px);background:#0b1021eb;border-left:5px solid var(--warn);padding:.2em .65em;transform:translate(-50%,-50%) skewX(-7deg)}
 .game-links a{font-size:15px;font-weight:700;color:var(--paper);text-underline-offset:5px;text-decoration-color:var(--go)}
 .game-links a:hover{color:var(--go)}
 @media(max-height:460px) and (orientation:landscape){#title .rec{display:none}}
@@ -559,9 +561,9 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
     <div class="eyebrow">PARK FORMOSA　/　3D 停車挑戰</div>
     <h1>停好<em>停滿</em></h1>
     <div class="en">PARK FORMOSA</div>
-    <p>開進台灣街巷，挑戰 12 個車位、完成車手委託，或試試 8 項汽車場考模擬。</p>
+    <p>挑戰 12 個台灣車位、完成車手委託，也能開發財車跑雨港夜班，或試試 8 項汽車場考。</p>
     <div class="row"><button class="btn primary" id="toLevels"><span>選擇關卡</span></button><button class="btn" id="toGarage"><span>車庫 · <span id="curVeh">跑車</span></span></button><button class="btn" id="toExam" style="background:var(--warn);color:var(--ink)"><span>考照模擬 · 場考</span></button></div>
-    <div class="row game-links"><a href="../">遊戲首頁</a><a href="../guide/parking-missions/">車手委託攻略</a><a href="../drive/">花蓮自由駕駛</a></div>
+    <div class="row game-links"><a href="../">遊戲首頁</a><a href="../harbor/">雨港夜班</a><a href="../guide/parking-missions/">車手委託攻略</a><a href="../drive/">花蓮自由駕駛</a></div>
     <a class="rec" href="https://sectools.tw/tools" target="_blank" rel="noopener author">由 <b>sectools.tw</b> 製作與維護 ↗</a>
     <p class="small kbhelp">電腦：<kbd>W</kbd> 前進 <kbd>S</kbd> 倒車 <kbd>A</kbd><kbd>D</kbd> 方向盤 <kbd>空白鍵</kbd> 煞車 <kbd>C</kbd> 視角 <kbd>R</kbd> 重來　手機：直拿、橫拿都可以，左下轉方向盤、右下踩踏板。</p>
   </div>
@@ -896,7 +898,7 @@ function targetTex(arrowTxt) {
     g.fillStyle = 'rgba(47,224,138,.32)'; g.fillRect(0, 0, w, h);
     g.strokeStyle = 'rgba(47,224,138,1)'; g.lineWidth = 22; g.strokeRect(11, 11, w - 22, h - 22);
     g.fillStyle = 'rgba(47,224,138,.9)'; g.beginPath(); g.moveTo(w / 2, 40); g.lineTo(w / 2 + 62, 140); g.lineTo(w / 2 + 22, 140); g.lineTo(w / 2 + 22, 230); g.lineTo(w / 2 - 22, 230); g.lineTo(w / 2 - 22, 140); g.lineTo(w / 2 - 62, 140); g.closePath(); g.fill();
-    g.save(); g.translate(w / 2, h * 0.68); g.rotate(Math.PI); g.font = `900 64px "Barlow Condensed", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', 0, 0); g.restore();
+    g.save(); g.translate(w / 2, h * 0.68); g.font = `900 64px "Barlow Condensed", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', 0, 0); g.restore();
     g.save(); g.translate(w / 2, h * 0.82); g.font = `900 34px ${ZH}`; g.textAlign = 'center'; g.fillText(arrowTxt, 0, 0); g.restore();
   });
 }
@@ -1385,12 +1387,23 @@ function newLevel() {
 }
 const tgtMeshes = { mesh: null };
 function setTarget(K, t) {
-  if (K.goal) K.g.remove(K.goal);
+  if (K.goal) {
+    K.g.remove(K.goal);
+    const materials = new Set();
+    for (const piece of K.goal.children) {
+      piece.geometry.dispose();
+      materials.add(piece.material);
+    }
+    for (const mat of materials) { mat.map?.dispose(); mat.dispose(); }
+  }
   K.goal = new THREE.Group(); K.g.add(K.goal);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(t.w, t.l), new THREE.MeshBasicMaterial({ map: targetTex(t.label ?? (t.rev ? '倒車入庫' : '車頭朝前')), transparent: true, depthWrite: false, toneMapped: false }));
   m.rotation.set(-Math.PI / 2, t.rot + Math.PI, 0, 'YXZ'); m.position.set(t.cx, 0.02, t.cz); // plane +Y maps to -facing, so turn it round
   K.goal.add(m); tgtMeshes.mesh = m;
-  const gm = glow('#2fe08a', 1.6), c = Math.cos(t.rot), sn = Math.sin(t.rot);
+  const gm = new THREE.MeshBasicMaterial({
+    color: new THREE.Color('#2fe08a').multiplyScalar(1.6 * LIGHTS[lightKey].glow), toneMapped: false
+  });
+  const c = Math.cos(t.rot), sn = Math.sin(t.rot);
   for (const [u, v, w, l] of [[-t.w / 2, 0, 0.08, t.l], [t.w / 2, 0, 0.08, t.l], [0, -t.l / 2, t.w, 0.08], [0, t.l / 2, t.w, 0.08]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, l), gm); b.position.set(t.cx + c * u + sn * v, 0.04, t.cz - sn * u + c * v); b.rotation.y = t.rot; K.goal.add(b); }
   t.rect = Rect(t.cx, t.cz, t.w / 2, t.l / 2, t.rot);
 }
@@ -1782,6 +1795,223 @@ const audio = {
   }
 };
 
+/* Rain Harbor runs are independent of the garage, contracts and 36-star campaign. */
+const PORT = [
+  {
+    id: 'pier', name: '一號岸線', place: '東岸倉庫', time: 65, par: 21,
+    desc: '先停進第一個綠框取貨，再沿著岸線直走，把六箱零件交給岸邊的維修班。',
+    tips: ['前方剩 2 公尺左右就鬆開油門，輕點煞車修正。', '車斗綁上橘色帶子，才算裝好貨。'],
+    start: [0, -16, 0], pickup: [0, -6], drop: [0, 12],
+    dispatch: '裝好貨了，直走到岸邊的綠框。'
+  },
+  {
+    id: 'crossing', name: '交叉棧道', place: '轉運區', time: 95, par: 36,
+    desc: '取完貨後往左前方換道。堆高機在黃網線內來回搬貨，抓準空檔再通過。',
+    tips: ['在取貨格等堆高機離開，別停在黃網線裡。', '切到俯視，用小地圖的虛線對準左前方的交貨格。'],
+    start: [-2.4, -17, 0], pickup: [-2.4, -8], drop: [2.4, 13],
+    dispatch: '左前方交貨，先讓堆高機通過。'
+  },
+  {
+    id: 'berth', name: '末班船', place: '三號月台', time: 110, par: 45,
+    desc: '先往前取貨。船邊沒地方迴轉，得把車尾往左後方帶，倒進兩排貨櫃之間。',
+    tips: ['先往左倒，再向右修正，讓車尾對正月台。', '車頭要朝外。快進格時回正，留意兩側的貨櫃。'],
+    start: [-3.7, -5, 0], pickup: [-3.7, 10], drop: [0, -14], reverse: true,
+    dispatch: '切俯視，往左後方倒進三號月台。'
+  }
+];
+for (const lv of PORT) {
+  lv.light = 'night';
+  lv.rules = ['擦撞即失敗'];
+}
+const stages = [...LEVELS, ...PORT];
+const portNumber = i => String(i - LEVELS.length + 1).padStart(2, '0');
+const atPort = () => curLevel >= LEVELS.length;
+const portHub = () => location.assign(artPath + '../harbor/#routes');
+const portTruck = { ...VEH.find(v => v.id === 'truck'), hidden: true, name: 'PF-07 發財車', build: deliveryTruck };
+
+function beam(parent, mat, x, y, z, w, h, d) {
+  const m = new THREE.Mesh(boxGeo1, mat);
+  m.position.set(x, y, z); m.scale.set(w, h, d); parent.add(m);
+  return m;
+}
+
+function deliveryTruck() {
+  const truck = buildTruck('#119bde'), cargo = new THREE.Group();
+  truck.body.add(cargo); truck.cargo = cargo;
+  const carton = new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#eaa866'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffd49d'; g.fillRect(108, 0, 40, h);
+    g.fillStyle = '#fff8e1'; g.fillRect(140, 130, 98, 92); g.fillStyle = '#593c26';
+    g.font = 'bold 22px monospace'; g.fillText('PF-07', 152, 165);
+    for (let i = 0; i < 17; i++) g.fillRect(150 + i * 4.6, 175, 1 + i % 3, 32);
+    g.font = 'bold 46px sans-serif'; g.fillText('↑↑', 16, 210); speckle(g,w,h,7);
+  }) });
+  const belt = new THREE.MeshStandardMaterial({ color: '#ff7218', emissive: '#913100' });
+  for (const x of [-.407, .407]) for (const z of [-1.77, -.83, .11])
+    beam(cargo, carton, x, .84, z, .794, .83, .91).castShadow = true;
+  for (const z of [-1.56, -.14]) {
+    beam(cargo, belt, 0, 1.67, z, 1.66, .03, .085);
+    for (const x of [-.82,.82]) beam(cargo, belt, x, .86, z, .025, .84, .085);
+  }
+  const plate = new THREE.MeshBasicMaterial({ map: canvasTex(512,128,g=>{
+    g.fillStyle = '#eff0ec'; g.fillRect(0,0,512,128);
+    g.font = 'bold 89px monospace'; g.textAlign = 'center'; g.fillStyle = '#182138'; g.fillText('PF-07',256,97);
+  }) });
+  beam(truck.body, plate, 0, .5, -2.35, .72, .18, .015);
+  const tail = new THREE.MeshStandardMaterial({map:canvasTex(512,120,g=>{
+    g.fillStyle='#c4dafa'; g.fillRect(0,0,512,120);
+    g.fillStyle='#537391'; g.fillRect(0,20,512,82);
+    g.fillStyle='#b5cce3'; g.fillRect(0,25,512,77);
+    g.fillStyle='#233c5c'; g.font='italic bold 49px sans-serif'; g.fillText('FORMOSA',115,82);
+    for(const x of [48,405]){
+      g.fillStyle='#fa5f28'; g.fillRect(x,39,58,48);
+      g.fillStyle='#ffdb6c'; g.fillRect(x+22,39,16,48);
+    }
+  })});
+  beam(truck.body, tail, 0, .83, -2.318, 1.74, .42, .014);
+  for (const x of [-.69,.69]) beam(truck.body,headMat,x,1.89,.83,.14,.045,.05);
+  beam(truck.body, truck.paint, 0, 1.26, -2.305, 1.78, .045, .055);
+  beam(truck.body, glassMat, 0, 1.54, .822, 1.41, .35, .045);
+  for (const x of [-.76,.76]) {
+    beam(truck.body, darkMat, x, .11, -1.92, .295, .36, .04);
+    beam(truck.body, MAT.steel, x, .9, -2.33, .07, .32, .039);
+  }
+  return truck;
+}
+
+function portRain(K) {
+  const geometry = new THREE.BufferGeometry(), points = new Float32Array((isTouch ? 650 : 1300) * 6);
+  for (let i=0; i<points.length; i+=6) {
+    points[i] = rand()*34-17; points[i+1] = rand()*14; points[i+2] = rand()*50-25;
+    points[i+3] = points[i]+.08; points[i+5] = points[i+2]+.035;
+  }
+  const pos = new THREE.BufferAttribute(points,3).setUsage(THREE.DynamicDrawUsage);
+  geometry.setAttribute('position',pos);
+  const rain = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({color:0xc5deff,transparent:true,opacity:.24,depthWrite:false}));
+  rain.frustumCulled = false; K.g.add(rain);
+  K.weather = dt => {
+    rain.visible = !reduceMotion.matches;
+    if (!rain.visible) return;
+    for (let i=0; i<points.length; i+=6) {
+      points[i+1] = (points[i+1] + 14 - dt * (10 + i%5)) % 14;
+      points[i+4] = points[i+1]+.31;
+    }
+    pos.needsUpdate = true;
+  };
+}
+
+function crossTraffic(K) {
+  for (let x=-12; x<=12; x+=2) for (const s of [-1,1]) K.line(x,-1.6,x+s*3.2,1.6,{mat:MAT.yellow,w:.095});
+  for (const z of [-1.6,1.6]) K.line(-14,z,14,z,{mat:MAT.yellow});
+  const lift = new THREE.Group(), yellow = new THREE.MeshStandardMaterial({color:'#ffad00', emissive:'#613000'});
+  K.g.add(lift);
+  beam(lift, yellow, -.35,.22,0, 2,.88,1.34).castShadow = true;
+  beam(lift, darkMat, -.37,1.1,0, 1.73,1.25,1.21);
+  beam(lift, glassMat, -.37,1.18,0, 1.61,1.09,1.25);
+  beam(lift, yellow, -.37,2.35,0, 1.9,.15,1.37);
+  const beacon = beam(lift,glow('#ff9322',2),-.45,2.5,0,.24,.2,.24);
+  const wheel = new THREE.CylinderGeometry(.32,.32,.2,14);
+  for (const s of [-1,1]) {
+    beam(lift, MAT.steel, .76,.15,s*.47, .14,2.65,.14);
+    beam(lift, MAT.steel, 1.25,.15,s*.47, 1.1,.1,.14);
+    for (const x of [-.94,.37]) {
+      const tyre = new THREE.Mesh(wheel,tyreMat);
+      tyre.position.set(x,.33,s*.67); tyre.rotation.x=Math.PI/2; lift.add(tyre);
+    }
+  }
+  beam(lift,MAT.hazard,1.32,.26,0,.9,.8,1.22);
+  K.movers.push({ r:Rect(0,0,1.82,.78), label:'堆高機', t:0, update(dt) {
+    this.t+=dt;
+    this.r.cx = lift.position.x = -10.7*Math.cos(this.t*Math.PI/9);
+    beacon.visible = reduceMotion.matches || this.t%1 < .56;
+  }});
+}
+
+function buildPort(K, lv) {
+  const num = portNumber(curLevel), [px,pz]=lv.pickup, [dx,dz]=lv.drop;
+  const wet = asphaltTex.clone(); wet.repeat.set(7,10);
+  K.ground(32,46,new THREE.MeshStandardMaterial({map:wet,color:0x7796c3,roughness:.29,metalness:.33}));
+  K.ground(260,260,MAT.sea,0,0,-.6);
+  for (const s of [-1,1]) {
+    K.solid(Rect(0,s*22,16,.25),'護欄',.6,MAT.hazard);
+    K.solid(Rect(s*15.5,0,.25,22),'護欄',.6,MAT.concrete);
+    K.houses(Array.from({length:21},(_,i)=>({x:i*5-50,z:s*(45+rand()*16),h:5+rand()*19,w:5,d:7,color:'#7789ae',solid:false})));
+  }
+  const gantry = new THREE.MeshStandardMaterial({color:'#ff5436',emissive:'#702012'});
+  const flood = glow('#ffdeaa',2), marker = glow('#ff2424',2);
+  for (const s of [-1,1]) {
+    const x = s*15, z = s*24;
+    for (const side of [-1,1]) {
+      beam(K.g,gantry,x+side*6,-1,z,.8,19,1.2);
+      beam(K.g,gantry,x,8,z,.6,9,.8).rotation.z = side*.65;
+      beam(K.g,marker,x+side*6,18,z,.35,.4,.35);
+      beam(K.g,MAT.steel,x+side*.92,6,z,.07,10,.07);
+    }
+    beam(K.g,gantry,x,16,z,21,1.7,1.4);
+    beam(K.g,flood,x,15.8,z,6,.16,1.4);
+    beam(K.g,MAT.hazard,x,5.5,z,4,.6,1.4);
+    K.light(x*.56,6,s*16,0xff8236,165,20);
+  }
+  const freight = ['#bf452c','#175cb7','#0d838b','#e59025'].map((color,k) =>
+    new THREE.MeshStandardMaterial({roughness:.44, map:canvasTex(512,256,(g,w,h)=>{
+      g.fillStyle=color; g.fillRect(0,0,w,h);
+      for(let x=8;x<w;x+=21) {
+        g.fillStyle='#0004'; g.fillRect(x,6,10,h-12);
+        g.fillStyle='#fff3'; g.fillRect(x+10,6,3,h-12);
+      }
+      if (k === 2) {
+        g.fillStyle='#fffa'; g.font='italic 900 64px sans-serif'; g.fillText('FORMOSA',69,148);
+      } else if (k === 0) {
+        g.fillStyle='#fff9'; g.font='bold 74px monospace'; g.fillText('» 07',36,106);
+      } else {
+        g.fillStyle='#0c2038a8'; g.fillRect(309,42,171,88);
+        g.fillStyle='#fff'; g.font='bold 24px monospace'; g.fillText('PFU  1579'+k,323,76);
+        g.fillText('TW  /  22G',323,109);
+      }
+      g.fillStyle='#ffeacf'; g.font='bold 19px monospace'; g.fillText('PFU   07291'+k,335,219);
+      for (const x of [16,455]) {g.fillStyle='#ffc441';g.fillRect(x,14,41,10);}
+      g.fillStyle='#0006'; for(const y of [0,h-10])g.fillRect(0,y,w,10);
+      speckle(g,w,h,10);
+    })}));
+  function stack(x,z,count,k) {
+    K.solid(Rect(x,z,1.24,3.05),'貨櫃',count*2.6);
+    for (let j=0;j<count;j++) {
+      const b=beam(K.g,freight[(j+k)%4],x,j*2.6,z,6.1,2.58,2.48);
+      b.rotation.y=Math.PI/2; b.castShadow=b.receiveShadow=true;
+    }
+  }
+  for (const s of [-1,1]) {
+    for (let k=0;k<6;k++) {
+      if(lv.id==='crossing' && (k===2 || k===3)) continue;
+      stack(s*9.4, (k-2.5)*6.2, 1+(k+s+2)%3, k+s+1);
+    }
+    for (const z of [-12,9]) K.lamp(7*s,z);
+    stack(dx+s*(lv.reverse ? 3.48 : 4.15),dz,2,s+1);
+    const x=dx+s*(lv.reverse ? 2.18 : 2.72);
+    K.line(x,dz-3,x,dz+3,{mat:MAT.yellow,w:.2});
+    K.cone(x,dz+(lv.reverse ? 3.6 : -3.6));
+    K.line(px+s*2.3,pz-3.6,px+s*2.3,pz+3.6,{mat:MAT.yellow});
+  }
+  K.solid(Rect(dx,dz+(lv.reverse?-5:5),2.65,.16),'月台護欄',.6,MAT.hazard);
+  K.sign(dx,dz+(lv.reverse?-5:5),lv.reverse?0:Math.PI,'交貨月台　'+num,'FORMOSA   /   PIER '+num,'#ffc23b','#161d31',5.3,1.35,2.8);
+  K.light(px+2,4,pz,0x81cfff,94,15);
+  K.light(4,3,-18,0xff882c,88,12);
+  K.light(dx,4,dz,0xffbe82,136,14);
+  K.light(-4,4,-15,0x7bbaff,125,17);
+  if (lv.id==='crossing') crossTraffic(K);
+  portRain(K);
+  K.drop = {cx:dx,cz:dz,rot:0,w:lv.reverse?3.1:3.5,l:6.4,tol:8,rev:lv.reverse,label:lv.reverse?'倒車交貨':'交貨'};
+  return {start:lv.start, target:{cx:px,cz:pz,rot:0,w:3.8,l:6.8,tol:10,label:'取貨'},cam:{dist:8,h:4.25}};
+}
+
+function loadCargo(lv) {
+  player.cargo.visible = true; moveTarget(L.drop); holdT = 0;
+  history.length = 0; // never rewind across the loading stop
+  $('hName').textContent = '交貨  2/2';
+  audio.tone(880,.16,.12,'triangle');
+  setStatus(lv.dispatch, null, null);
+  toast('裝貨完成');
+}
+
 /* =========================================================
    input: W/S drive, A/D wheel, space brake; touch wheel + pedals; gamepad
    ========================================================= */
@@ -2166,12 +2396,28 @@ function renderLevels() {
   $('totalStars').textContent = `★ ${tot} / ${LEVELS.length * 3}`;
 }
 function loadLevel(i) {
+  const retryPort = i === curLevel && atPort();
   curLevel = i; rand = mulberry32(1000 + i * 77);
-  const lv = LEVELS[i];
+  const lv = stages[i];
+  if (atPort()) {
+    practice = false;
+    document.body.classList.add('harbor');
+    if (V !== portTruck) mountVehicle(portTruck);
+    player.cargo.visible = false;
+    document.documentElement.style.setProperty('--portrait', 'url("' + artPath + 'cheng.webp")');
+    $('driverName').textContent = '阿澄';
+    $('hHint').hidden = $('inGarage').hidden = true;
+    for (const id of ['inBack', 'resList']) $(id).firstElementChild.textContent = '夜班路線';
+    if (retryPort) {
+      moveTarget(L.pickup); clearHint(); resetCar(); return;
+    }
+  }
   L = newLevel();
-  const spec = lv.build(L);
-  L.target = spec.target; L.start = spec.start; L.cam = spec.cam; setTarget(L, L.target);
-  setLight(lv.light); winUniform.value = lv.light === 'night' ? 1.1 : lv.light === 'sunset' ? 0.8 : 0.25;
+  const spec = atPort() ? buildPort(L, lv) : lv.build(L);
+  if (atPort()) L.pickup = spec.target;
+  L.target = spec.target; L.start = spec.start; L.cam = spec.cam;
+  setLight(lv.light); setTarget(L, L.target);
+  winUniform.value = lv.light === 'night' ? 1.1 : lv.light === 'sunset' ? 0.8 : 0.25;
   clearHint(); resetCar();
 }
 function resetCar() {
@@ -2179,13 +2425,18 @@ function resetCar() {
   for (const m of L.movers) { m.t = 0; m.update(0); }
 }
 function openIntro(i) {
-  loadLevel(i); const lv = LEVELS[i];
-  $('inNo').textContent = `LEVEL ${i + 1} · ${lv.place}`; $('inName').textContent = lv.name; $('inDesc').textContent = lv.desc;
+  loadLevel(i); const lv = stages[i];
+  $('inNo').textContent = atPort() ? `雨港夜班 ${portNumber(i)} · ${lv.place}` : `LEVEL ${i + 1} · ${lv.place}`; $('inName').textContent = lv.name; $('inDesc').textContent = lv.desc;
   $('inRules').innerHTML = ''; for (const r of [...lv.rules, `上限 ${fmtT(lv.time)}`, `目標 ${fmtT(lv.par)}`]) { const c = document.createElement('span'); c.className = 'chip' + (r.includes('失敗') ? ' red' : ''); c.textContent = r; $('inRules').append(c); }
   $('inTips').innerHTML = ''; for (const t of lv.tips) { const li = document.createElement('li'); li.textContent = t; $('inTips').append(li); }
   $('inJob').hidden = false;
-  $('jobName').textContent = (completed()[lv.id] ? '✓ 已完成' : '車手委託') + '  /  ' + jobs[lv.id][0];
-  $('jobTask').textContent = practice ? '練習中，關閉練習模式即可挑戰。' : jobs[lv.id][1] + '，不用提示或倒帶。';
+  if (atPort()) {
+    $('jobName').textContent = '阿澄的派車單　/　PF-07';
+    $('jobTask').textContent = '取貨 → ' + (lv.reverse ? '倒車交貨' : '交貨') + '，兩站都要全車入框，鬆開油門停穩一秒。';
+  } else {
+    $('jobName').textContent = (completed()[lv.id] ? '✓ 已完成' : '車手委託') + '  /  ' + jobs[lv.id][0];
+    $('jobTask').textContent = practice ? '練習中，關閉練習模式即可挑戰。' : jobs[lv.id][1] + '，不用提示或倒帶。';
+  }
   const ok = canUse(lv, V);
   $('inVeh').textContent = ok ? `使用車輛：${V.name}（長 ${(V.hl * 2).toFixed(1)} m・寬 ${(V.hw * 2).toFixed(1)} m・迴轉半徑 ${turnRadius(V).toFixed(1)} m）` : `${V.name}停不進這一格（車太大），請先換車。`;
   $('inVeh').classList.toggle('blocked', !ok);
@@ -2197,7 +2448,7 @@ function openIntro(i) {
 }
 function beginDrive() {
   audio.init();
-  const lv = LEVELS[curLevel];
+  const lv = stages[curLevel];
   if (!canUse(lv, V)) return;
   lastMotion = changes = 0; wentForward = wentBack = false;
   toggleMap(store.get('map', !isTouch && innerWidth >= 960));
@@ -2207,10 +2458,11 @@ function beginDrive() {
   state = 'play'; ended = false; runT = 0; holdT = 0; snapCam = true; assisted = false; bumped = 0; rewindsLeft = 2; history.length = 0; lastSuccess = false; clearHint();
   show(null); $('hud').hidden = false; $('touch').classList.add('on');
   confetti.visible = false;
-  $('hLv').textContent = 'LV' + (curLevel + 1); $('hName').textContent = lv.name;
+  $('hLv').textContent = atPort() ? '夜班 ' + portNumber(curLevel) : 'LV' + (curLevel + 1);
+  $('hName').textContent = atPort() ? '取貨  1/2' : lv.name;
   $('hRules').innerHTML = ''; if (practice) { const c = document.createElement('span'); c.className = 'chip'; c.textContent = '練習模式'; $('hRules').append(c); } for (const r of lv.rules) { const c = document.createElement('span'); c.className = 'chip red'; c.textContent = r; $('hRules').append(c); }
   $('hPar').textContent = '目標 ' + fmtT(lv.par); $('hCam').textContent = (narrow() ? '' : '視角：') + CAMS[camMode]; updateHintBtn();
-  setStatus((practice ? '練習模式・' : '') + (L.target.rev ? '倒車入庫：把車倒進綠色框，車頭朝外' : '把車停進綠色框'), null, null);
+  setStatus((practice ? '練習模式・' : '') + directions(), null, null);
   keyHelp = setTimeout(() => $('keys').classList.add('fade'), 8000);
   maybeCoach(); renderChecklist(null);
 }
@@ -2220,44 +2472,65 @@ function pause(on) {
     state = 'pause'; show('pause'); $('pResume').focus();
     const ex = mode === 'exam';
     $('pauseJob').hidden = ex;
-    if (!ex) {
-      const id = LEVELS[curLevel].id;
+    if (atPort()) {
+      $('pauseJob').textContent = stages[curLevel].name + ' · ' + (player.cargo.visible ? stages[curLevel].dispatch : '停入第一個綠框取貨。');
+    } else if (!ex) {
+      const id = stages[curLevel].id;
       $('pauseJob').textContent = jobs[id][0] + ' · ' + (jobProgress(id, 0, 0) || jobs[id][1]) + '　已換向 ' + changes + ' 次';
     }
-    $('pRetry').firstElementChild.textContent = ex ? '重考本項' : '重來本關'; $('pList').firstElementChild.textContent = ex ? '考照選單' : '關卡列表';
-    $('pHint').hidden = ex; $('pGiveUp').hidden = !ex; $('pCam').firstElementChild.textContent = '視角：' + CAMS[camMode];
+    $('pRetry').firstElementChild.textContent = ex ? '重考本項' : '重來本關'; $('pList').firstElementChild.textContent = ex ? '考照選單' : atPort() ? '夜班路線' : '關卡列表';
+    $('pHint').hidden = ex || atPort(); $('pGiveUp').hidden = !ex; $('pCam').firstElementChild.textContent = '視角：' + CAMS[camMode];
     if (!ex) $('pHint').firstElementChild.textContent = `提示路線 ×${hintsLeft()}`;
   }
   else if (!on && state === 'pause') { state = 'play'; show(null); }
 }
 function finish(success, reason) {
   if (ended) return; ended = true; state = 'result'; lastSuccess = success; failT = runT; searching = null;
-  const lv = LEVELS[curLevel], t = L.target.rect;
+  const lv = stages[curLevel], t = L.target.rect;
   const [u] = toLocal(t, car.x, car.z), angErr = Math.abs(wrapAngle(car.h - t.rot)) / DEG;
   let stars = 0;
   let gained = 0;
-  const record = store.get('best2', {})[lv.id];
+  const dispatches = store.get('harbor', {});
+  const entry = dispatches[lv.id] || { stars: 0, fails: 0 };
+  const record = atPort() ? entry.best : store.get('best2', {})[lv.id];
   const newBest = success && (!record || runT < record);
   $('resJob').hidden = !success;
-  if (success) $('resJob').textContent = resolveJob(lv, Math.abs(u)*100, angErr);
+  if (success) $('resJob').textContent = atPort() ? '✓ 六箱貨物已送達 · ' + lv.place : resolveJob(lv, Math.abs(u)*100, angErr);
   if (success) {
     stars = 1 + (runT <= lv.par ? 1 : 0) + (runT <= lv.par && Math.abs(u) <= 0.15 && angErr <= 1.5 ? 1 : 0); if (assisted) stars = Math.min(stars, 2); if (practice) stars = 1;
-    const st = starMap(), before = st[lv.id] || 0; st[lv.id] = Math.max(before, stars); store.set('stars2', st); gained = st[lv.id] - before;
-    if (gained > 0) store.set('hints', Math.min(9, hintsLeft() + gained));
-    const bt = store.get('best2', {}); if (!bt[lv.id] || runT < bt[lv.id]) { bt[lv.id] = runT; store.set('best2', bt); }
+    if (atPort()) {
+      gained = Math.max(0, stars - entry.stars);
+      entry.stars += gained;
+      if (newBest) entry.best = runT;
+    } else {
+      const st = starMap(), before = st[lv.id] || 0; st[lv.id] = Math.max(before, stars); store.set('stars2', st); gained = st[lv.id] - before;
+      if (gained > 0) store.set('hints', Math.min(9, hintsLeft() + gained));
+      const bt = store.get('best2', {}); if (!bt[lv.id] || runT < bt[lv.id]) { bt[lv.id] = runT; store.set('best2', bt); }
+    }
     audio.tone(784, 0.12, 0.14, 'triangle'); audio.tone(988, 0.12, 0.14, 'triangle', 0.12); audio.tone(1319, 0.3, 0.14, 'triangle', 0.24);
     confettiBurst(); celebrateT = 0;
   }
-  else { const f = store.get('fails2', {}); f[lv.id] = (f[lv.id] || 0) + 1; store.set('fails2', f); if (reason !== '時間到') { audio.crash(); shakeT = 0.5; car.flash = 1; $('flash').classList.add('on'); setTimeout(() => $('flash').classList.remove('on'), 500); } }
+  else {
+    if (atPort()) entry.fails++;
+    else { const f = store.get('fails2', {}); f[lv.id] = (f[lv.id] || 0) + 1; store.set('fails2', f); }
+    if (reason !== '時間到') {
+      audio.crash(); shakeT = 0.5; car.flash = 1; $('flash').classList.add('on');
+      setTimeout(() => $('flash').classList.remove('on'), 500);
+    }
+  }
+  if (atPort()) {
+    dispatches[lv.id] = entry;
+    store.set('harbor', dispatches);
+  }
   const canRewind = !success && reason !== '時間到' && rewindsLeft > 0 && history.length > 0;
   $('resRewind').hidden = !canRewind; if (canRewind) $('resRewind').firstElementChild.textContent = `倒帶 3 秒（剩 ${rewindsLeft} 次）`;
   $('resAssist').hidden = success ? (!assisted || practice) : !canRewind;
   $('resAssist').textContent = success ? (assisted ? '這次用了提示或倒帶，最多兩顆星。' : '') : (canRewind ? '倒帶可以回到 3 秒前接著停，但這次最多只能拿兩顆星。' : '');
   const card = $('resCard'); card.classList.toggle('fail', !success);
-  $('resNo').textContent = `LEVEL ${curLevel + 1} · ${lv.name}`;
+  $('resNo').textContent = atPort() ? `雨港夜班 ${portNumber(curLevel)} · ${lv.name}` : `LEVEL ${curLevel + 1} · ${lv.name}`;
   $('resTitle').textContent = success ? (stars === 3 ? '完美入庫！' : '停好了！') : reason + '！';
   $('resStars').innerHTML = success ? [0, 1, 2].map(k => `<span class="${k < stars ? 'on' : ''}" style="animation-delay:${(0.2 + k * 0.2).toFixed(1)}s">★</span>`).join('') : '';
-  const fails = failsOf(curLevel);
+  const fails = atPort() ? entry.fails : failsOf(curLevel);
   let feedback;
   if (!success) {
     feedback = reason === '時間到' ? '先看小地圖找出車位，轉向時再切俯視。' : lv.tips[0];
@@ -2274,25 +2547,41 @@ function finish(success, reason) {
   add(recordTime(runT), newBest ? '個人最佳' : '用時');
   add(success ? Math.round(Math.abs(u) * 100) + ' cm' : changes, success ? '左右偏移' : '換向次數');
   add(success ? angErr.toFixed(1) + '°' : fails, success ? '角度誤差' : '累積失敗');
-  const hasNext = curLevel < LEVELS.length - 1 && unlocked(curLevel + 1);
+  const hasNext = atPort() ? curLevel < stages.length - 1 : curLevel < LEVELS.length - 1 && unlocked(curLevel + 1);
   $('resNext').hidden = !hasNext;
   $('resNext').firstElementChild.textContent = success ? '下一關 →' : '先跳過 →';
   setTimeout(() => { if (state === 'result' && ended) { show('result'); $('hud').hidden = true; $('touch').classList.remove('on'); (canRewind ? $('resRewind') : hasNext && success ? $('resNext') : $('resRetry')).focus(); } }, success ? 1600 : 1100);
 }
+function directions() {
+  if (atPort()) {
+    if (L.target === L.pickup) return '取貨格內停穩一秒';
+    if (L.target.rev && car.z < -5) return '方向盤回正，慢慢倒進綠框';
+    if (!L.target.rev && car.z > 3) return '對準月台招牌，停進交貨格';
+    return stages[curLevel].dispatch;
+  }
+  return L.target.rev ? '倒車入庫：把車倒進綠色框，車頭朝外' : '把車停進綠色框';
+}
 function evaluate(dt) {
   const t = L.target.rect, inside = corners(carRect()).every(([x, z]) => inRect(t, x, z));
   const diff = wrapAngle(car.h - t.rot), ang = Math.abs(diff) / DEG;
-  const lv = LEVELS[curLevel];
+  const lv = stages[curLevel];
   if (runT > lv.time) return finish(false, '時間到');
   if (inside && ang <= L.target.tol) {
     const still = Math.abs(car.v) < 0.04 && car.gear === 'N';
-    if (still) { holdT += dt; setStatus('停穩中…放開踏板', 'ok', holdT / 1.0); if (holdT >= 1.0) finish(true); }
-    else { holdT = 0; setStatus('在框內了，停下來並放開踏板', 'ok', 0); }
+    if (still) {
+      holdT += dt;
+      const pickup = atPort() && L.target === L.pickup;
+      setStatus(pickup ? '正在裝貨…' : '停穩中…放開踏板', 'ok', holdT);
+      if (holdT >= 1) {
+        if (pickup) loadCargo(lv);
+        else finish(true);
+      }
+    } else { holdT = 0; setStatus('在框內了，停下來並放開踏板', 'ok', 0); }
   } else {
     holdT = 0;
     if (inside && ang > 150) setStatus(L.target.rev ? '方向反了：要倒車入庫，車頭朝外' : '方向反了：車頭要朝內', 'bad', null);
     else if (inside) setStatus(`在框內，但車身歪了 ${ang.toFixed(0)}°（要 ${L.target.tol}° 以內）`, 'bad', null);
-    else { const cs = corners(carRect()).filter(([x, z]) => inRect(t, x, z)).length; setStatus(cs > 0 ? `還差一點，${4 - cs} 個角在框外` : (L.target.rev ? '倒車入庫：把車倒進綠色框，車頭朝外' : '把車停進綠色框'), null, null); }
+    else { const cs = corners(carRect()).filter(([x, z]) => inRect(t, x, z)).length; setStatus(cs > 0 ? `還差一點，${4 - cs} 個角在框外` : directions(), null, null); }
   }
 }
 
@@ -2365,6 +2654,7 @@ function drawHint(res) {
   hintMesh = m; scene.add(m); $('legend').hidden = false;
 }
 function useHint() {
+  if (atPort()) return;
   if (state !== 'play' || searching) return;
   if (hintsLeft() <= 0) { toast('提示用完了'); setStatus('提示用完了：新拿到的星星會補充提示次數', 'bad', null); return; }
   car.v = 0; searching = fullSearch(car.x, car.z, car.h); updateHintBtn(); setStatus('規劃路線中…', null, null);
@@ -2936,7 +3226,7 @@ LIVERIES.forEach((hex,i) => {
   b.setAttribute('aria-label', b.title); b.onclick = () => setLivery(i);
   $('swatches').append(b);
 });
-{
+if (!PORT.some(lv => location.hash === '#port-' + lv.id)) {
   const saved = VEH.find(v => !v.hidden && v.id === store.get('veh', 'gt'));
   // Migrate a previous single-colour save before switching to the other driver's car.
   if (saved && store.get('paint.' + saved.id, null) === null && store.get('liv', null) !== null) store.set('paint.' + saved.id, liv);
@@ -2949,15 +3239,19 @@ $('toLevels').onclick = () => { audio.init(); state = 'levels'; renderLevels(); 
 $('backTitle').onclick = () => { state = 'title'; show('title'); };
 $('inGo').onclick = () => (mode === 'exam' ? beginStation() : beginDrive());
 $('inBack').onclick = () => {
+  if (atPort()) return portHub();
   if (mode === 'exam') { leaveExam(); openExamMenu(); return; }
   state = 'levels'; renderLevels(); show('levelsScreen');
 };
 $('resRetry').onclick = () => startLevel(curLevel);
-$('resNext').onclick = () => openIntro(curLevel + 1);
-$('resList').onclick = () => { state = 'levels'; renderLevels(); show('levelsScreen'); };
+$('resNext').onclick = () => {
+  if (atPort()) window.history.replaceState(null, '', '#port-' + stages[curLevel + 1].id);
+  openIntro(curLevel + 1);
+};
+$('resList').onclick = () => { if (atPort()) return portHub(); state = 'levels'; renderLevels(); show('levelsScreen'); };
 $('pResume').onclick = () => pause(false);
 $('pRetry').onclick = () => (mode === 'exam' ? openStation(X.idx) : startLevel(curLevel));
-$('pList').onclick = () => { $('hud').hidden = true; $('touch').classList.remove('on'); if (mode === 'exam') { leaveExam(); openExamMenu(); } else { state = 'levels'; renderLevels(); show('levelsScreen'); } };
+$('pList').onclick = () => { if (atPort()) return portHub(); $('hud').hidden = true; $('touch').classList.remove('on'); if (mode === 'exam') { leaveExam(); openExamMenu(); } else { state = 'levels'; renderLevels(); show('levelsScreen'); } };
 $('pSound').onclick = () => audio.setOn(!audio.on); audio.setOn(audio.on);
 $('pCam').onclick = () => { cycleCam(); $('pCam').firstElementChild.textContent = '視角：' + CAMS[camMode]; };
 $('pHint').onclick = () => { pause(false); useHint(); };
@@ -2992,7 +3286,7 @@ function frame() {
     }
     if (!ended) { runT += dt; evaluate(dt); }
     updateSensors(); paintSensors();
-    const tl = LEVELS[curLevel].time - runT;
+    const tl = stages[curLevel].time - runT;
     $('hTime').textContent = fmtT(tl); $('hTime').classList.toggle('low', tl < 15);
     $('hSpeed').textContent = Math.round(Math.abs(car.v) * 3.6); $('hGear').textContent = car.gear; $('hGear').classList.toggle('r', car.gear === 'R');
     const wdeg = car.steer * WHEEL_LOCK; $('miniWheel').style.transform = `rotate(${wdeg.toFixed(0)}deg)`; $('wheelG').setAttribute('transform', `rotate(${(isTouch ? touchWheelDeg : wdeg).toFixed(1)})`);
@@ -3002,6 +3296,7 @@ function frame() {
   } else if (state === 'pause' || state === 'result') {
     audio.update(dt, 800, 0.02, 9);
   } else if (L && !coaching && state !== 'intro') { for (const m of L.movers) m.update(dt); }
+  if (L?.weather && state !== 'pause') L.weather(dt);
   // visuals
   const gy = state !== 'garage' && L && L.groundY ? L.groundY(car.x, car.z) : 0, pitch = state !== 'garage' && L && L.grade ? Math.atan(L.grade(car.x, car.z, car.h)) : 0;
   player.root.position.set(car.x, gy, car.z); player.root.rotation.set(-pitch, car.h, 0, 'YXZ');
@@ -3035,7 +3330,7 @@ function frame() {
   }
 }
 if (location.hash === '#dev') window.dev = {
-  car, LEVELS, VEH, startLevel, loadLevel, mountVehicle, hit: () => hitCheck(), goal: () => goalAt(car.x, car.z, car.h),
+  car, LEVELS, PORT, VEH, startLevel, loadLevel, mountVehicle, hit: () => hitCheck(), goal: () => goalAt(car.x, car.z, car.h),
   place(x, z, h) { Object.assign(car, { x, z, h, v: 0 }); }, finish: () => finish(true), get state() { return state; }, get L() { return L; },
   setCam: m => { camMode = m; snapCam = true; },
   hintNow() { const g = fullSearch(car.x, car.z, car.h); let r; do { r = g.next(); } while (!r.done); if (r.value) drawHint(r.value); return !!r.value; },
@@ -3043,10 +3338,14 @@ if (location.hash === '#dev') window.dev = {
   ex: { planTo(t) { const keep = L.target; L.target = { ...t, rect: Rect(t.cx, t.cz, t.w / 2, t.l / 2, t.rot) }; const r = this.plan(); L.target = keep; return r; }, X, EXAM, startExam, beginStation, setSignal, look, toggleBelt, frame: dt => examFrame(dt), get state() { return state; }, plan() { const g = fullSearch(car.x, car.z, car.h); let r; do { r = g.next(); } while (!r.done); return r.value && r.value.path.map(n => [n.x, n.z, n.h, n.dir]); } },
   solve(i, vid) { mountVehicle(VEH.find(v => v.id === vid)); loadLevel(i); const g = fullSearch(...L.start); let r; do { r = g.next(); } while (!r.done); return r.value ? { ok: true, switches: r.value.switches, exp: r.value.exp } : { ok: false }; }
 };
-loadLevel(0);
+if (player) loadLevel(0);
 // Home and guide links can open any individual level or station, even if locked.
 function routeHash() {
-  const h = location.hash.slice(1); if (!h || h === 'dev') return;
+  const h = location.hash.slice(1);
+  const port = PORT.findIndex(lv => h === 'port-' + lv.id);
+  if (atPort() || (port >= 0 && state !== 'title')) return location.reload();
+  if (port >= 0) return openIntro(LEVELS.length + port);
+  if (!h || h === 'dev') return;
   if (h === 'garage') { openGarage('title'); return; }
   if (h === 'levels') { state = 'levels'; renderLevels(); show('levelsScreen'); return; }
   if (h === 'exam') { openExamMenu(); return; }

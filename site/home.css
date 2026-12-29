@@ -412,3 +412,48 @@ kbd { font: 700 .9em/1.25 system-ui, sans-serif; padding: 2px 6px; background: #
   background: linear-gradient(95deg,#0d1121 22%,#0c112366),url("assets/stages/night.webp") right 45% / min(70%,520px) auto no-repeat, var(--ink);
 }
 .articles a[href$="parking-missions/"] span { color: var(--warn) }
+
+/* Night dispatch */
+.hero[data-driver=harbor] { --accent: var(--warn) }
+[data-car=harbor] .portrait { background-image: url(assets/cheng.webp) }
+.hero:not([data-driver=harbor]) .port-launch,
+[data-driver=harbor] .hero-copy > :is(.actions, .lead) { display:none }
+.port-launch b {
+  color: var(--warn);
+  font-size: 1.13em;
+  font-weight: 900;
+  margin-right: .36em;
+  padding-right: .7em;
+  border-right: 2px solid #ffeabe54;
+}
+.port-launch .primary::before { background: #ffbd30; box-shadow: 0 4px #bd6811 }
+.port-launch .primary:hover::before { background: #ffda69 }
+.shower { animation: showers 1.24s linear infinite }
+@keyframes showers { to { transform: translate(-161px,603px) } }
+.scenery:not(.moving) .shower, .visual[aria-hidden=true] .shower { animation-play-state: paused }
+.pier::before { background: url(assets/stages/port-crossing.webp) center / cover }
+.mode:nth-child(3) { --stripe: #52e2ff }
+.mode:nth-child(4) { --stripe: #c2a6ff }
+.articles a[href="harbor/#routes"] {
+  grid-column: 1 / -1;
+  background: linear-gradient(95deg,#0d1121 22%,#0c112366),url(assets/harbor.webp) right 27% / min(70%,520px) auto no-repeat, var(--ink);
+}
+@media(min-width:1041px) {
+  .modes { grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .mode { aspect-ratio: 1.7 }
+  .mode h3 { font-size: clamp(24px,2.04vw,34px) }
+  .mode .icon { width: 20px }
+}
+@media(min-width:761px) and (max-width:1040px) {
+  .modes { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .mode { aspect-ratio: 2.2 }
+  .drivers { gap: 10px }
+  .drivers button { gap: 2px; padding-right: 12px }
+}
+@media(max-width:760px) {
+  .drivers { gap: 2.4vw; justify-content:center; width: 100% }
+  .drivers button { gap: 1px; width: min(28%,120px); height: clamp(39px,12vw,52px) }
+  .drivers small { font-size: clamp(10px,2.75vw,13px); white-space:nowrap; letter-spacing:0 }
+  .drivers span { font-size: 14px }
+  .port-launch .lead { font-size: min(4vw,17px) }
+}

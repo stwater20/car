@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雨港夜班｜發財車送貨遊戲、3 關倒車與停車攻略｜停好停滿</title>
+<meta name="description" content="免費玩《停好停滿》雨港夜班。開著 PF-07 發財車在雨夜碼頭取貨，穿越堆高機的黃網線，再倒車交貨。看 3 關實景與三星技巧，手機、電腦都能直接出車，不必先解鎖貨車。">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#090b13">
+<link rel="canonical" href="https://car.sectools.tw/harbor/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../assets/harbor.webp" fetchpriority="high">
+<link rel="stylesheet" href="../park.css">
+<link rel="stylesheet" href="harbor.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="停好停滿 Park Formosa">
+<meta property="og:url" content="https://car.sectools.tw/harbor/">
+<meta property="og:title" content="雨港夜班｜跟阿澄開發財車送貨">
+<meta property="og:description" content="第一趟學會停準，第二趟看準空檔，第三趟倒進月台。免費網頁遊戲，附三關實景攻略。">
+<meta property="og:image" content="https://car.sectools.tw/assets/harbor-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="雨港夜班，阿澄與藍色 PF-07 發財車在碼頭待命">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="雨港夜班｜發財車送貨遊戲">
+<meta name="twitter:description" content="開著 PF-07 挑戰碼頭停車與倒車交貨，附三趟任務攻略。">
+<meta name="twitter:image" content="https://car.sectools.tw/assets/harbor-share.jpg">
+<meta name="twitter:image:alt" content="雨港夜班，阿澄與藍色 PF-07 發財車在碼頭待命">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"CollectionPage","@id":"https://car.sectools.tw/harbor/","url":"https://car.sectools.tw/harbor/",
+      "name":"雨港夜班｜發財車送貨遊戲與停車攻略",
+      "description":"在碼頭開發財車取貨、避開堆高機和倒車交貨。三條路線可直接挑戰，附各關遊戲截圖與停車技巧。",
+      "isPartOf":{"@id":"https://car.sectools.tw/#website"},"about":{"@id":"https://car.sectools.tw/#game","@type":"VideoGame","name":"停好停滿 Park Formosa"},
+      "image":"https://car.sectools.tw/assets/harbor-share.jpg","inLanguage":"zh-Hant-TW",
+      "mainEntity":{"@type":"ItemList","name":"雨港夜班送貨路線","itemListElement":[
+        {"@type":"ListItem","position":1,"name":"一號岸線","url":"https://car.sectools.tw/harbor/#pier"},
+        {"@type":"ListItem","position":2,"name":"交叉棧道","url":"https://car.sectools.tw/harbor/#crossing"},
+        {"@type":"ListItem","position":3,"name":"末班船","url":"https://car.sectools.tw/harbor/#berth"}
+      ]}
+    },
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"停好停滿","item":"https://car.sectools.tw/"},
+      {"@type":"ListItem","position":2,"name":"雨港夜班","item":"https://car.sectools.tw/harbor/"}
+    ]}
+  ]
+}
+</script>
+<script src="harbor.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="停好停滿首頁"><img width="48" height="42" src="../favicon.svg" alt=""><span>PARK<br>FORMOSA</span></a>
+    <nav class="links" aria-label="夜班導覽"><a href="../">遊戲首頁</a><a href="#routes">夜班路線</a><a href="#tips">三星攻略</a></nav>
+  </div>
+</header>
+<main>
+  <section class="cover">
+    <img src="../assets/harbor.webp" fetchpriority="high" width="1877" height="838" alt="穿著黃色雨衣的阿澄拿起無線電，身邊的藍色發財車正要出港送貨">
+    <div class="wrap">
+      <div class="poster">
+        <b>停好停滿　／　PF-07</b>
+        <h1>雨港<span>夜班</span></h1>
+        <div lang="en">HARBOR NIGHT SHIFT</div>
+      </div>
+      <p>「聽得到嗎？我是阿澄。<br>最後一班船還沒走，這六箱交給你了。」</p>
+      <a class="go" href="../play/#port-pier" id="next">第一趟出車</a>
+      <a class="list" href="#routes">選擇路線 ↓</a>
+    </div>
+  </section>
+  <section id="routes" class="wrap">
+    <div class="heading">
+      <h2>夜班路線 <small>DISPATCH</small></h2>
+      <b id="score" hidden></b>
+    </div>
+    <p>三趟都能直接接單。每趟借你一台 PF-07 發財車，先在綠框內停穩一秒取貨。看到車斗綁上橘色帶子，再開往下一個綠框交貨。</p>
+    <article id="pier" data-route="pier">
+      <img src="../assets/stages/port-pier.webp" width="960" height="540" alt="空車沿著兩排貨櫃直行，前方為一號岸線第一個取貨格">
+      <div>
+        <small>東岸倉庫　／　目標 21 秒　限時 65 秒</small>
+        <h3><i>01</i> 一號岸線</h3>
+        <p>先別轉方向盤。直走 10 公尺就到取貨格中心，剩約 2 公尺時鬆開油門。第二站在正前方，盯著黃色月台招牌的中線，兩側留一樣寬就能停正。</p>
+        <footer><a class="go" href="../play/#port-pier" aria-label="挑戰一號岸線">立即出車</a><span></span></footer>
+      </div>
+    </article>
+    <article id="crossing" data-route="crossing">
+      <img loading="lazy" src="../assets/stages/port-crossing.webp" width="960" height="540" alt="發財車裝上紙箱後，堆高機沿著黃色網狀線橫越路口">
+      <div>
+        <small>轉運區　／　目標 36 秒　限時 95 秒</small>
+        <h3><i>02</i> 交叉棧道</h3>
+        <p>在取貨格看堆高機往哪走。等它通過車頭、往外側駛離再起步。交貨格在左前方，輕轉向左，車尾離開黃網線就向右修正。別在路口停下來喬角度。</p>
+        <footer><a class="go" href="../play/#port-crossing" aria-label="挑戰交叉棧道">立即出車</a><span></span></footer>
+      </div>
+    </article>
+    <article id="berth" data-route="berth">
+      <img loading="lazy" src="../assets/stages/port-berth.webp" width="960" height="540" alt="俯視載貨的 PF-07 倒向三號月台，車尾已對準兩個交通錐中間的綠框">
+      <div>
+        <small>三號月台　／　目標 45 秒　限時 110 秒</small>
+        <h3><i>03</i> 末班船</h3>
+        <p>取貨後切到俯視。交貨格在左後方，先往左倒，車尾快對到格子中線時，往右把車頭帶正。經過兩個三角錐前先回正，最後直直倒入，車頭朝外。</p>
+        <footer><a class="go" href="../play/#port-berth" aria-label="挑戰末班船">立即出車</a><span></span></footer>
+      </div>
+    </article>
+  </section>
+  <section id="tips" class="wrap">
+    <h2>發財車怎麼停到三星？</h2>
+    <p>時限內送達拿一星，兩站加起來沒超過目標秒數就有兩星。想拿第三星，交貨時還要把左右偏移控制在 15 公分內，角度誤差在 1.5° 以內。碰撞後可以倒帶，這趟最多兩星。</p>
+    <details open><summary>車子已經在綠框裡，為什麼沒有裝貨？</summary>
+      <p>車身四角都要進框，車頭朝箭頭方向。取貨時角度誤差要在 10° 內，交貨時要在 8° 內。放開前進和倒車，等檔位回到 N，停穩一秒。若車斗已裝好紙箱，下一站才是交貨格。</p>
+    </details>
+    <details><summary>手機怎麼倒車？電腦怎麼切俯視？</summary>
+      <p>手機按住右邊的倒車踏板，左手轉方向盤，點「回正」就能直退。電腦用 W、S 前進和倒車，A、D 轉向，空白鍵煞車，按 C 切換追車、俯視和駕駛視角。夜班沒有提示路線，可以打開小地圖看後輪軌跡。</p>
+    </details>
+    <details><summary>還沒拿到 20 顆星，可以開發財車嗎？</summary>
+      <p>可以。夜班提供專用的發財車，不用先解鎖。這裡的 9 顆星和最佳時間只記在目前瀏覽器，與一般停車挑戰的 36 顆星分開計算。想在其他關卡使用發財車，請到<a href="../play/#levels">停車挑戰</a>收集 20 顆星。</p>
+    </details>
+    <nav aria-label="延伸攻略"><a href="../guide/reverse-parking/">倒車入庫動態圖解 →</a><a href="../guide/parking-missions/">一般關卡與車色解鎖 →</a><a href="../">回到停好停滿 →</a></nav>
+  </section>
+</main>
+</body>
+</html>
