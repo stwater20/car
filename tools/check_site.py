@@ -94,6 +94,27 @@ def check():
         assert '../assets/stages/' + action + '.webp' in dispatch.links, slug
         assert items[i]['url'] == ORIGIN + 'harbor/#' + slug, slug
         assert items[i]['name'] == name and items[i]['position'] == i + 1, slug
+    tour = json.loads(game.split('id="tour-data">', 1)[1].split('</script>', 1)[0])
+    cars = json.loads(game.split('id="car-data">', 1)[1].split('</script>', 1)[0])
+    assert len(tour) == 4 and len(cars) == 7
+    assert {v['stamp'] for v in cars if 'stamp' in v} <= {lv['id'] for lv in tour}
+    assert {lv['car'] for lv in tour} <= {v['id'] for v in cars}
+    for section, records in [('tour',tour), ('cars',cars)]:
+        address = ORIGIN + section + '/'
+        guide = pages[address]
+        items = guide.graph[0]['@graph'][0]['mainEntity']['itemListElement']
+        assert len(records) == len(items) == len({r['id'] for r in records})
+        assert {item['url'] for item in items} == {address+'#'+r['id'] for r in records}
+        for record in records:
+            key = record['id']
+            assert key in guide.ids, key
+            if section == 'tour':
+                action = 'tour-' + key
+                actions.add(action)
+                assert '../play/#'+action in guide.links, key
+                assert '../assets/stages/'+action+'.webp' in guide.links, key
+            else:
+                assert '../assets/cars/'+key+'.webp' in guide.links, key
     for url, page in pages.items():
         assert page.canonicals == [url] and page.meta.get('og:url') == url, url
         assert page.headings == page.titles == 1 and page.title.strip(), url

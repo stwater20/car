@@ -12,7 +12,7 @@ GAMES = {
         'source': 'index.html',
         'name': '停好停滿 Park Formosa',
         'title': '線上玩停好停滿｜3D 停車挑戰與汽車場考模擬',
-        'description': '挑戰 12 關台灣停車場景，練習倒車入庫、路邊停車和 S 彎。雨港夜班還能開發財車跑 3 趟送貨任務，或在 8 項汽車場考模擬中挑戰 100 分。',
+        'description': '台灣 3D 停車遊戲，環島集章開小黃接客、開胖卡倒車擺攤。另有 12 關停車挑戰、3 趟雨港夜班、7 款車庫座駕與 8 項汽車場考模擬。',
         'image': 'nightmarket', 'alt': '開著藍色 TW-9 GT 在夜市巷口找停車位',
         'id': ORIGIN + '#game',
     },

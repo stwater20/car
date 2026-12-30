@@ -457,3 +457,51 @@ kbd { font: 700 .9em/1.25 system-ui, sans-serif; padding: 2px 6px; background: #
   .drivers span { font-size: 14px }
   .port-launch .lead { font-size: min(4vw,17px) }
 }
+
+/* Four drivers, with compact nameplates on smaller screens. */
+.hero[data-driver=tour] { --accent: #6bf4fe }
+[data-car=tour] .portrait { background-image: url(assets/qing.webp) }
+.hero:not([data-driver=tour]) .island-launch,
+[data-driver=tour] .hero-copy > :is(.lead,.actions) { display:none }
+.island-launch b { font-weight:900; font-size:1.13em; color:var(--accent); border-right:2px solid #c8faff77; padding-right:.6em; margin-right:.3em }
+.island-launch .primary::before {background:var(--accent);box-shadow:0 4px #16748d}
+.island-launch .primary:hover::before {background:#adfcff}
+.breeze { animation: drift 7s ease-in-out infinite; opacity:0 }
+.breeze.late { animation-delay: -4s; animation-duration:10s }
+@keyframes drift {
+  0% { transform:translate(-70px,-85px) rotate(-3deg); opacity:0 }
+  24% { opacity:1 }
+  58% { transform:translate(180px,100px) rotate(3deg); opacity:.8 }
+  100% { transform:translate(360px,205px) rotate(1deg); opacity:0 }
+}
+.island::before {background:url(assets/stages/tour-taitung.webp) center / cover}
+.collection::before {background:url(assets/cars/van.webp) center 42% / cover}
+.mode:nth-child(2) {--stripe:#68f2ff}
+.mode:nth-child(3) {--stripe:var(--warn)}
+.mode:nth-child(5) {--stripe:#ffacac}
+.articles a:is([href="tour/#routes"],[href="cars/"]) { grid-column: 1/-1 }
+.articles a[href="tour/#routes"] { background:linear-gradient(95deg,#0d1121 22%,#0c112366),url(assets/tour.webp) right 30% / min(70%,520px) auto no-repeat,var(--ink) }
+.articles a[href="cars/"] {background:linear-gradient(95deg,#0d1121 22%,#0c112366),url(assets/cars/wagon.webp) right 50% / min(70%,520px) auto no-repeat,var(--ink)}
+@media(min-width:1041px) {
+  .modes { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .mode {aspect-ratio:2.2}
+  .drivers { gap:clamp(9px,1vw,18px) }
+  .drivers button {padding-right:clamp(12px,1vw,20px);gap:3px}
+}
+@media(min-width:761px) and (max-width:1040px){
+  .drivers button {padding-right:9px}
+  .drivers small {display:none}
+  .drivers span {font-size:14px}
+  .portrait {aspect-ratio:1}
+}
+@media(max-width:760px) {
+  .drivers {gap:1.8vw}
+  .drivers button {width:min(23%,107px);height:clamp(36px,10.7vw,50px)}
+  .drivers small {display:none}
+  .portrait {aspect-ratio:1.02}
+  .island-launch .lead {font-size:min(4vw,17px)}
+}
+@media(max-width:374px){
+  .drivers span {font-size:12px}
+  .drivers button {gap:0}
+}

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://car.sectools.tw/</loc><lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://car.sectools.tw/assets/tour.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/harbor.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/tw9.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/kei.webp</image:loc></image:image>
@@ -12,6 +13,22 @@
     <image:image><image:loc>https://car.sectools.tw/assets/stages/port-pier.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/stages/port-crossing.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/stages/port-berth.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://car.sectools.tw/tour/</loc><lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://car.sectools.tw/assets/tour.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/stages/tour-taitung.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/stages/tour-taipei.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/stages/tour-tainan.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/stages/tour-chiayi.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://car.sectools.tw/cars/</loc><lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://car.sectools.tw/assets/cars/kei.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/cars/gt.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/cars/suv.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/cars/truck.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/cars/wagon.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/cars/taxi.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/cars/van.webp</image:loc></image:image>
   </url>
   <url><loc>https://car.sectools.tw/guide/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://car.sectools.tw/guide/reverse-parking/</loc><lastmod>2026-12-16</lastmod></url>

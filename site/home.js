@@ -117,7 +117,7 @@ function showDriver(id) {
   });
   // Only an explicit pick overrides a player's saved garage vehicle.
   parkingLinks.forEach(link => {
-    link.search = selected && selected !== 'harbor' ? '?driver=' + selected : '';
+    link.search = ['gt','kei'].includes(selected) ? '?driver=' + selected : '';
   });
 }
 drivers.forEach(button => button.addEventListener('click', () => {
@@ -148,8 +148,19 @@ function refreshProgress() {
   $('#dispatch span').textContent = !unfinished ? '查看成績' : delivered.length ? '繼續送貨' : '開始送貨';
   $('.pier + .mode-info p').textContent = delivered.length ? '已送達 ' + delivered.length + ' / 3 趟' : '3 趟發財車送貨任務';
   const regular = saved('veh') === 'kei' ? 'kei' : 'gt';
-  const resumeParking = !unfinished || (total && !delivered.length);
-  showDriver(selected || (resumeParking ? regular : 'harbor'));
+  const tour = saved('tour');
+  const stops = ['taitung','taipei','tainan','chiayi'];
+  const remaining = stops.filter(id => !(tour?.[id]?.stars > 0));
+  const stamps = stops.length - remaining.length;
+  $('#tourStart').href = remaining.length ? 'play/#tour-' + remaining[0] : 'tour/#routes';
+  $('#tourStart span').textContent = !remaining.length ? '查看集章' : stamps ? '繼續環島' : '出發環島';
+  $('.island + .mode-info p').textContent = stamps ? '已蓋章 ' + stamps + ' / 4 站' : '4 站解鎖車款與車色';
+  let active = 'tour';
+  if (!stamps || !remaining.length) {
+    if (delivered.length && unfinished) active = 'harbor';
+    else if (total) active = regular;
+  }
+  showDriver(selected || active);
 }
 refreshProgress();
 window.addEventListener('pageshow', event => {
