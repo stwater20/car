@@ -630,6 +630,10 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
   #citation{animation:serveTicket .3s ease-out}
   @keyframes serveTicket{from{opacity:.15;margin-top:-18px}to{opacity:1;margin-top:0}}
 }
+/* Keep the temporary keyboard guide clear of the four driving controls. */
+@media(min-width:1141px) and (max-width:1640px){
+  body:not(.is-touch) .keys{bottom:calc(122px + env(safe-area-inset-bottom))}
+}
 @media(max-width:1140px){
   body:not(.is-touch) .hud:not(.exam) .status{left:56%;width:max-content;max-width:34vw;box-sizing:border-box;font-size:15px;padding:9px}
   body:not(.is-touch) .keys{display:none}

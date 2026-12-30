@@ -46,6 +46,18 @@ async function check(browser,highway,mobile){
       console.log('  Touch controls',width,height);
     }
   }else{
+    if(!highway){
+      // The keyboard strip fades after eight seconds, but must fit at launch.
+      for(const width of [1100,1141,1180,1280,1360,1440,1641,1920]){
+        await p.setViewportSize({width,height:720});
+        assert(await p.evaluate(()=>{
+          const rect=id=>document.getElementById(id).getBoundingClientRect();
+          const keys=rect('keys'),controls=rect('roadActions');
+          return !keys.width || keys.bottom<=controls.top || keys.left>=controls.right;
+        }),'Overlapping parking key guide at '+width);
+      }
+      await p.setViewportSize({width:1100,height:680});await wait(p);
+    }
     await shot('auto');
     await key('i');await wait(p);assert.equal((await lamps()).mode,1);
     await key('i');await wait(p);assert((await lamps()).power>normal.power);
