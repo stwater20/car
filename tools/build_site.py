@@ -20,7 +20,7 @@ GAMES = {
         'source': 'drive.html',
         'name': '花蓮公路之旅 Formosa Drive',
         'title': '花蓮自由駕駛｜Formosa Drive 開放世界開車遊戲',
-        'description': '在瀏覽器裡駕駛 TW-9 跑車，從花蓮市區沿著七星潭開往清水斷崖和太魯閣。選擇車色與時段，體驗海岸公路、加速與甩尾。',
+        'description': '開著 TW-9 跑車，從花蓮市區沿七星潭前往清水斷崖與太魯閣。可切換駕駛座，在雙向車流中自由兜風，或挑戰六條旅程、今日路線與 24 站環線計時。',
         'image': 'coast', 'alt': '藍色跑車行駛在花蓮海岸公路，右側是太平洋',
         'id': ORIGIN + 'drive/#game',
     },

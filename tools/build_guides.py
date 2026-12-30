@@ -8,6 +8,7 @@ DATE = '2026-12-16'
 COLLECTIONS = [('tour', '環島集章攻略', '四站實景與限定車色。'), ('cars', '車款圖鑑', '比較七款車的尺寸、迴轉半徑和解鎖條件。')]
 HARBOR_DATE = '2026-12-29'
 DUTY_DATE = '2026-12-30'
+DRIVE_DATE = '2026-12-30'
 COVERS = {
     'reverse-parking': ('reverse-bay', '俯視駕訓班倒車入庫的綠色車格與黃線'),
     'parallel-parking': ('parallel', '路邊停車場地和前後紅白桿'),
@@ -464,6 +465,8 @@ sm = ('<?xml version="1.0" encoding="UTF-8"?>\n'
       'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n')
 for u in urls:
     modified = DUTY_DATE if u in ('', 'play/', 'guide/parking-missions/') else HARBOR_DATE if u in updated else DATE
+    if u == 'drive/':
+        modified = DRIVE_DATE
     sm += f'  <url><loc>{BASE}{u}</loc><lastmod>{modified}</lastmod>'
     for asset in images.get(u, []):
         sm += f'\n    <image:image><image:loc>{BASE}assets/{asset}</image:loc></image:image>'
