@@ -82,6 +82,15 @@ def check():
     for level in levels:
         assert f"id: '{level}'" in game and (SITE / f'assets/stages/{level}.webp').is_file(), level
     actions = {'exam', 'levels', 'garage'} | {'lv-' + k for k in levels} | {'exam-' + k for k in stations}
+    district = game.split('const DISTRICT = [', 1)[1].split('];', 1)[0]
+    duties = re.findall(r"id:\s*'([a-z]+)',\s*name:", district)
+    assert len(duties) == len(set(duties)) == 3, duties
+    actions.update({'dispatch', 'daily'})
+    for slug in duties:
+        action = 'duty-' + slug
+        actions.add(action)
+        assert 'play/#' + action in pages[ORIGIN].links, slug
+        assert 'assets/stages/' + action + '.webp' in pages[ORIGIN].links, slug
     dispatch = pages[ORIGIN + 'harbor/']
     port = game.split('const PORT = [', 1)[1].split('];', 1)[0]
     routes = re.findall(r"id: '([a-z]+)', name: '([^']+)'", port)

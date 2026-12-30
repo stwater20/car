@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://car.sectools.tw/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://car.sectools.tw/</loc><lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://car.sectools.tw/assets/tour.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/harbor.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/tw9.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/kei.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/stages/duty-bakery.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/stages/duty-fish.webp</image:loc></image:image>
+    <image:image><image:loc>https://car.sectools.tw/assets/stages/duty-cinema.webp</image:loc></image:image>
   </url>
-  <url><loc>https://car.sectools.tw/play/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://car.sectools.tw/play/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://car.sectools.tw/drive/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://car.sectools.tw/harbor/</loc><lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://car.sectools.tw/assets/harbor.webp</image:loc></image:image>
@@ -37,7 +40,7 @@
   <url><loc>https://car.sectools.tw/guide/driving-test-2026/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://car.sectools.tw/guide/license-steps/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://car.sectools.tw/guide/parking-tips/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://car.sectools.tw/guide/parking-missions/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://car.sectools.tw/guide/parking-missions/</loc><lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://car.sectools.tw/assets/stages/mall.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/stages/angle.webp</image:loc></image:image>
     <image:image><image:loc>https://car.sectools.tw/assets/stages/bay.webp</image:loc></image:image>

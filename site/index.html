@@ -47,7 +47,7 @@
   "name": "停好停滿 Park Formosa",
   "alternateName": ["停好停滿", "Park Formosa"],
   "url": "https://car.sectools.tw/",
-  "description": "免費、免下載的高難度停車網頁遊戲，12 個關卡包含倒車入庫、路邊停車、曲線前進、曲線後退、三點迴轉、加油站、夜市巷口、斷崖觀景台、地下停車場與透天厝車庫，車庫共 7 款車，環島集章可以解鎖海風旅行車、小黃計程車、復古胖卡和山櫻粉車色。完成車手委託還能解鎖 3 種限定車色。雨港夜班另有 3 趟發財車送貨任務。",
+  "description": "免費、免下載的高難度停車網頁遊戲，12 個關卡包含倒車入庫、路邊停車、曲線前進、曲線後退、三點迴轉、加油站、夜市巷口、斷崖觀景台、地下停車場與透天厝車庫，車庫共 7 款車，環島集章可以解鎖海風旅行車、小黃計程車、復古胖卡和山櫻粉車色。完成車手委託還能解鎖 3 種限定車色。雨港夜班另有 3 趟發財車送貨任務，巷弄勤務可挑戰早餐配送、漁市送冰和戲院接送。",
   "image": "https://car.sectools.tw/assets/tour-share.jpg",
   "genre": ["Simulation", "Puzzle", "Driving"],
   "gamePlatform": ["Web browser", "PC", "Mobile"],
@@ -72,7 +72,7 @@
       "name": "有免費的停車遊戲可以線上玩嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "停好停滿是免費、免下載的 3D 停車遊戲，手機和電腦的瀏覽器都能直接玩，有 12 個停車關卡、3 趟雨港夜班送貨任務、4 站環島集章、7 台車、練習模式和汽車駕照場考模擬。"
+        "text": "停好停滿是免費、免下載的 3D 停車遊戲，手機和電腦的瀏覽器都能直接玩，有 12 個停車關卡、3 趟巷弄勤務、每日派車、3 趟雨港夜班送貨任務、4 站環島集章、7 台車、練習模式和汽車駕照場考模擬。"
       }
     },
     {
@@ -293,6 +293,18 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
   </div>
   <section id="modes" class="wrap block">
     <h2>遊戲模式 <small>GAME MODES</small></h2>
+    <div class="duty-banner">
+      <div><h3>巷弄勤務</h3><p>從清晨到散場，開三台車跑七個停靠點。</p></div>
+      <div class="duty-pics">
+        <a href="play/#duty-bakery"><img src="assets/stages/duty-bakery.webp" width="960" height="588" loading="lazy" alt="麵包出爐，開胖卡鳴笛叫門"></a>
+        <a href="play/#duty-fish"><img src="assets/stages/duty-fish.webp" width="960" height="588" loading="lazy" alt="漁市交班，取冰後禮讓魚販"></a>
+        <a href="play/#duty-cinema"><img src="assets/stages/duty-cinema.webp" width="960" height="588" loading="lazy" alt="散場接送，開小黃倒進旅店"></a>
+      </div>
+      <div class="duty-links">
+        <a class="button primary" href="play/#dispatch">選擇勤務 <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="button secondary" href="play/#daily">每日派車</a>
+      </div>
+    </div>
     <div class="modes">
       <a class="mode" href="play/#levels">
         <div class="scene night"></div>
@@ -427,6 +439,9 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
         <dt>前進／倒車</dt><dd><kbd>W</kbd> <kbd>S</kbd> 或 <kbd>↑</kbd> <kbd>↓</kbd></dd>
         <dt>左右轉向</dt><dd><kbd>A</kbd> <kbd>D</kbd> 或 <kbd>←</kbd> <kbd>→</kbd></dd>
         <dt>煞車</dt><dd><kbd>空白鍵</kbd></dd>
+        <dt>慢行</dt><dd>按住 <kbd>Shift</kbd>，時速限制在 2 公里</dd>
+        <dt>鳴笛／丟東西</dt><dd><kbd>F</kbd> ／ <kbd>T</kbd>，場考時停用</dd>
+        <dt>聲音開關</dt><dd><kbd>M</kbd></dd>
         <dt>切換視角／環顧</dt><dd><kbd>C</kbd> ／滑鼠拖曳</dd>
         <dt>提示路線／重來</dt><dd><kbd>H</kbd> ／ <kbd>R</kbd></dd>
         <dt>暫停／繼續</dt><dd><kbd>Esc</kbd></dd>
@@ -442,6 +457,8 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
         <dt>左右轉向</dt><dd>用手指轉動左下角方向盤，點「回正」歸零</dd>
         <dt>煞車</dt><dd>按住煞車踏板</dd>
         <dt>視角、提示、重來</dt><dd>點選畫面上的對應按鈕</dd>
+        <dt>低速微調</dt><dd>點「慢行」開啟或關閉</dd>
+        <dt>鳴笛／丟東西</dt><dd>點同名按鈕，場考時停用</dd>
         <dt>場考動作</dt><dd>用上方按鈕繫安全帶、轉頭和打方向燈</dd>
       </dl>
     </div>
@@ -451,16 +468,18 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
         <dt>前進／倒車</dt><dd><kbd>RT</kbd> ／ <kbd>LT</kbd></dd>
         <dt>左右轉向</dt><dd>左搖桿</dd>
         <dt>煞車</dt><dd><kbd>A</kbd></dd>
+        <dt>慢行</dt><dd>按住 <kbd>LB</kbd></dd>
+        <dt>鳴笛／丟東西</dt><dd><kbd>X</kbd> ／ <kbd>Y</kbd>，場考時停用</dd>
       </dl>
       <p>其他動作請搭配鍵盤或畫面上的按鈕。</p>
     </div>
-    <p class="note">適用於停車挑戰與考照模擬。自由駕駛的操作方式請見遊戲內教學。</p>
+    <p class="note">亂丟垃圾會收到警察開的遊戲罰單，每張加計 5 秒，倒帶也不會撤單。自由駕駛的操作方式請見遊戲內教學。</p>
   </section>
   <dialog aria-labelledby="controls-title"></dialog>
   <section id="faq" class="wrap block">
     <h2>常見問題 <small>FAQ</small></h2>
     <div class="questions">
-      <details><summary>有免費的停車遊戲可以線上玩嗎？</summary><p>停好停滿是免費、免下載的 3D 停車遊戲，手機和電腦的瀏覽器都能直接玩，有 12 個停車關卡、3 趟雨港夜班送貨任務、4 站環島集章、7 台車、練習模式和汽車駕照場考模擬。</p></details>
+      <details><summary>有免費的停車遊戲可以線上玩嗎？</summary><p>停好停滿是免費、免下載的 3D 停車遊戲，手機和電腦的瀏覽器都能直接玩，有 12 個停車關卡、3 趟巷弄勤務、每日派車、3 趟雨港夜班送貨任務、4 站環島集章、7 台車、練習模式和汽車駕照場考模擬。</p></details>
       <details><summary>要付費或下載嗎？</summary><p>不用。完全免費，用瀏覽器打開就能玩，不需要安裝或註冊。</p></details>
       <details><summary>可以拿來練習路考嗎？</summary><p>可以用「考照模擬」熟悉場考的流程和扣分標準：起駛、行人穿越道、號誌路口、平交道、上坡起步、路邊停車、倒車入庫、曲線進退，結束後有成績單。場地尺寸是為了遊戲調整過的，不等於監理站的實際規格，也不能取代實車練習。</p></details>
       <details><summary>手機可以玩嗎？</summary><p>可以，直拿、橫拿都行，畫面會自動換版面。左邊是可以轉動的方向盤，右邊是前進、倒車、煞車三個踏板。</p></details>

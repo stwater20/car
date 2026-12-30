@@ -605,6 +605,114 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
 .game-links a:hover{color:var(--go)}
 @media(max-height:460px) and (orientation:landscape){#title .rec{display:none}}
 @media(max-width:540px){#title .panel{gap:14px}#title .btn{padding:10px 14px}#title .game-links{gap:12px}}
+/* In-play auxiliary controls stay separate from steering and the brake. */
+.road-actions{display:flex;gap:7px;position:absolute;left:max(16px,env(safe-area-inset-left));bottom:calc(72px + env(safe-area-inset-bottom))}
+.road-actions button{display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:auto;min-height:40px;cursor:pointer;background:#0b1123eb;border:1px solid #637088;border-radius:7px;padding:7px 10px;font-weight:800;font-size:14px;touch-action:none}
+.road-actions svg{width:20px;height:20px;fill:none;stroke:var(--sky);stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+#toss svg{stroke:var(--warn)}
+.road-actions .sounding,.road-actions button:active{background:#224c65;border-color:var(--sky)}
+.road-actions button:disabled{opacity:.54}
+.exam .road-actions{display:none}
+#citation{display:flex;position:absolute;z-index:3;left:50%;top:calc(2vh + env(safe-area-inset-top));transform:translateX(-50%);padding:4px 13px 6px 1px;background:#ffefdc;color:#081229;box-shadow:0 8px 20px #0006;border-radius:4px;align-items:center;gap:6px;white-space:nowrap;line-height:1.45;pointer-events:none;overflow:hidden}
+#citation:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(105deg,#fe265a 48%,white 48%,white 52%,#2675ff 52%)}
+#citation svg{width:67px;margin-bottom:-8px}
+#citation strong{display:block;font-size:18px;font-weight:900}
+#citation b{color:#b30930}
+#citation span{font-weight:700;font-size:14px}
+.hud:has(.pip:not([hidden])) #citation{left:auto;right:17px;top:calc(225px + env(safe-area-inset-top));transform:none}
+#pauseFine,#resFine{color:#ffd090;font-size:15px}
+#pauseControls{font-size:15px;color:#cee1f2;line-height:1.6}
+@media(prefers-reduced-motion:no-preference){
+  #citation{animation:serveTicket .3s ease-out}
+  @keyframes serveTicket{from{opacity:.15;margin-top:-18px}to{opacity:1;margin-top:0}}
+}
+@media(max-width:1140px){
+  body:not(.is-touch) .hud:not(.exam) .status{left:56%;width:max-content;max-width:34vw;box-sizing:border-box;font-size:15px;padding:9px}
+  body:not(.is-touch) .keys{display:none}
+  body:not(.is-touch) .hudbtns{gap:5px}
+  body:not(.is-touch) .hb{padding:9px}
+  body:not(.is-touch) .road-actions{bottom:66px}
+}
+@media(max-width:959px){
+  body:not(.is-touch) .hud:not(.exam) .status{left:58%;max-width:37vw;line-height:1.3;font-size:14px;bottom:16px}
+  body:not(.is-touch) .hud:not(.exam) .status:before,
+  body:not(.is-touch) .mini-wheel,body:not(.is-touch) .rack,
+  body:not(.is-touch) #hRetry{display:none}
+  body:not(.is-touch) .dash{padding:5px 6px;gap:4px}
+  body:not(.is-touch) .hb{padding:8px 6px;font-size:13px}
+  body:not(.is-touch) .road-actions button{padding:6px 8px}
+}
+@media(max-width:640px){
+  body:not(.is-touch) .hud:not(.exam) .status{bottom:70px;left:auto;right:12px;transform:none;max-width:50vw}
+  body:not(.is-touch) .road-actions kbd{display:none}
+}
+body.is-touch .road-actions{left:max(12px,env(safe-area-inset-left));bottom:calc(clamp(150px,46vh,220px) + 26px + env(safe-area-inset-bottom));gap:6px}
+body.is-touch .road-actions button{min-height:44px;padding:5px 9px;border-radius:9px;font-size:15px}
+body.is-touch .road-actions kbd{display:none}
+@media(orientation:portrait){
+  body.is-touch .road-actions{bottom:calc(env(safe-area-inset-bottom) + min(30vw,130px) + 149px)}
+  body.is-touch .road-actions button{padding:5px 8px}
+  body.is-touch #citation,body.is-touch .hud:has(.pip:not([hidden])) #citation{left:auto;right:10px;top:calc(103px + env(safe-area-inset-top));transform:none}
+  body.is-touch .hud:has(.pip:not([hidden])) #citation{top:calc(111px + env(safe-area-inset-top) + min(30.5vw,147px))}
+}
+@media(orientation:landscape) and (max-height:590px){
+  body.is-touch .road-actions{left:calc(max(18px,env(safe-area-inset-left)) + clamp(150px,46vh,220px) + 10px);flex-direction:column;bottom:calc(env(safe-area-inset-bottom) + 72px)}
+  body.is-touch .road-actions button{padding:4px 7px}
+  body.is-touch .road-actions svg{width:16px}
+  body.is-touch #citation,body.is-touch .hud:has(.pip:not([hidden])) #citation{left:50%;top:calc(env(safe-area-inset-top) + 68px);right:auto;transform:translateX(-50%)}
+  body.is-touch .hud:has(.pip:not([hidden])) #citation{top:calc(env(safe-area-inset-top) + 133px)}
+  body.is-touch .hud:has(.pip:not([hidden])):has(#citation:not([hidden])) .status{visibility:hidden}
+}
+@media(orientation:landscape) and (max-aspect-ratio:17/10),(orientation:landscape) and (max-width:720px) {
+  body.is-touch .road-actions{left:28vw;bottom:calc(env(safe-area-inset-bottom) + 72px);flex-direction:column}
+}
+@media(orientation:landscape) and (max-height:590px),(orientation:landscape) and (max-aspect-ratio:17/10){
+  body.is-touch .road-actions svg{display:none}
+  body.is-touch .road-actions button{min-width:57px;font-size:14px;padding:5px}
+}
+@media(max-height:590px),(max-width:540px){
+  #citation{padding-right:8px}
+  #citation strong{font-size:16px}
+  #citation span{font-size:13px}
+  #citation svg{width:49px}
+}
+@media(max-width:365px),(orientation:landscape) and (max-height:480px) and (max-width:745px){
+  body.is-touch .road-actions button{font-size:14px;gap:3px}
+  body.is-touch .road-actions svg{display:none}
+}
+.district .screen,.district .coach,.district .lvchip .a,.district .timer,.district .status,#dispatch{--go:#ffca58}
+#toDispatch,#levelsDispatch{border:1px solid #ffcc68;color:#ffdb82;background:#161928de}
+#dispatch .panel{max-width:940px}
+#dispatch small{display:block;color:#c0cce1;line-height:1.55;font-size:15px}
+#dispatch h2{margin:0}
+#dispatch .head{gap:12px;align-items:center;flex-wrap:wrap}
+#routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.route-card,.daily-card{background:#13192c;text-align:left;border:1px solid #424b60;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:4px}
+.route-card:hover,.daily-card:hover{border-color:#ffcb54;background:#1c253c}
+.route-card{padding:0 16px 14px;gap:4px}
+.route-card .route-view{height:clamp(120px,23vh,203px);margin:0 -16px 5px;background-size:cover;background-position:center;position:relative}
+.route-card i{font:italic 900 26px var(--f-display);position:absolute;top:8px;left:8px;line-height:1;padding:4px 8px;background:#070e1fe8;color:var(--go)}
+.route-card strong,.daily-card strong{font-size:22px;font-weight:900}
+.route-card .marks{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.route-card .marks span{font:800 21px var(--f-display);color:#ffca58}
+.daily-card{padding:15px 20px 15px 24px;gap:5px;border-left:5px solid var(--sky);width:100%}
+.daily-card b{color:var(--sky);font-size:15px;letter-spacing:.06em}
+.daily-card .record{color:var(--sky);font-weight:700}
+#routeRewards{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:#e2eafa}
+#dispatch .paint-dot{width:15px;height:15px;border-radius:50%;display:inline-block;vertical-align:middle;margin:0 4px}
+@media(max-width:700px){
+  #dispatch .panel{gap:12px}
+  #routes{grid-template-columns:auto;gap:8px}
+  .route-card{padding:9px 6px 9px 34%;min-height:107px}
+  .route-card .route-view{position:absolute;inset:0 auto 0 0;width:31%;height:auto;margin:0}
+  .route-card i{font-size:18px;left:4px;top:4px}
+  .route-card strong,.daily-card strong{font-size:18px}
+  .route-card .marks{font-size:13px;padding-top:0}
+  .route-card .marks span{font-size:17px}
+  .daily-card{padding:10px 12px}
+  #dispatch small{font-size:14px}
+  body.is-touch #dispatch .btn{padding:10px 15px;min-height:44px}
+}
 </style>
 
 <canvas id="gl"></canvas>
@@ -629,11 +737,11 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
     <div class="eyebrow">PARK FORMOSA　/　3D 停車挑戰</div>
     <h1>停好<em>停滿</em></h1>
     <div class="en">PARK FORMOSA</div>
-    <p>開新車環島集章，挑戰 12 個台灣車位、雨港夜班和 8 項汽車場考。</p>
-    <div class="row"><button class="btn primary" id="toLevels"><span>選擇關卡</span></button><button class="btn" id="toGarage"><span>車庫 · <span id="curVeh">跑車</span></span></button><button class="btn" id="toExam" style="background:var(--warn);color:var(--ink)"><span>考照模擬 · 場考</span></button></div>
+    <p>開胖卡送早餐、去漁市交班，或在戲院接最後一位客人。每天都有新的派車任務。</p>
+    <div class="row"><button class="btn primary" id="toLevels"><span>選擇關卡</span></button><button class="btn" id="toDispatch"><span>巷弄勤務 · 每日派車</span></button><button class="btn" id="toGarage"><span>車庫 · <span id="curVeh">跑車</span></span></button><button class="btn" id="toExam" style="background:var(--warn);color:var(--ink)"><span>考照模擬 · 場考</span></button></div>
     <div class="row game-links"><a href="../">遊戲首頁</a><a href="../tour/">環島集章</a><a href="../harbor/">雨港夜班</a><a href="../guide/parking-missions/">車手委託攻略</a><a href="../drive/">花蓮自由駕駛</a></div>
     <a class="rec" href="https://sectools.tw/tools" target="_blank" rel="noopener author">由 <b>sectools.tw</b> 製作與維護</a>
-    <p class="small kbhelp">電腦：<kbd>W</kbd> 前進 <kbd>S</kbd> 倒車 <kbd>A</kbd><kbd>D</kbd> 方向盤 <kbd>Shift</kbd> 慢行 <kbd>空白鍵</kbd> 煞車 <kbd>C</kbd> 視角 <kbd>R</kbd> 重來　手機：直拿、橫拿都可以，左下轉方向盤、右下踩踏板。</p>
+    <p class="small kbhelp">電腦：<kbd>W</kbd> 前進 <kbd>S</kbd> 倒車 <kbd>A</kbd><kbd>D</kbd> 方向盤 <kbd>Shift</kbd> 慢行 <kbd>空白鍵</kbd> 煞車 <kbd>C</kbd> 視角 <kbd>F</kbd> 鳴笛 <kbd>T</kbd> 丟東西（罰 5 秒） <kbd>R</kbd> 重來　手機：直拿、橫拿都可以，左下轉方向盤、右下踩踏板。</p>
   </div>
 </div>
 
@@ -675,10 +783,23 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
 <!-- level select -->
 <div class="screen" id="levelsScreen" hidden>
   <div class="panel">
-    <div class="head"><div><div class="eyebrow">SELECT LEVEL</div><h2>選擇關卡</h2></div><div class="row"><button class="btn" id="practiceBtn" aria-pressed="false"><span>練習模式：關</span></button><div class="total" id="totalStars">★ 0 / 36</div></div></div>
+    <div class="head"><div><div class="eyebrow">SELECT LEVEL</div><h2>選擇關卡</h2></div><div class="row"><button class="btn" id="levelsDispatch"><span>巷弄勤務</span></button><button class="btn" id="practiceBtn" aria-pressed="false"><span>練習模式：關</span></button><div class="total" id="totalStars">★ 0 / 36</div></div></div>
     <div class="progress-row"><b id="jobTotal"></b><span id="practiceNote" class="small"></span></div>
     <div class="levels" id="levelGrid"></div>
     <div class="row"><button class="btn" id="backTitle"><span>← 返回</span></button><span class="small">每關三顆星：完成、在目標時間內、停得夠正（偏移 15 公分、角度 1.5° 以內）。用了提示或倒帶最多兩顆星。同一關失敗 3 次可以先跳到下一關。</span></div>
+  </div>
+</div>
+
+<div class="screen" id="dispatch" hidden>
+  <div class="panel">
+    <div class="head">
+      <div><div class="eyebrow">PARK FORMOSA　/　DISPATCH</div><h2>巷弄勤務</h2></div>
+      <div class="row"><div id="dutyStars" class="total"></div><button id="dispatchBack" class="btn"><span>回主選單</span></button></div>
+    </div>
+    <small>每趟都提供專用車，選一條路線出發。勤務星星獨立計算。</small>
+    <div id="routes"></div>
+    <button class="daily-card" type="button" id="dailyCard"></button>
+    <div id="routeRewards"></div>
   </div>
 </div>
 
@@ -708,6 +829,7 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
     <p id="resMsg"></p>
     <p class="assist" id="resAssist" hidden></p>
     <p class="job" id="resJob" hidden></p>
+    <p id="resFine" hidden></p>
     <div class="stats" id="resStats"></div>
     <div class="row"><button class="btn primary" id="resRewind" hidden><span>倒帶 3 秒</span></button><button class="btn primary" id="resNext"><span>下一關 →</span></button><button class="btn" id="resRetry"><span>重來 R</span></button><button class="btn" id="resList"><span>關卡列表</span></button></div>
   </div>
@@ -719,6 +841,8 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
     <div class="eyebrow">PAUSED</div>
     <h2>暫停</h2>
     <p class="job" id="pauseJob" hidden></p>
+    <p id="pauseFine" hidden></p>
+    <p id="pauseControls">F 鳴笛 ・ T 丟東西<br>丟東西會收到警察罰單，每張加計 5 秒，倒帶不撤單。</p>
     <div class="pgrid">
       <button class="btn primary" id="pResume"><span>繼續</span></button>
       <button class="btn" id="pRetry"><span>重來本關</span></button>
@@ -763,6 +887,41 @@ body:not(.is-touch) .hud:not(.exam) .status:before{content:"";background:var(--p
     <button class="eb" id="ebSigR" aria-label="右方向燈">右燈 ▶<small>E</small></button>
     <button class="eb" id="ebLookR">看右後<small>X</small></button>
   </div>
+  <div class="road-actions" id="roadActions">
+    <button type="button" id="horn" aria-label="鳴笛 F" title="按一下鳴笛，可呼叫門禁">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h5l7-5v16l-7-5H3zM18 9q3 3 0 6m2-9q6 6 0 12"/></svg>鳴笛<kbd>F</kbd>
+    </button>
+    <button type="button" id="toss" aria-label="丟東西 T，警察會開罰單，每張加計 5 秒" title="丟東西會吃罰單，每張加計 5 秒">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5 13 8-2-1-14M5 9l16-4M9 3l2 5m-5 7-4 1m6 2-3 2"/></svg>丟東西<kbd>T</kbd>
+    </button>
+  </div>
+  <aside id="citation" role="status" hidden>
+    <svg viewBox="0 0 98 106" aria-hidden="true">
+      <path fill="#17243f" stroke="#0a1021" stroke-width="4" d="M2 109l4-26q1-9 23-15l5-12h30l3 12q21 5 23 15l5 26"/>
+      <path fill="#869fb9" d="M31 68l16 36 18-36-8-3H40Z"/>
+      <path fill="#132341" d="M39 72l7 9-4 16 6 8 6-8-4-16 6-9"/>
+      <path fill="#c6ea32" d="M18 74l10-5 11 39H26ZM65 69l12 6-5 33H58Z"/>
+      <path fill="#fff" d="M22 89h12l1 6H23Zm39 0h13l-1 6H60Z"/>
+      <path fill="#ffac75" stroke="#181e32" stroke-width="2.5" d="M21 36C7 29 14 53 23 51c2 9 17 20 25 20s23-11 25-20c10 1 13-22 1-15L67 16H26Z"/>
+      <path fill="#ffcc91" d="M28 35h37v16L55 64l-12 2-15-12Z"/>
+      <path fill="#141629" d="M18 24h60l-6 23-5-13H28l-5 13Z"/>
+      <path fill="#324977" stroke="#080e22" stroke-width="3" d="M20 31l-8-14L33 5Q48-1 63 5l21 12-9 14Z"/>
+      <path fill="#0e1734" d="M20 24h55v8Q46 46 20 32Z"/>
+      <path stroke="#ffb637" stroke-width="3" d="M21 27q27 4 54 0"/>
+      <path fill="#ffdf45" stroke="#402f41" stroke-width="2" d="M39 11l9-4 9 4-2 11-7 5-7-5Z"/>
+      <path fill="#fff" d="M48 10l2 5 5 1-5 1-2 5-2-5-5-1 5-1Z"/>
+      <path fill="#141629" d="M28 40l15 5v3l-15-3Zm39 0-15 5v3l15-3Z"/>
+      <path stroke="#171729" stroke-linecap="round" stroke-width="4" d="M37 47v3m21-3v3"/>
+      <path fill="none" stroke="#823432" stroke-width="2.5" d="M42 61q5-4 11-1"/>
+      <g transform="rotate(12 79 80)">
+        <path fill="#ffddd3" stroke="#101934" stroke-width="2.6" d="M61 61h30v38H61Z"/>
+        <path stroke="#d01941" stroke-width="4" d="M65 68h22"/>
+        <path stroke="#823447" stroke-width="2" d="M65 75h21m-21 6h16m-16 6h16"/>
+        <rect fill="#ffb37d" stroke="#15172d" stroke-width="2" x="82" y="79" width="14" height="18" rx="6"/>
+      </g>
+    </svg>
+    <div><strong>警察開單 <b>＋5 秒</b></strong><span id="reason"></span></div>
+  </aside>
   <div class="hudbtns"><button class="hb hint" id="hHint">提示路線</button><button class="hb" id="hGiveUp" hidden>放棄本項</button><button class="hb" id="hCam">視角 C</button><button class="hb" id="hRetry">重來 R</button><button class="hb" id="hPause">☰ 選單</button></div>
 </div>
 
@@ -1587,7 +1746,7 @@ function cityCab(hex) {
   decal(b,check,0,.382,-2.25,1.45,.12);
   return m;
 }
-function snackVan(hex) {
+function snackVan(hex,shop='手 作 豆 花') {
   const root=new THREE.Group(), body=new THREE.Group();root.add(body);
   const paint=metalPaint(hex);
   const cream=new THREE.MeshStandardMaterial({color:'#ffedc1'}), tailMat=new THREE.MeshBasicMaterial();
@@ -1602,7 +1761,7 @@ function snackVan(hex) {
   shell(paint,-1.895,1.895,.86,.35,1.25,.15);
   shell(cream,-1.87,1.85,.846,1.06,2.16,.18);
   shell(glassMat,.54,1.868,.854,1.13,1.975,.15);
-  const menu=labelMat('手 作 豆 花','#af3120','#fff0bb',5);
+  const menu=labelMat(shop,'#af3120','#fff0bb',5);
   for(const s of [-1,1]) {
     beam(body,cream,s*.747,1.08,1.8,.096,.94,.1);
     beam(body,darkMat,s*.9,1.35,1.55,.12,.18,.21);
@@ -2412,6 +2571,7 @@ function releaseModel(group) {
   group.removeFromParent();
 }
 function newLevel() {
+  livingStreet.clear(); roadside.clear();
   if (L) {
     releaseModel(L.g);
     for (const l of L.lights) scene.remove(l);
@@ -2439,7 +2599,7 @@ function newLevel() {
     },
     poly(pts, o = {}) { for (let i = 0; i < pts.length - 1; i++) K.line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], { ...o, w: o.w ?? 0.15 }); },
     car(x, z, rot, color, o = {}) {
-      const c = buildCar(color ?? pick(['#f2f0ea', '#c9c9cf', '#20222b', '#3a6ea5', '#8c1c22', '#7a8f9c', '#e8e2d0', '#f6c518']), { sedan:true, suv:o.suv, kei:o.suv || (!o.taxi && Math.cos(x*3+z*2)>.48), parked:true, caliper:0x333333, taxi:o.taxi });
+      const c = buildCar(color ?? pick(['#f2f0ea', '#c9c9cf', '#20222b', '#3a6ea5', '#8c1c22', '#7a8f9c', '#e8e2d0', '#f6c518']), { sedan:true, suv:o.suv, kei:o.suv || (!o.patrol && !o.taxi && Math.cos(x*3+z*2)>.48), parked:true, caliper:0x333333, taxi:o.taxi });
       if (o.suv) c.root.scale.set(1.07,1.095,1.07);
       c.root.position.set(x, 0, z); c.root.rotation.y = rot; g.add(c.root); K.fixed.push(c.root);
       K.solids.push({ r: Rect(x, z, o.suv ? 1.1 : 1.03, o.suv ? 2.46 : 2.3, rot), label: o.suv ? '休旅車' : '別人的車' });
@@ -2546,7 +2706,9 @@ const LEVELS = [
         K.line(bx - 1.4, 7.25, bx - 1.4, 12.75); K.line(bx - 1.4, -1.25, bx - 1.4, -6.75);
         if (i === 4) { K.line(bx + 1.4, 7.25, bx + 1.4, 12.75); K.line(bx + 1.4, -1.25, bx + 1.4, -6.75); }
         if (i !== 0 && (Math.abs(i) === 1 || rand() < 0.7)) K.car(bx + (rand() - 0.5) * 0.3, 10.1, (rand() - 0.5) * 0.04);
-        if (rand() < 0.75) K.car(bx + (rand() - 0.5) * 0.3, -4.1, Math.PI + (rand() - 0.5) * 0.04);
+        const parked = rand()<.75;
+        if (i===-1) patrol(K,bx,-4.1,Math.PI,bx,-1.31);
+        else if (parked) K.car(bx + (rand() - 0.5) * 0.3, -4.1, Math.PI + (rand() - 0.5) * 0.04);
       }
       K.line(-12.6, 12.75, 12.6, 12.75); K.line(-12.6, -6.75, 12.6, -6.75);
       K.solid(Rect(0, 13.3, 14, 0.25), '圍牆', 0.9, MAT.concrete); K.solid(Rect(0, -7.3, 14, 0.25), '圍牆', 0.9, MAT.concrete);
@@ -2647,12 +2809,6 @@ const LEVELS = [
         K.light(-3.7,3.9,z,0xff7029,18,10);
         K.light(3.3,3.9,z+4,0x457eff,12,10);
       }
-      // a scooter that rides through every so often
-      const rider = buildScooter('#1f63c9', '#f0ad4e', '#ffffff'); K.g.add(rider.root);
-      const mv = { r: Rect(1.45, -40, 0.34, 0.95, 0), label: '騎過去的機車', t: 0, update(dt) {
-        this.t = (this.t + dt) % 13; const z = -34 + this.t * 6.2; this.r.cz = z; rider.root.position.set(1.45, 0, z); rider.root.rotation.y = 0; for (const w of rider.wheels) w.spin.rotation.x += 6.2 / 0.22 * dt;
-      } };
-      K.movers.push(mv);
       return { start: [-0.4, -15, 0], target: { cx: -2.075, cz: 4.2, w: 2.45, l: 6.2, rot: 0, tol: 5, label: '路邊停車' } };
     }
   },
@@ -2756,7 +2912,7 @@ const NEW_LEVELS = {
       const roof = new THREE.Mesh(new THREE.BoxGeometry(16, 0.5, 12), new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.6 })); roof.position.set(0, 5.4, 0); roof.castShadow = true; K.g.add(roof);
       const band = new THREE.Mesh(new THREE.BoxGeometry(16.1, 0.5, 12.1), glow('#1fae6b', 1)); band.position.set(0, 5.0, 0); K.g.add(band); K.overhead = [roof, band]; K.ceiling=4.72;
       for (const cx of [-7.4, 7.4]) for (const cz of [-4.8, 4.8]) K.solid(Rect(cx, cz, 0.25, 0.25), '柱子', 5.2, MAT.wall);
-      K.car(2.3, 0.4, 0); K.car(-2.3, 8.6, 0, '#f6c518', { taxi: true }); K.car(2.3, -9.5, 0);
+      K.car(2.3, 0.4, 0); K.car(-2.3, 8.6, 0, '#f6c518', { taxi: true }); patrol(K,2.3,-9.5,0,.67,-10.6);
       K.sign(0, -6.05, Math.PI, '加油站', 'FUEL', '#1fae6b', '#ffffff', 5, 1.2, 4.6);
       const price = canvasTex(256, 384, (g, w, h) => { g.fillStyle = '#16181f'; g.fillRect(0, 0, w, h); g.textBaseline = 'middle'; [['92 無鉛', '30.1'], ['95 無鉛', '31.6'], ['98 無鉛', '33.6'], ['超級柴油', '28.9']].forEach(([a, b], k) => { const y = 60 + k * 85; g.fillStyle = '#ffffff'; g.font = `900 34px ${ZH}`; g.textAlign = 'left'; g.fillText(a, 18, y); g.fillStyle = '#ffd23f'; g.font = 'italic 900 52px "Barlow Condensed", sans-serif'; g.textAlign = 'right'; g.fillText(b, w - 16, y); }); });
       const pb = new THREE.Mesh(new THREE.PlaneGeometry(2, 3), new THREE.MeshBasicMaterial({ map: price })); pb.position.set(10, 4, -8); pb.rotation.y = Math.PI; K.g.add(pb);
@@ -2786,7 +2942,7 @@ const NEW_LEVELS = {
   lookout: {
     id: 'lookout', name: '斷崖觀景台', place: '蘇花公路 · 清水斷崖', diff: '★★★★',
     desc: '公路旁的觀景台，車頭朝海停進兩台車中間。前面就是護欄，車頭離護欄不到 40 公分。',
-    tips: ['先開到車位前方偏左一點，再右轉切進去。', '進去之後慢慢往前，前方雷達變紅就停。'],
+    tips: ['靠右開到車位前再右轉。角度不夠就左打倒退，再右打切進去。', '對準後開慢行，留意車頭雷達和進格提示。'],
     rules: ['擦撞即失敗'], time: 90, par: 40, light: 'sunset',
     build(K) {
       K.ground(80, 15, new THREE.MeshStandardMaterial({ map: asphaltTex, roughness: 0.9 }), 0, 0).material.map.repeat.set(16, 3);
@@ -2799,7 +2955,7 @@ const NEW_LEVELS = {
       K.solid(Rect(-9.4, 3.5, 0.2, 3.6), '矮牆', 0.6, MAT.concrete); K.solid(Rect(9.4, 3.5, 0.2, 3.6), '矮牆', 0.6, MAT.concrete);
       K.car(-2.7, 4.35, 0); K.car(2.7, 4.3, 0, '#eceae4'); K.car(-5.4, 4.3, 0, '#20222b');
       K.sign(-12,6.84,Math.PI,'觀景台', 'LOOKOUT', '#6b3a1d', '#ffffff', 3, 0.8, 2.2);
-      return { start: [-14, -1.8, Math.PI / 2], target: { cx: 0, cz: 4.25, w: 2.7, l: 5.0, rot: 0, tol: 5, label: '車頭朝海' } };
+      return { start: [-14, -1.8, Math.PI / 2], target: { cx: 0, cz: 4.2, w: 2.7, l: 5.2, rot: 0, tol: 5, label: '車頭朝海' } };
     }
   }
 };
@@ -2845,73 +3001,317 @@ function sCurve(K) {
   K.sign(15, -9, 0, '曲線進退', 'S-CURVE', '#0b6b3a', '#ffffff', 4, 1, 2.2);
 }
 
-/* =========================================================
-   audio: idle engine, parking-sensor beeps, crash, jingles
-   ========================================================= */
-const ENGINE_WORKLET = `
-class EngineProc extends AudioWorkletProcessor {
-  static get parameterDescriptors() { return [
-    { name: 'rpm', defaultValue: 900, minValue: 0, maxValue: 12000, automationRate: 'k-rate' },
-    { name: 'load', defaultValue: 0, minValue: 0, maxValue: 1, automationRate: 'k-rate' } ]; }
-  constructor() { super(); this.ph = 0; this.cyl = 0; this.env = 0; this.n1 = 0; this.n2 = 0; this.pop = 0; this.dc = 0; }
-  process(_in, outputs, p) {
-    const ch = outputs[0]; if (!ch || !ch[0]) return true;
-    const out = ch[0], rpm = p.rpm[0], load = p.load[0];
-    const fire = rpm / 60 * 3;                            // inline-six, four-stroke: 3 firings per revolution
-    const inc = fire / sampleRate, dec = Math.exp(-fire * 4.2 / sampleRate);
-    const pattern = [1.0, 0.86, 0.95, 0.8, 0.98, 0.88];   // slight cylinder imbalance gives the burble
-    for (let i = 0; i < out.length; i++) {
-      this.ph += inc;
-      if (this.ph >= 1) {
-        this.ph -= 1; this.cyl = (this.cyl + 1) % 6;
-        const jitter = 1 + (Math.random() - 0.5) * (0.35 - load * 0.25);
-        this.env = pattern[this.cyl] * jitter * (0.3 + 0.7 * load);
-        if (load < 0.05 && rpm > 2800 && Math.random() < 0.03) this.pop = 1;
-      }
-      this.env *= dec;
-      const w = Math.random() * 2 - 1;
-      this.n1 = this.n1 * 0.82 + w * 0.18; this.n2 = this.n2 * 0.97 + w * 0.03;
-      let s = this.env * (0.8 + this.n1 * (1.4 + load * 1.2)) + this.n2 * 0.25 * (0.3 + load);
-      if (this.pop > 0) { s += this.pop * (Math.random() * 2 - 1) * 2.2; this.pop *= 0.9982; if (this.pop < 0.01) this.pop = 0; }
-      this.dc = this.dc * 0.999 + s * 0.001;
-      out[i] = s - this.dc;
-    }
-    for (let c = 1; c < ch.length; c++) ch[c].set(out);
-    return true;
-  }
-}
-registerProcessor('engine-proc', EngineProc);`;
+/* ---------- Driving sound. All sources are made locally, after a user gesture. ---------- */
 const audio = {
-  ctx: null, on: store.get('sound', true), ready: false, nextBeep: 0,
-  async init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+  ctx:null, on:store.get('sound',true), ready:false, active:false,
+  init() {
+    if (!this.on) return;
+    if (this.ctx) {
+      if (this.ctx.state!=='running') this.ctx.resume().catch(()=>{});
+      return;
+    }
     try {
-      const ctx = this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-      this.master = ctx.createGain(); this.master.gain.value = this.on ? 0.6 : 0; this.master.connect(ctx.destination);
-      const nb = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noise = nb;
-      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 35;
-      const pk = ctx.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 110; pk.Q.value = 1.2; pk.gain.value = 7;
-      this.lp = ctx.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 400;
-      this.eg = ctx.createGain(); this.eg.gain.value = 0.25; hp.connect(pk); pk.connect(this.lp); this.lp.connect(this.eg); this.eg.connect(this.master);
-      try { await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([ENGINE_WORKLET], { type: 'application/javascript' }))); this.eng = new AudioWorkletNode(ctx, 'engine-proc', { outputChannelCount: [1] }); this.eng.connect(hp); } catch {}
-      this.ready = true;
-    } catch { this.ctx = null; }
+      const c=this.ctx=new (window.AudioContext || window.webkitAudioContext)();
+      const gain=(to,value=0)=>{
+        const g=c.createGain(); g.gain.value=value; g.connect(to); return g;
+      };
+      this.master=gain(c.destination,.64);
+      this.drive=gain(this.master);
+      // The cab rolls off outside sounds. Parking sensors and switch clicks stay clear.
+      this.outside=c.createBiquadFilter();
+      this.outside.type='lowpass'; this.outside.frequency.value=7500; this.outside.connect(this.drive);
+      const wall=c.createDelay(.15);
+      wall.delayTime.value=.095; this.outside.connect(wall);
+      this.echo=gain(this.drive); wall.connect(this.echo);
+      this.noise=c.createBuffer(1,Math.round(c.sampleRate*3.1),c.sampleRate);
+      const samples=this.noise.getChannelData(0), random=mulberry32(631);
+      for (let i=0;i<samples.length;i++) samples[i]=random()*2-1;
+      // Each wavetable covers two revolutions of a four-stroke engine. Unequal
+      // combustion pressures add the half orders heard between firing harmonics.
+      this.waves={};
+      for (const count of [3,4,6]) {
+        const real=new Float32Array(97), imag=new Float32Array(97);
+        for (let n=1;n<real.length;n++) {
+          const weight=1/Math.pow(1+n/count,1.05);
+          for (let j=0;j<count;j++) {
+            const phase=2*Math.PI*n*(j+.016*Math.sin(4.5*j))/count;
+            const impulse=weight*(.87+.13*Math.cos(j*4));
+            real[n]+=impulse*Math.cos(phase); imag[n]+=impulse*Math.sin(phase);
+          }
+        }
+        this.waves[count]=c.createPeriodicWave(real,imag);
+      }
+      const voice=(type,hz,q,pan=0,motor=false)=>{
+        const g=gain(this.outside), p=c.createStereoPanner?.();
+        if (p) { p.pan.value=pan; p.connect(g); }
+        const f=c.createBiquadFilter();
+        f.type=type; f.frequency.value=hz; f.Q.value=q; f.connect(p||g);
+        const src=motor ? c.createOscillator() : c.createBufferSource();
+        if (motor) { src.setPeriodicWave(this.waves[4]); src.frequency.value=8; }
+        else { src.buffer=this.noise; src.loop=true; }
+        src.connect(f);
+        if (motor) src.start(); else src.start(0,random()*3);
+        return {src,gain:g.gain,hz:f.frequency,pan:p?.pan};
+      };
+      this.engine=voice('lowpass',560,.5,0,true);
+      this.intake=voice('bandpass',230,.92);
+      this.tires=voice('bandpass',680,.78);
+      this.air=[voice('bandpass',480,.85,-.75),voice('bandpass',480,.85,.75)];
+      this.traffic=[0,1].map(()=>({
+        motor:voice('lowpass',800,.7,0,true), rolls:voice('bandpass',780,.6)
+      }));
+      this.ready=true;
+      this.sync();
+    } catch {
+      // Driving must remain available on devices that disallow Web Audio.
+      this.ctx?.close?.()?.catch(()=>{}); this.ctx=null; this.ready=false;
+    }
   },
-  setOn(v) { this.on = v; store.set('sound', v); if (this.master) this.master.gain.value = v ? 0.6 : 0; $('pSound').firstElementChild.textContent = '聲音：' + (v ? '開' : '關'); },
-  tone(f, dur, vol = 0.15, type = 'square', at = 0) { if (!this.ready) return; const t = this.ctx.currentTime + at, o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.005); g.gain.setValueAtTime(vol, t + dur * 0.8); g.gain.linearRampToValueAtTime(0, t + dur); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.02); },
-  crash() { if (!this.ready) return; const t = this.ctx.currentTime, s = this.ctx.createBufferSource(); s.buffer = this.noise; const f = this.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; const g = this.ctx.createGain(); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); s.connect(f); f.connect(g); g.connect(this.master); s.start(t); s.stop(t + 0.55); this.tone(180, 0.35, 0.12, 'sawtooth', 0.05); },
-  update(dt, rpm, load, sensorD) {
-    if (!this.ready) return; const t = this.ctx.currentTime;
-    if (this.eng) { this.eng.parameters.get('rpm').setTargetAtTime(rpm, t, 0.05); this.eng.parameters.get('load').setTargetAtTime(load, t, 0.05); }
-    this.lp.frequency.setTargetAtTime(300 + load * 900, t, 0.08);
-    if (sensorD < 1.6 && state === 'play') {
-      this.nextBeep -= dt;
-      const gap = sensorD < 0.35 ? 0 : 0.07 + (sensorD - 0.35) * 0.45;
-      if (gap === 0) { if (this.nextBeep <= 0) { this.tone(1760, 0.12, 0.07); this.nextBeep = 0.1; } }
-      else if (this.nextBeep <= 0) { this.tone(1760, 0.06, 0.08); this.nextBeep = gap; }
-    } else this.nextBeep = 0;
+  setOn(v) {
+    this.on=!!v; store.set('sound',this.on);
+    $('pSound').firstElementChild.textContent='聲音：'+(this.on?'開':'關');
+    $('pSound').setAttribute('aria-pressed',String(this.on));
+    if (this.on && (state==='play' || state==='pause')) this.init();
+    this.sync();
+  },
+  setMuted(v) { this.setOn(!v); },
+  sync() {
+    if (!this.ready) return;
+    const t=this.ctx.currentTime;
+    const audible=this.on && !document.hidden && state!=='pause';
+    if (this.audible!==audible) {
+      this.audible=audible;
+      this.master.gain.setTargetAtTime(audible ? .64 :0,t,.008);
+    }
+    const playing=audible && state==='play' && !searching && $('coach').hidden;
+    if (this.active===playing && !(playing && this.scene && this.scene!==L)) return;
+    this.active=playing;
+    this.drive.gain.setTargetAtTime(playing?1:0,t,.012);
+    // Releasing a level must also stop delayed landing or gate sounds.
+    for (const source of this.shots) source.stop(t+(playing ? 0 : .042));
+    this.shots.clear();
+    this.scene=null;
+    if (playing) {
+      if (this.ctx.state!=='running') this.init();
+      for (const {motor,rolls} of this.traffic) {
+        motor.gain.setValueAtTime(0,t); rolls.gain.setValueAtTime(0,t);
+      }
+    }
+  },
+  shots:new Set(),
+  // Short envelopes share a noise buffer. Pitch slides are in Hz, pan is driver-relative.
+  cue(type,hz,end,duration,volume,pan=0,delay=0,bus=this.drive) {
+    if (!this.ready || !this.on || document.hidden || !volume || this.shots.size>44) return;
+    const c=this.ctx, t=c.currentTime+delay, g=c.createGain();
+    const hiss=type==='noise', src=hiss?c.createBufferSource():c.createOscillator();
+    let out=src;
+    if (hiss) {
+      src.buffer=this.noise;
+      out=c.createBiquadFilter(); out.type='bandpass'; out.Q.value=.86; src.connect(out);
+    } else src.type=type;
+    out.frequency.setValueAtTime(hz,t);
+    if (hz!==end) out.frequency.exponentialRampToValueAtTime(end,t+duration);
+    const attack=Math.min(.016,duration*.16);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(volume,t+attack);
+    if (!hiss && duration>.09) g.gain.setValueAtTime(volume*.84,t+duration*.58);
+    g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    out.connect(g);
+    if (pan && c.createStereoPanner) {
+      const p=c.createStereoPanner(); p.pan.value=pan; g.connect(p); p.connect(bus);
+    } else g.connect(bus);
+    if (bus!==this.master) {
+      this.shots.add(src); src.onended=()=>this.shots.delete(src);
+    }
+    if (hiss) src.start(t,Math.random()*2); else src.start(t);
+    src.stop(t+duration+.01);
+  },
+  tone(f,dur,vol=.15,type='square',at=0) {
+    this.cue(type,f,f,dur,vol*(type==='square' ? .52 :.8),0,at,this.master);
+  },
+  crash() {
+    this.cue('noise',1400,270,.48,.65,0,0,this.master);
+    this.cue('sine',126,47,.19,.24,0,0,this.master);
+    this.cue('noise',3300,900,.16,.17,.12,.08,this.master);
+  },
+  horn() {
+    if (!this.active || this.ctx.currentTime<(this.hornUntil||0)) return;
+    this.hornUntil=this.ctx.currentTime+.48;
+    const f=V.id==='truck'?302:V.id==='kei'||V.id==='van'?470:398;
+    for (const m of [1,1.21]) {
+      this.cue('triangle',f*m,f*m*.986,.245,.083,0,0,this.outside);
+      this.cue('sine',2*f*m,2*f*m*.986,.24,.022,0,.003,this.outside);
+    }
+  },
+  throwItem() {
+    this.cue('noise',660,3200,.24,.23,-.38);
+    this.cue('noise',2200,630,.32,.095,-.79,.074,this.outside);
+  },
+  landItem(x,z,kind=0) {
+    const {pan,gain}=this.location(x,z);
+    if (kind===2) {
+      this.cue('noise',810,390,.16,.39*gain,pan,0,this.outside);
+      this.cue('noise',3370,1990,.18,.135*gain,pan,.053,this.outside);
+      return;
+    }
+    for (const d of [0,.112,.18]) {
+      const amount=gain*(1-d*4);
+      this.cue('noise',2600,740,.085,.27*amount,pan,d,this.outside);
+      if (kind===1) {
+        this.cue('sine',1880,1830,.105,.039*amount,pan,d,this.outside);
+        this.cue('sine',3190,3150,.071,.026*amount,pan,d,this.outside);
+      } else this.cue('triangle',355,168,.056,.085*amount,pan,d,this.outside);
+    }
+  },
+  ticket() {
+    // A brief two-way siren chirp followed by a stamp and a tear.
+    this.cue('triangle',520,1120,.19,.089,.25);
+    this.cue('triangle',1120,510,.23,.084,.25,.18);
+    this.cue('noise',1000,360,.09,.46,0,.46);
+    this.cue('sine',152,83,.074,.11,0,.46);
+    this.cue('noise',1800,5200,.185,.165,0,.54);
+  },
+  location(x=car.x,z=car.z,range=8) {
+    const dx=x-car.x,dz=z-car.z,d=Math.hypot(dx,dz);
+    const pan=.9*(dz*Math.sin(car.h)-dx*Math.cos(car.h))/Math.max(1,d);
+    return {pan,gain:1/(1+(d/range)**2),d};
+  },
+  street(kind,x,z) {
+    if (!this.active) return;
+    const {pan,gain}=this.location(x,z,11);
+    const s=(type,a,b,dt,vol,at=0)=>this.cue(type,a,b,dt,vol*gain,pan,at,this.outside);
+    if (kind==='gate') {
+      s('noise',1150,390,.22,.3); s('triangle',162,245,.74,.042,.045);
+      s('noise',640,380,.14,.23,.74);
+    } else if (kind==='bell' || kind==='chime') {
+      const f=kind==='bell'?1375:823;
+      s('sine',f,f,.23,.056); s('sine',f*2.32,f*2.32,.13,.012);
+      if (kind==='chime') s('sine',676,676,.31,.043,.16);
+    } else if (kind==='brake') {
+      s('noise',2140,500,.38,.23); s('sine',1340,808,.128,.022);
+    }
+  },
+  surroundings(dt,t) {
+    const id=mode==='exam'?'school':stages[curLevel].id;
+    const wet=['pier','crossing','berth'].includes(id);
+    const rural=['lookout','taitung','chiayi','angle','bakery'].includes(id);
+    const indoor=lightKey==='indoor';
+    const wind=Math.sin(t*.59)+.5*Math.sin(t*1.28);
+    this.outside.frequency.setTargetAtTime(camMode===2?2150:8200,t,.06);
+    this.echo.gain.setTargetAtTime(indoor ? .23 :0,t,.06);
+    this.air.forEach((v,i)=>{
+      const hz=wet?(i?2700:1290):indoor?210:rural?630:390;
+      const volume=wet ? .08 :indoor ? .036 :rural ? .051 :.035;
+      v.hz.setTargetAtTime(hz*(1+wind*.14),t,.17);
+      v.gain.setTargetAtTime(volume*(1+wind*.23),t,.15);
+    });
+    this.ambientTime-=dt;
+    if (this.ambientTime<=0) {
+      this.ambientTime=4+Math.random()*6;
+      const pan=Math.random()*1.6-.8;
+      if (rural) {
+        // Sparrows in the trees, two soft rising calls.
+        const pitch=2500+500*Math.random();
+        for (const delay of [0,.19]) this.cue('sine',pitch,pitch*1.42,.105,.011,pan,delay,this.outside);
+      } else if (wet) {
+        this.cue('noise',3800,1900,.08,.065,pan,0,this.outside);
+        this.cue('noise',4300,2350,.09,.048,pan,.13,this.outside);
+      } else if (id==='night' || id==='tainan' || id==='fish') {
+        this.cue('noise',2600,3700,.94,.063,pan,0,this.outside);
+        this.cue('sine',2160,2159,.108,.014,pan,.18,this.outside);
+      }
+    }
+    // Track actual displacement, not global time. Stopped pedestrians make no footsteps.
+    const near=[];
+    for (const mover of L.movers) {
+      const {cx:x,cz:z}=mover.r;
+      const label=mover.label||'';
+      const kind=mover.soundKind || (/行人/.test(label)?'pedestrian':/機車/.test(label)?'scooter':
+        /火車/.test(label)?'train':/堆高機|卡車/.test(label)?'truck':/汽車/.test(label)?'car':'silent');
+      if (mover.off || kind==='silent') { this.tracked.delete(mover); continue; }
+      const train=kind==='train', foot=kind==='pedestrian';
+      const {pan,gain,d}=this.location(x,z,train?18:foot?5:9);
+      let prev=this.tracked.get(mover);
+      if (!prev) { prev={x,z,d,stride:0}; this.tracked.set(mover,prev); }
+      const travel=Math.hypot(prev.x-x,prev.z-z), speed=travel/dt;
+      const approach=clamp((prev.d-d)/dt,-20,20);
+      Object.assign(prev,{x,z,d});
+      if (speed>38 || d>(train?52:foot?11:27)) continue;
+      if (train || foot) {
+        prev.stride+=travel;
+        const interval=foot ? .65 :3.5;
+        if (prev.stride>interval) {
+          prev.stride%=interval;
+          this.cue('noise',foot?960:1750,360,.115,(foot ? .24 :.38)*gain,pan,0,this.outside);
+          this.cue('sine',foot?145:97,68,.061,(foot ? .055 :.13)*gain,pan,0,this.outside);
+        }
+      }
+      if (!foot) near.push({kind,pan,gain,speed,approach});
+    }
+    // A bounded stereo pool avoids persistent nodes per actor or per retry.
+    near.sort((a,b)=>b.gain-a.gain);
+    this.traffic.forEach(({motor,rolls},i)=>{
+      const v=near[i];
+      if (!v) { motor.gain.setTargetAtTime(0,t,.05); rolls.gain.setTargetAtTime(0,t,.05); return; }
+      const {kind,pan,gain,speed,approach}=v, scooter=kind==='scooter', train=kind==='train';
+      const pitch=scooter?20+speed*3:kind==='truck'?7+speed:10+speed*.92;
+      motor.src.frequency.setTargetAtTime(pitch*(1+approach/220),t,.073);
+      motor.gain.setTargetAtTime(gain*(.056+.079*Math.min(1,speed/4)),t,.07);
+      rolls.gain.setTargetAtTime(gain*Math.min(1,speed/6)*(train ? .28 :.115),t,.07);
+      for (const v of [motor,rolls]) v.pan?.setTargetAtTime(pan,t,.045);
+    });
+  },
+  update(dt,rpm,load,distance) {
+    if (!this.active || state!=='play') return;
+    const t=this.ctx.currentTime, id=V.id;
+    const speed=Math.abs(car.v), small=id==='kei'||id==='van', diesel=id==='truck';
+    if (this.scene!==L) {
+      this.scene=L; this.tracked=new WeakMap(); this.ambientTime=1.5+Math.random()*3;
+      this.nextBeep=this.stationary=this.indicator=0; this.nearest=9;
+      this.tick=.05; this.gear=car.gear; this.braking=car.braking; this.steer=car.steer;
+      this.engine.src.setPeriodicWave(this.waves[small?3:id==='gt'?6:4]);
+    }
+    const power=load+Math.max(0,car.accel)*.046;
+    const base=rpm*(diesel ? .82 :small?1.24:id==='gt'?1.06:1);
+    const flutter=1+.014*Math.sin(21*t)+.006*Math.sin(43*t);
+    this.engine.src.frequency.setTargetAtTime(base*flutter/120,t,.085);
+    this.engine.hz.setTargetAtTime((diesel?650:370)+power*1100,t,.076);
+    this.engine.gain.setTargetAtTime(.095+power*.34,t,.052);
+    this.intake.hz.setTargetAtTime(130+base*.096,t,.08);
+    this.intake.gain.setTargetAtTime((diesel ? .085 :.046)+power*.25,t,.05);
+    const scrub=Math.min(1,Math.abs(car.steer-this.steer)/dt*.44);
+    this.steer=car.steer;
+    this.tires.hz.setTargetAtTime(460+speed*160+scrub*370,t,.04);
+    this.tires.gain.setTargetAtTime(speed*.032+scrub*.081+(car.braking ? .033 *speed:0),t,.04);
+    if (this.gear!==car.gear && car.gear!=='N') {
+      this.cue('noise',740,260,.075,.21);
+      this.cue('sine',car.gear==='R'?356:200,146,.067,.052,0,.042);
+    }
+    this.gear=car.gear;
+    if (car.braking && !this.braking && speed>.36) this.cue('noise',1730,490,.25,.14);
+    this.braking=car.braking;
+    const blink=mode==='exam' && X.sig ? 1+Math.floor(performance.now()/380)%2:0;
+    if (blink && this.indicator!==blink) this.cue('noise',blink===1?2130:1350,680,.055,.24,X.sig*.33);
+    this.indicator=blink;
+    // Match the radar sector weights. Ease off when stopped alongside a wall.
+    this.stationary=speed<.02 && distance>=this.nearest-.02 ? this.stationary+dt : 0;
+    this.nearest=distance;
+    if (distance<1.6 && this.stationary<1.2) {
+      this.nextBeep-=dt;
+      if (this.nextBeep<=0) {
+        const sector=sensorD.findIndex((d,i)=>d+(i>=6 ? .32 :0)<=distance+.0001);
+        const pan=[-.54,0,.54,-.54,0,.54,-.76,.76][sector]||0;
+        const f=sector>=3 && sector<6?1090:1390;
+        this.cue('sine',f,f,distance<.35 ? .095 :.067,.068,pan);
+        this.nextBeep=.112+Math.max(0,distance-.35)*.38;
+      }
+    } else this.nextBeep=0;
+    this.tick+=dt;
+    if (this.tick>=.05) { this.surroundings(this.tick,t); this.tick=0; }
   }
 };
+document.addEventListener('visibilitychange',()=>audio.sync());
+
 
 /* Rain Harbor runs are independent of the garage, contracts and 36-star campaign. */
 const PORT = [
@@ -2942,16 +3342,486 @@ for (const lv of PORT) {
   lv.rules = ['擦撞即失敗'];
 }
 for (const lv of TOUR) lv.rules = ['擦撞即失敗'];
-const stages = [...LEVELS, ...PORT, ...TOUR];
+// Each checkpoint replaces the active goal. A rewind can recover the approach,
+// but never moves a passenger back in time or closes a gate on top of the van.
+const DISTRICT = [
+  {
+    id:'bakery', name:'麵包出爐', place:'台中・晨光社區', car:'van', light:'day', time:90, par:32,
+    desc:'早餐車到了！先停在警衛室前的綠框，按喇叭叫門。等柵欄升起，再往左前方的取餐區送麵包。',
+    rules:['擦撞即失敗'], task:'停穩按喇叭開門，再送到取餐區',
+    tips:['整台胖卡進框，車速歸零再按喇叭。','通過柵欄才往左靠，對準取餐區的條紋遮陽棚。'],
+    start:[-1.45,-18,0],
+    stops:[
+      {cx:-1.45,cz:-8.4,rot:0,w:3.8,l:6.2,tol:11,label:'叫門',hint:'停進門前綠框，再按喇叭'},
+      {cx:1.8,cz:13.3,rot:0,w:3.48,l:6,tol:9,label:'送餐',hint:'通過柵欄，靠左送到取餐區'}
+    ]
+  },
+  {
+    id:'fish', name:'漁市交班', place:'高雄・夕照漁市', car:'kei', light:'sunset', time:100, par:38,
+    desc:'先在製冰廠前停車取冰。等魚販走過斑馬線、號誌變綠，往右轉進拍賣場，把車頭朝向藍色招牌。',
+    rules:['紅燈越線即失敗','擦撞即失敗'], task:'取冰、等綠燈，再右轉送進拍賣場',
+    tips:['紅燈時別讓車頭越過白色停止線。','開過斑馬線，右側攤位快到盡頭時再向右轉。'],
+    start:[4.2,-17.5,0],
+    stops:[
+      {cx:4.2,cz:-6.1,rot:0,w:3.65,l:6,tol:10,label:'取冰',hint:'停在製冰廠前的綠框取冰',loading:'冰塊裝車中…'},
+      {cx:-10.1,cz:7,rot:-Math.PI/2,w:3.22,l:5.7,tol:8,label:'送冰',hint:'過斑馬線後右轉，車頭對準拍賣場'}
+    ]
+  },
+  {
+    id:'cinema', name:'散場接送', place:'台北・銀星戲院', car:'taxi', light:'night', time:140, par:58,
+    desc:'深夜最後一趟車。先到戲院門口接客，往左後方倒進旅店車道下客，最後再往前開到排班站。',
+    rules:['擦撞即失敗'], task:'戲院接客、倒進旅店下客，再回排班站',
+    tips:['倒車往左帶，再向右修正。車尾進入分隔島旁的窄道前，先擺正車身。','下客後直走，過了分隔島再往右靠到黃色排班招牌前。'],
+    start:[-2.6,-11,0],
+    stops:[
+      {cx:-2.6,cz:12.5,rot:0,w:3.32,l:6.6,tol:9,label:'接客',hint:'靠右，停到戲院門口接客',loading:'乘客上車中…'},
+      {cx:2.7,cz:-12,rot:0,w:3.28,l:6.6,tol:9,label:'下客',rev:true,hint:'往左後方倒進旅店，車頭朝戲院',loading:'乘客下車中…'},
+      {cx:1,cz:12.5,rot:0,w:3.05,l:6.26,tol:7,label:'排班',hint:'過分隔島後稍往右，回排班站'}
+    ]
+  }
+];
+
+function buildDistrict(K,lv) {
+  const kit=islandScenery(K);
+  const site={bakery:bakeryCourt,fish:fishMarket,cinema:cinemaLane}[lv.id](K,kit);
+  kit.finish();
+  const stops=lv.stops.map(t=>({...t}));
+  let step=0;
+  const paint=()=>{
+    $('hName').textContent=stops[step].label+'  '+(step+1)+'/'+stops.length;
+  };
+  const hint=()=>{
+    if (!step && site.gate && goalAt(car.x,car.z,car.h))
+      return isTouch ? '停穩後點喇叭叫門' : '停穩後按 F 鳴喇叭叫門';
+    if (step && site.gate && !site.gate.off) return '柵欄升起中，等綠燈再走';
+    if (step && site.walk && !site.walk.clear) return '紅燈，讓魚販先過斑馬線';
+    return stops[step].hint;
+  };
+  function advance() {
+    const prev=stops[step++];
+    clearHint(); history.length=0; holdT=0;
+    moveTarget(stops[step]);
+    site.change?.(step);
+    paint();
+    audio.street(site.gate?'gate':site.walk?'bell':'chime',prev.cx,prev.cz);
+    toast(site.gate?'警衛開門了！':site.walk?'冰塊已裝好':step===1?'乘客上車':'乘客下車');
+    setStatus(hint(),null,null);
+  }
+  K.duty={
+    paint,hint,
+    reset() {
+      step=0;
+      if(K.target!==stops[0])moveTarget(stops[0]);
+      site.change?.(0);
+    },
+    horn() {
+      if (step || !site.gate || state!=='play' || searching) return;
+      if (!goalAt(car.x,car.z,car.h) || car.gear!=='N') return toast('先在門前的綠框內停穩');
+      advance();
+    },
+    evaluate(dt,inside,ang) {
+      if (site.walk && !site.walk.clear && corners(carRect()).some(([,z])=>z>site.line)) {
+        finish(false,'紅燈越過停止線'); return true;
+      }
+      if (step===stops.length-1) return false;
+      if (!inside || ang>K.target.tol) return false;
+      if (car.gear!=='N') {
+        holdT=0; setStatus('全車已入框，停穩後鬆開踏板','ok',0);
+      } else if (site.gate) {
+        setStatus(hint(),'ok',null);
+      } else {
+        holdT+=dt;
+        setStatus(K.target.loading,'ok',holdT);
+        if (holdT>=1) advance();
+      }
+      return true;
+    }
+  };
+  return {start:lv.start,target:stops[0],cam:{dist:8.15,h:4.32,look:1.14}};
+}
+
+// An occupied guard booth, resident balconies, bakery awning and a lift arm.
+// Its clock is part of the standard moving-obstacle snapshots.
+function bakeryCourt(K,{block}) {
+  islandRoad(K,15.2,45,'#89a874');
+  const clay='#c14a32',cream='#fff1ce',slate='#324558',teal='#13877a';
+  for (const s of [-1,1]) {
+    K.houses(Array.from({length:7},(_,i)=>({x:s*12.6,z:i*7-20,w:7.5,d:6.95,h:7+(i%3)*3,solid:false})));
+    block('#bbafa1',s*8.7,0,0,2.2,.16,45);
+    for (let z=-19;z<=19;z+=6) {
+      const y=3.4;
+      block(cream,s*8.3,y,z,1.25,.24,4.9);
+      block(teal,s*7.81,y+.95,z,.075,.1,4.9);
+      for(let j=-5;j<=5;j++)block('#e9e0cb',s*7.81,y+.22,z+j*.48,.055,.76,.055);
+      if(z!==-1)K.tree(s*8.04,z,.8+rand()*.21,z===17);
+    }
+    K.lamp(s*7.91,1);
+    for(let z=2;z<=17;z+=5)K.line(s*4.3,z,s*4.3,z+4,{w:.1});
+  }
+  K.houses([{x:0,z:25,w:20,d:7,h:12,color:'#eed1a2',solid:false}]);
+  // Brick planters and the entry motor. Opening is centred on the first bay.
+  for (const [x,w] of [[-5.8,3.6],[4.35,6.5]]) {
+    K.solid(Rect(x,-3.15,w/2,.52),'社區圍牆',1.18,MAT.wall);
+    block(clay,x,1.18,-3.15,w,.11,1.16);
+    block('#519257',x,1.29,-3.15,w-.1,.5,.95);
+    for(let j=0;j<w-.35;j+=.42)block(j%1>.6?'#ffaab4':'#ffdf68',x-w/2+.24+j,1.72,-3.24,.19,.19,.21);
+  }
+  K.solid(Rect(2.97,-3.17,1.66,1.34),'警衛室',3.45);
+  block(cream,2.97,0,-3.17,3.32,1.16,2.68);
+  block('#255467',2.97,1.16,-3,3.25,1.92,.97);
+  // Tinted booth panes sit behind the guard and counter.
+  block('#bba48b',2.97,1.16,-4.32,3.23,.08,.38);
+  const guard=person(K);
+  guard.position.set(2.28,.24,-3.95);guard.rotation.y=Math.PI;
+  detail(guard,darkMat,0,1.7,.062,.344,.091,.365,.03);
+
+  for(const x of [1.39,2.97,4.55])block(cream,x,1.16,-4.48,.13,1.92,.15);
+  block(teal,2.97,3.04,-3.17,3.93,.41,3.08);
+  decal(K.g,labelMat('晨光社區',cream,teal),2.97,.64,-4.52,2.72,.72);
+  decal(K.g,labelMat('停穩鳴喇叭',slate,'#ffdb62'),2.97,2.49,-4.58,3.02,.65);
+  K.solid(Rect(1.21,-3.87,.29,.32),'柵欄機',1.27,MAT.cone);
+  const light=beam(K.g,new THREE.MeshBasicMaterial({toneMapped:false}),1.21,1.27,-3.87,.29,.23,.31);
+  const open=labelMat('門 已 開','#eaffee','#009467');
+  const display=decal(K.g,open,2.97,2.49,-4.6,3.04,.67);
+  const arm=new THREE.Group();
+  arm.position.set(1.21,1.04,-4.23);K.g.add(arm);
+  const bar=beam(arm,new THREE.MeshStandardMaterial({map:stripeTex('#fff5de','#e14526',16)}),-2.59,-.065,0,5.18,.13,.115);
+  bar.material.map.center.set(.5,.5);bar.material.map.rotation=Math.PI/2;bar.castShadow=true;
+  const gate={r:Rect(-1.38,-4.23,2.59,.065),label:'門口柵欄',off:false,t:0,active:false,update(dt) {
+    if (this.active) this.t+=dt;
+    const q=clamp(this.t/1.3,0,1), a=q*q*(3-2*q)*Math.PI/2;
+    arm.rotation.z=-a;
+    this.off=q>=.95;
+    this.r.hw=Math.cos(a)*2.59; this.r.cx=1.21-this.r.hw;
+    display.visible=this.off;
+    light.material.color.set(this.off?'#37ff72':'#ff371b').multiplyScalar(1.65);
+  }};
+  K.movers.push(gate);
+  K.cone(-4.22,-5.35);K.cone(.94,-5.35);
+  for (let k=0;k<4;k++)K.scooter(-6.45,-13+k*1.27,-1.42);
+  for(const s of [-1,1])K.car(s*5.91,10,s===1?0:Math.PI);
+  K.solid(Rect(0,20.04,7.6,1.06),'取餐櫃台',3.5);
+  block('#784737',0,0,20.04,15.2,3.5,2.12);
+  for(let k=-3;k<=3;k++) {
+    block('#402c25',k*2,1,18.94,1.88,1.87,.08);
+    for(let j=0;j<3;j++) {
+      block('#dfa263',k*2,1.18+j*.48,18.81,1.83,.06,.31);
+      for(let a=-2;a<=2;a++)block(j%2?'#e19741':'#f8c979',k*2+a*.34,1.24+j*.48,18.81,.28,.23,.25);
+    }
+  }
+  for(let k=-13;k<=13;k++) {
+    const col=k%2?clay:cream;
+    block(col,k*.56,3.04,18.04,.56,.17,2.27);
+    block(col,k*.56,2.73,16.96,.56,.35,.12);
+  }
+  block(cream,1.8,3.24,18.96,6.25,1.4,.36);
+  decal(K.g,labelMat('晨光麵包・取餐區',cream,clay,6),1.8,3.95,18.76,6.11,1.26);
+  for(const x of [-.24,3.84])K.line(x,10.1,x,16.53,{mat:MAT.yellow});
+  return {gate,change(i){gate.active=i>0;gate.t=0;gate.update(0);}};
+}
+
+// A single-lane dock turns right between the ice stalls and auction hall.
+function fishMarket(K,{block}) {
+  const sea='#16819a',navy='#17496c',ice='#e2f7ec',orange='#fa7546';
+  const asphalt=asphaltTex.clone();asphalt.repeat.set(7,9);
+  K.ground(34,46,new THREE.MeshStandardMaterial({map:asphalt,roughness:.64}),-6,0);
+  K.ground(220,220,MAT.sea,0,0,-.46);
+  const wall=(x,z,w,d,name)=>K.solid(Rect(x,z,w/2,d/2),name,.55,MAT.hazard);
+  wall(4.2,-22.5,8.7,.38,'岸邊護欄');
+  wall(8.58,-4.8,.31,36,'碼頭護欄');
+  wall(1,11.14,15.1,.34,'碼頭護欄');
+  for(let z=-20;z<12;z+=3)block('#643e3a',9.3,0,z,.25,.71,.25);
+  K.line(8.14,-22,8.14,10.9,{mat:MAT.yellow});
+  K.line(.44,-22,.44,-3.48,{w:.1});
+  K.solid(Rect(-7.48,-10,7.51,13.4),'製冰廠',3.6);
+  block('#6590a2',-8,0,-10,13,4.6,26.82);
+  for(let i=0;i<6;i++) {
+    const z=1.2-i*4.35;
+    block(ice,-.67,0,z,1.29,1.01,4.21);
+    block(sea,-.65,2.96,z,2.28,.18,4.34);
+    block('#466478',-.2,0,z+2.08,.22,3.08,.22);
+    block('#152d44',-1.28,1.01,z,.08,1.94,4.24);
+    for (let j=-2;j<=2;j++)block(j%2?'#1d5176':'#235880',-.15,2.49,z+.85*j,.06,.46,.83);
+    for (let j=0;j<3;j++)block(orange,-.63,1.53,z-1.44+j*1.46,.84,.086,.66);
+    if(i===2) {
+      const sign=labelMat('漁 港 製 冰 廠',ice,navy,5);
+      decal(K.g,sign,.05,3.6,z,5.21,1.09,Math.PI/2);
+    }
+    if(i>=2 && i%2===0)K.lamp(-.08,z-1.4,5);
+    for(let k=0;k<4;k++)block(k%2?'#cef9fb':'#a2d9e3',-.6,1.01,z-1.44+k*.95,.85,.52,.87);
+  }
+  // Fishing boats, rigging and a red-and-white beacon out on the breakwater.
+  for(let k=0;k<5;k++) {
+    const x=k===4?5:14+k%2*3,z=k===4?17:k*10-18;
+    block(k%2?sea:navy,x,-.47,z,3.25,1.18,8.55);
+    block(ice,x,.71,z,3.39,.24,8.74);
+    block(ice,x,.95,z+.65,2.68,.71,3.29);
+    block('#4d7486',x,1.66,z+.65,2.69,.84,3.3);
+    block(ice,x,2.5,z+.65,3.1,.16,3.88);
+    for(let j=-1;j<=1;j++) {
+      block(ice,x+j*.69,1.66,z-1,.055,.84,.055);
+      block(ice,x-1.35,1.66,z+.65+j,.05,.84,.064);
+    }
+    for(let j=-2;j<=2;j++)block(orange,x+j*.54,.23,z-4.31,.47,.26,.13);
+    block(ice,x,2.66,z,.09,2.75,.09);
+    block(ice,x,4.49,z,2.03,.055,.055);
+    block(orange,x+.39,4.98,z,.77,.38,.041);
+    for (let j=-3;j<=3;j++)block('#22232b',x-1.66,.22,z+j*1.15,.24,.61,.55);
+  }
+  // Low crests catch the sunset between the piers.
+  for(let j=0;j<118;j++)block(j%3?'#d58d73':'#ffd697',12+rand()*19,-.449,rand()*58-28,.31+rand()*1.34,.016,.055);
+  block('#7e7574',0,-.55,32,55,1.08,3);
+  for(let i=0;i<7;i++)block(i%2?orange:ice,6,.53+i*1.75,32,3.4-i*.2,1.75,3.4-i*.2);
+  block(navy,6,12.7,32,3.65,.45,3.65);
+  beam(K.g,glow('#ffc852',1.8),6,13.15,32,2,1.46,2);
+  block(navy,6,14.61,32,3.14,.48,3.14);
+  for (let k=0;k<4;k++)block(navy,6,1.4+k*2.88,30.32,.51,.86,.62);
+  // Auction hall. Crates run along its open frontage, clear of the turning arc.
+  K.solid(Rect(-15.94,7.08,1.27,4.05),'拍賣場',4.6);
+  K.solid(Rect(-10.84,12.03,4.05,1.19),'漁獲攤位',3.4);
+  block(sea,-15.94,0,7,2.54,4.7,8.44);
+  for(let i=-3;i<=3;i++)block(navy,-14.65,0,7+i*1.07,.06,1.84,1.01);
+  for(let i=0;i<9;i++)block('#367397',-14.6,i*.2,7,.06,.035,7.62);
+  block(ice,-10.84,0,12.9,9.75,3.4,1.76);
+  block(navy,-10.84,3.23,11.76,9.9,.28,3.38);
+  block(orange,-14.24,3.49,7,2.21,.28,8.45);
+  decal(K.g,labelMat('魚 市 拍 賣 場',ice,'#115493',5),-14.62,2.62,7,5.83,1.3,Math.PI/2);
+  for(let k=-4;k<=4;k++) {
+    const x=-10.79+k*.91;
+    for(let n=0;n<1+(k+5)%3;n++){
+      block(n%2?orange:sea,x,n*.37,11.42,.85,.36,.92);
+      block(ice,x,n*.37+.28,11.42,.87,.06,.94);
+    }
+  }
+  for(const z of [4.98,9.02])K.line(-13.3,z,-6.8,z,{mat:MAT.yellow});
+  K.scooter(-6.14,10.25,-.95);
+  K.tree(-9.2,16,1.08);K.tree(-12.9,17,1.33);
+  // Crossing stays red from the start. Only a proper stop starts the walk.
+  const line=-2.65;
+  K.line(.05,line,8.39,line,{w:.26});
+  for(let i=0;i<9;i++)K.line(.55+i*.89,-2.15,.55+i*.89,.42,{w:.49});
+  K.line(1.01,10.69,8.35,10.69,{mat:MAT.yellow});
+  K.sign(3.35,10.88,Math.PI,'拍賣場　→','FISH MARKET','#115493','#ffffff',4.34,1.15,2.28);
+  const signal=(x,z)=>{
+    K.solid(Rect(x,z,.13,.13),'號誌桿',2.8,MAT.dark);
+    block('#182433',x,2.16,z,.62,1.18,.55);
+    return [0,1].map(i=>{
+      const m=new THREE.Mesh(partGeo('marketLens',()=>new THREE.SphereGeometry(.211,14,10)),glow(i?'#4df187':'#ff2011',2));
+      m.position.set(x,3-i*.5,z-.272);K.g.add(m);return m;
+    });
+  };
+  const lamps=[signal(.46,.65),signal(8.05,.65)];
+  const seller=person(K);seller.rotation.y=Math.PI/2;
+  const basket=new THREE.MeshStandardMaterial({color:orange});
+  beam(seller,basket,-.37,.618,.04,.32,.32,.53);
+  beam(seller,MAT.wall,-.37,.87,.04,.34,.06,.55);
+  beam(seller,basket,-.37,.96,.04,.3,.058,.04);
+  // Keep the seller visible and collidable once the light changes.
+  const walk={
+    r:Rect(.32,-.9,.3,.54),label:'魚販',t:0,clear:false,active:false,
+    update(dt) {
+      const crossed=this.clear;
+      if(this.active)this.t+=dt;
+      const d=Math.min(8.97,this.t*1.52);
+      seller.position.set(.38+Math.min(d,7.36),0,-.9-Math.max(0,d-7.36));
+      seller.rotation.y=d>7.36?Math.PI:Math.PI/2;
+      seller.userData.stride(d,d>0 && d<8.97);
+      this.r.cx=seller.position.x;this.r.cz=seller.position.z;
+      this.r.rot=d>7.36?Math.PI/2:0;
+      this.clear=d>=8.97;
+      for(const [red,green] of lamps){red.visible=!this.clear;green.visible=this.clear;}
+      if(dt>0 && this.clear && !crossed)audio.street('chime',4.2,-.9);
+    }
+  };
+  K.movers.push(walk);
+  return {walk,line,change(i){walk.active=i>0;walk.t=0;walk.update(0);}};
+}
+
+// Three distinct stops on opposite sides of the same service lane. The rider
+// at the curb and the TAXI roof light change state together.
+function cinemaLane(K,{block}) {
+  islandRoad(K,13.8,44,'#252439');
+  const trim='#6e353d',gold='#ffe190',navy='#172547',glass='#256272';
+  const amber=glow('#ffab46',2),cream=glow('#fff5bf',1.66),mint=glow('#52ffe2',1.4),rose=glow('#ff3768',2.15);
+  const strip=(mat,...args)=>K.fixed.push(beam(K.g,mat,...args));
+  for(const s of [-1,1]) {
+    K.houses(Array.from({length:10},(_,i)=>({x:s*12.4,z:i*5.3-23,w:8.32,d:5.22,h:12+rand()*13,solid:false})));
+    block('#564455',s*7.63,0,0,1.45,.21,44);
+    for(let i=0;i<6;i++) {
+      const z=7*i-17.5;
+      block('#554156',s*7.57,0,z,.32,4.4,.32);
+      block('#523449',s*7.69,4,z,2.01,.54,6.97);
+      strip(i%2?rose:mint,s*6.66,4.3,z,.06,.09,6.88);
+      decal(K.g,storefront((i+2*s+10)%10),s*8.15,1.93,z,6.88,3.46,-s*Math.PI/2);
+      const signMat=signMats[(i+10+s*2)%10];
+      strip(signMat,s*7.2,4.57,z,1.51,3.68,.26);
+      for(let u=0;u<3;u++)K.lantern(s*7.37,3.14,z-2+u*2.04);
+    }
+    for(let j=0;j<5;j++)K.scooter(s*5.72,-6.73+j*1.27,s*1.25);
+  }
+  // Low divider keeps the two approaches separate.
+  K.solid(Rect(0,-11,.52,8.02),'分隔島',.41,MAT.concrete);
+  block('#3b8d53',0,.41,-11,.94,.37,15.66);
+  for (const z of [-17.84,-13.1,-8.5,-3.97]) {
+    strip(amber,0,.8,z,.14,.09,.42);
+    block(navy,0,.41,z,.13,.39,.27);
+  }
+  K.solid(Rect(0,-3,.48,.1),'分隔島',.74,MAT.hazard);
+  for (const x of [.74,4.64,-.74,-4.64])K.line(x,-17,x,-3.25,{w:.12,mat:MAT.yellow});
+  for(const x of [-4.4,4.4])K.cone(x,-2.2);
+  K.car(5.03,12.45,0,'#ffb30f',{taxi:true});
+  // Theatre facade with a stepped crown and a continuous marquee of bulbs.
+  K.solid(Rect(0,19.6,7.03,1.63),'戲院大門',12);
+  block(navy,0,0,19.6,14.06,12,3.26);
+  for(let i=-4;i<=4;i++) {
+    const x=i*1.48;
+    block(glass,x,0,17.88,1.34,3.51,.12);
+    block('#f0a26c',x,1.11,17.78,1.3,.058,.08);
+    block(trim,x,3.94,17.92,1.4,8.89-Math.abs(i)*1.09,.46);
+    strip(rose,x,4.06,17.63,.11,8.25-Math.abs(i)*1.09,.09);
+    strip(amber,x+.47,4.06,17.63,.044,8.05-Math.abs(i)*1.09,.09);
+  }
+  block(trim,0,3.24,17.31,13.68,1.38,2.4);
+  strip(amber,0,3.25,16.07,13.75,.11,.09);strip(rose,0,4.58,16.07,13.75,.13,.09);
+  const bulb=partGeo('marqueeBulb',()=>new THREE.SphereGeometry(.072,8,6));
+  for(let i=-22;i<=22;i++)for(const y of [3.52,4.43]){
+    const m=new THREE.Mesh(bulb,cream);m.position.set(i*.299,y,16.07);K.g.add(m);K.fixed.push(m);
+  }
+  decal(K.g,labelMat('☆　銀 星 大 戲 院　☆','#752445','#fff4ce',8),0,3.98,16.074,10.34,.72);
+  decal(K.g,labelMat('銀　星',gold,'#b8144a',3),0,6.62,17.44,5.96,2.31);
+  decal(K.g,labelMat('S I L V E R    S T A R',gold,navy,8),0,5.14,17.43,5.96,.73);
+  // Original painted film-poster panels.
+  for(const s of [-1,1]) {
+    const mat=new THREE.MeshBasicMaterial({map:canvasTex(256,384,(g,w,h)=>{
+      const grad=g.createLinearGradient(0,0,0,h);
+      grad.addColorStop(0,s<0?'#733040':'#0f2c5c');grad.addColorStop(.75,s<0?'#ff9832':'#37b5b3');
+      g.fillStyle=grad;g.fillRect(0,0,w,h);
+      g.fillStyle=s<0?'#fff3c3':'#fc9f7c';g.beginPath();g.arc(128,150,76,0,Math.PI*2);g.fill();
+      for(let j=0;j<3;j++) {
+        g.fillStyle=['#843e46','#382d4b','#1e1842'][j];
+        for(let i=0;i<w;i++)g.fillRect(i,221+j*28+28*Math.sin(i*.019+2.7*j)+8*Math.sin(i*.07),1,h);
+      }
+      g.fillStyle='#fff5de';g.font='900 42px '+ZH;g.textAlign='center';
+      g.fillText(s<0?'追日列車':'南方來信',128,321);
+      g.font='bold 14px sans-serif';g.fillText('S I L V E R    S T A R',128,350);
+    })});
+    decal(K.g,mat,s*5.64,1.63,17.71,1.88,2.82);
+  }
+  K.solid(Rect(1,17.45,1.63,.16),'排班站',.76,MAT.hazard);
+  K.sign(1,17.48,Math.PI,'計程車排班','TAXI STAND','#ffce48','#261e2c',3.32,.95,2.27);
+  for(const x of [-4.38,-.82,2.79])K.line(x,9.2,x,15.94,{w:.11,mat:MAT.yellow});
+  // The hotel and the cinema face each other. Keep the boarding curbs solid.
+  K.solid(Rect(2.7,-18.09,3.22,1.47),'旅店門廊',7.54);
+  block(navy,2.7,0,-18.09,6.44,7.54,2.94);
+  for(let i=-2;i<=2;i++) {
+    block(glass,2.7+i*1.15,0,-16.6,1.07,2.96,.12);
+    strip(mint,3.25+i*1.15,0,-16.46,.06,2.89,.09);
+  }
+  decal(K.g,labelMat('銀 星 旅 店',navy,'#8effe1'),2.7,3.63,-16.41,5.84,1.23,0);
+  strip(mint,2.7,4.49,-16.51,6.34,.12,.16);
+  for(const s of [-1,1]){
+    const x=5.81*s,z=-12.33*s;
+    K.solid(Rect(x,z,1.05,4.37),'人行道',.19,MAT.concrete);
+    strip(s<0?rose:mint,4.77*s,.19,z,.075,.06,8.68);
+  }
+  K.light(-3.6,4.2,15.23,0xff7a32,163,17);
+  K.light(4.53,3.9,-13.32,0x56ffec,136,16);
+  K.light(-5.48,3.5,-8,0xe94262,109,14);
+  K.light(5.48,3.5,6,0x7546ff,128,18);
+  const rider=person(K);
+  return {change(i){
+    player.passenger(i===1);
+    rider.visible=i!==1;
+    rider.position.set(i===0?-5.23:5.23,.2,i===0?12.5:-12);
+    rider.rotation.y=i===0?Math.PI/2:-Math.PI/2;
+  }};
+}
+
+// A daily loan uses the same real road and collision rules as its base stage.
+// Pin the date when entering so a midnight crossing can't reassign a live run.
+const taiwanDay = () => Math.floor((Date.now() + 8*3600000)/86400000);
+const challenges = [
+  {text:'左右偏移不超過 12 公分',ok:(offset,angle,time,par)=>offset<=12},
+  {text:'在目標時間內停妥',ok:(offset,angle,time,par)=>time<=par},
+  {text:'車身角度誤差不超過 1°',ok:(offset,angle)=>angle<=1}
+];
+function dayRoute(day=taiwanDay()) {
+  const level=LEVELS[day*5 % LEVELS.length];
+  const pool=VEH.filter(v=>!v.hidden && !(level.noVeh||[]).includes(v.id));
+  const car=pool[(Math.floor(day/LEVELS.length)+day*3)%pool.length].id;
+  const task=challenges[(Math.floor(day/LEVELS.length)+day)%challenges.length];
+  const date=new Date(day*86400000).toISOString().slice(5,10).replace('-','/');
+  return {...level,car,day,date,mission:task};
+}
+const stages=[...LEVELS,...PORT,...TOUR,...DISTRICT,dayRoute()];
+const dailyIndex=stages.length-1;
 const portNumber = i => String(i - LEVELS.length + 1).padStart(2, '0');
 const onTrip = () => curLevel >= LEVELS.length;
-const onTour = () => curLevel >= LEVELS.length + PORT.length;
-const tripName = () => onTour() ? '環島護照' : '夜班路線';
+const onTour = () => TOUR.includes(stages[curLevel]);
+const onDaily = () => curLevel===dailyIndex;
+const onDuty = () => DISTRICT.includes(stages[curLevel]);
+const dispatched = () => onDuty() || onDaily();
+const tripName = () => dispatched() ? '勤務列表' : onTour() ? '環島護照' : '夜班路線';
 const stampNumber = () => String(TOUR.indexOf(stages[curLevel]) + 1).padStart(2, '0');
-const tripLabel = () => onTour() ? '環島集章 ' + stampNumber() : '雨港夜班 ' + portNumber(curLevel);
-const tripHub = () => location.assign(artPath + (onTour() ? '../tour/#routes' : '../harbor/#routes'));
-const tripHash = lv => (TOUR.includes(lv) ? '#tour-' : '#port-') + lv.id;
+const dutyNumber = () => String(DISTRICT.indexOf(stages[curLevel])+1).padStart(2,'0');
+const tripLabel = () => onDaily() ? '每日派車 '+stages[curLevel].date : onDuty() ? '巷弄勤務 '+dutyNumber() : onTour() ? '環島集章 ' + stampNumber() : '雨港夜班 ' + portNumber(curLevel);
+const tripHub = () => {
+  if (dispatched()) {
+    window.history.replaceState(null,'','#dispatch');
+    openDispatch();
+  } else location.assign(artPath + (onTour() ? '../tour/#routes' : '../harbor/#routes'));
+};
+const tripHash = lv => lv===stages[dailyIndex] ? '#daily' : (DISTRICT.includes(lv) ? '#duty-' : TOUR.includes(lv) ? '#tour-' : '#port-') + lv.id;
 const linkedTrip = () => stages.findIndex((lv,i) => i >= LEVELS.length && tripHash(lv) === location.hash);
+const dutyStars = (records=store.get('district',{})) => DISTRICT.reduce((sum,lv)=>sum+(records[lv.id]?.stars||0),0);
+const medals = (records=store.get('daily',{})) => Object.values(records).filter(r=>r?.medal).length;
+const dutyReward = ['金桔橘','#ff6926'], dailyReward = ['葡萄紅','#b31b57'];
+function openDispatch() {
+  releaseControls();clearHint();roadside.clear();
+  $('hud').hidden=true;$('touch').classList.remove('on');
+  const shifts=store.get('district',{}), days=store.get('daily',{}), today=dayRoute();
+  const n=dutyStars(shifts), count=medals(days), record=days[today.day];
+  $('routes').replaceChildren();
+  for(const [i,lv] of DISTRICT.entries()){
+    const go=document.createElement('button'), result=shifts[lv.id];
+    go.className='route-card';
+    go.innerHTML='<div class="route-view"><i>0'+(i+1)+'</i></div><strong>'+lv.name+
+      '</strong><small>'+lv.place+' ・ '+VEH.find(v=>v.id===lv.car).name+'</small><small>'+lv.task+
+      '</small><div class="marks"><span>'+'★'.repeat(result?.stars || 0)+'☆'.repeat(3-(result?.stars||0))+
+      '</span>'+(result?.best?'最佳 '+recordTime(result.best):'目標 '+fmtT(lv.par))+' →</div>';
+    go.querySelector('.route-view').style.backgroundImage='url("'+artPath+'stages/duty-'+lv.id+'.webp")';
+    go.onclick=()=>enterDispatch(lv);
+    $('routes').append(go);
+  }
+  $('dutyStars').textContent='★ '+n+' / 9';
+  const daily=$('dailyCard');
+  daily.innerHTML='<b>每日派車　'+today.date+'　・　台灣時間午夜換班</b><strong>'+today.name+'　/　'+
+    VEH.find(v=>v.id===today.car).name+' →</strong><small>'+today.mission.text+
+    '，不用提示或倒帶、零罰單可得今日獎章。</small><small class="record"></small>';
+  daily.querySelector('.record').textContent=(record?.medal?'✓ 今日已得獎章':'今日獎章待挑戰')+
+    (record?.best?'　最佳 '+recordTime(record.best)+'　★ '+record.stars:'');
+  daily.onclick=()=>{
+    if(today.day!==taiwanDay()) { openDispatch(); return toast('已換班，請查看新的任務'); }
+    enterDispatch(today);
+  };
+  $('routeRewards').innerHTML='<span>勤務 '+(n>=6?'已解鎖':n+' / 6 星')+' <i class="paint-dot" style="background:'+dutyReward[1]+'"></i>金桔橘</span> <span>每日派車 '+(count>=3?'已解鎖':count+' / 3 章')+' <i class="paint-dot" style="background:'+dailyReward[1]+'"></i>葡萄紅</span>';
+  state='dispatch';show('dispatch');$('dispatch').scrollTop=0;
+}
+function enterDispatch(lv){
+  if(lv.day!==undefined) stages[dailyIndex]=lv;
+  window.history.replaceState(null,'',tripHash(lv));
+  openIntro(stages.indexOf(lv));
+}
+function dailyScore(lv,entry,records,offset,angle,time) {
+  if (assisted || roadside.time()) return '未取得今日獎章，請勿使用提示、倒帶或亂丟垃圾。';
+  if (!lv.mission.ok(offset,angle,time,lv.par)) return '再試一次，'+lv.mission.text+'可得今日獎章。';
+  if(entry.medal) return '✓ 再次達成每日派車目標';
+  const total=medals(records)+1;
+  entry.medal=true;
+  return '✓ 獲得今日獎章，累計 '+total+' 枚'+(total===3?'　解鎖車色「葡萄紅」':'');
+}
+
+
 const portTruck = { ...VEH.find(v => v.id === 'truck'), hidden: true, name: 'PF-07 發財車', build: deliveryTruck };
 
 function beam(parent, mat, x, y, z, w, h, d) {
@@ -3431,6 +4301,530 @@ function leavePickup() {
 /* =========================================================
    input: W/S drive, A/D wheel, space brake; touch wheel + pedals; gamepad
    ========================================================= */
+/* Street life uses the same clock, radar, collision checks and rewind buffer as
+   the car. No setTimeout/animation loops: pause and the first-run coach stop it. */
+const livingStreet = (() => {
+  let actors = [], localTip, localHorn;
+  const instructions = {
+    mall: '出口有行人穿越道，通過前要禮讓行人。',
+    angle: '沿花台有人散步，轉彎時留意車尾。',
+    night: '機車會跟車煞停，等它通過再切向左側。',
+    uturn: '地面燈條變橘時有行人過街，先停讓再迴轉。',
+    gas: '看加油員招手的位置，離開加油島還有省道來車。',
+    lookout: '隧道口有對向來車，轉進車位前留意雙黃線。',
+    house: '靠近 17 巷車庫會自動開門，也能鳴笛提前開啟。等綠燈再倒車。',
+    b3: '空位上方亮綠燈，倒進指定車位時，牆上燈條會顯示車尾距離。',
+    taipei: '載客後留意斑馬線，地燈轉綠再通行。',
+    tainan: '小販和遊客會在廟前走動，留意車身兩側。',
+    chiayi: '過了平交道，留意車站前的旅客。',
+    taitung: '看到稻田旁招手的農友，就準備對正觀景位。'
+  };
+  const note = id => instructions[id] ||
+    (['pier','crossing','berth'].includes(id) ? '取貨區旁的指揮員會在裝貨完成後亮綠牌。' :
+      ['bay','parallel','scurve','screv'].includes(id) ? '教練會沿著場邊巡視，鳴笛可以跟他打招呼。' : '');
+  function clear() { actors = []; localTip = localHorn = null; }
+  function reset() { for (const actor of actors) { actor.t = 0; actor.update(0); } }
+  function horn() {
+    const reply = localHorn?.();
+    if (reply) return reply;
+    let waved = false;
+    for (const actor of actors) if (actor.soundKind === 'pedestrian' &&
+        Math.hypot(actor.r.cx-car.x,actor.r.cz-car.z)<13 && actor.greet()) waved = true;
+    return waved ? '路旁有人揮手回應' : '';
+  }
+  function tip() {
+    const msg = localTip?.();
+    if (msg) return msg;
+    for (const actor of actors) {
+      const alert = actor.warning?.();
+      if (alert) return alert;
+    }
+    return '';
+  }
+  function register(K, r, label, kind, seed, tick) {
+    // A compact by-value snapshot only when recordHistory samples the frame.
+    // update(0) repaints a restored pose without a new event or physics step.
+    let data = {...seed};
+    const actor = {
+      r, label, soundKind:kind, off:kind==='silent',
+      get t() { return {...data}; },
+      set t(value) { data = {...(value || seed)}; },
+      update(dt) { tick(this,data,dt); }
+    };
+    K.movers.push(actor);
+    actors.push(actor);
+    return actor;
+  }
+  const sound = (name,x,z) => audio.street?.(name,x,z);
+  const led = color => new THREE.MeshBasicMaterial({color,toneMapped:false});
+  const green = '#18ff9d', amber = '#ff9933', red = '#ff2c44';
+  function build(K,id) {
+    clear();
+    const halfPi = Math.PI/2;
+    // Free distance measured along the actor's actual lane, including the
+    // projected width of the turning player. A parked car never gets rammed.
+    function clearance(r) {
+      const dx = car.x-r.cx, dz = car.z-r.cz, c = Math.cos(r.rot), s = Math.sin(r.rot);
+      const fore = dx*s+dz*c;
+      const a = Math.abs(Math.cos(car.h-r.rot)), b = Math.abs(Math.sin(car.h-r.rot));
+      if (Math.abs(dx*c-dz*s)>r.hw+V.hw*a+V.hl*b+.055) return Infinity;
+      const reach=r.hl+V.hl*a+V.hw*b;
+      if (fore < -reach) return Infinity;
+      if (fore > 0) return fore-reach;
+      // A car stopping at an angle may still have a corner across our path
+      // after we pass its centre. Sweep the next 80 cm before moving away.
+      const sweep=Rect(r.cx+s*.4,r.cz+c*.4,r.hw,r.hl+.4,r.rot);
+      return bodyTouches(carRect(),sweep) ? 0 : Infinity;
+    }
+    function traffic(x,z,h,length,speed,kind,color,offset=0) {
+      const bike=kind==='scooter', vehicle=bike ?
+        buildScooter(color,'#fc9f28','#fdfae7') : buildCar(color,{sedan:true,taxi:kind==='taxi'});
+      const {root,body,wheels,tailMat}=vehicle;
+      // Batch trim in local space so only the wheels spin independently.
+      packScenery({g:body,fixed:[body]});
+      K.g.add(root); root.rotation.y=h;
+      const r=Rect(x,z,bike ? .34 : 1.03,bike ? .95 : 2.33,h), dx=Math.sin(h), dz=Math.cos(h);
+      const actor=register(K,r,bike?'行駛中的機車':'行駛中的汽車',bike?'scooter':'car',
+        {distance:offset,speed,wait:0,braking:false}, (m,q,dt)=>{
+        if (dt) {
+          if (q.wait>0) {
+            q.wait = Math.max(0,q.wait-dt);
+            if (!q.wait) {
+              // Do not materialise on top of a car waiting at a tunnel mouth.
+              const spawn = Rect(x,z,r.hw+.25,r.hl+1.5,h);
+              if (overlap(spawn,carRect())) q.wait = .25;
+              else q.speed=speed;
+            }
+          } else {
+            const gap=clearance(r), free=Math.max(0,gap-.78);
+            const cap=Math.min(speed, Math.sqrt(2*4.5*free));
+            const braking=q.speed>cap+.01;
+            if (braking && !q.braking && q.speed>3.5) sound('brake',r.cx,r.cz);
+            q.braking=braking;
+            q.speed=Math.min(free/dt,approach(q.speed,cap,(braking?5:2.3)*dt));
+            q.distance+=q.speed*dt;
+            if (q.distance>=length) {
+              q.distance=0;q.wait=3.5;q.speed=0;q.braking=false;
+            }
+          }
+        }
+        m.off=q.wait>0; root.visible=!m.off;
+        r.cx=x+dx*q.distance; r.cz=z+dz*q.distance;
+        root.position.set(r.cx,0,r.cz);
+        for(const wheel of wheels) wheel.spin.rotation.x=q.distance/(bike ? .22 : .34);
+        if(tailMat) tailMat.color.setRGB(q.braking||q.speed<.1?4:1.12,.031,.014);
+      });
+      actor.warning=()=>{
+        if(actor.off || !['night','lookout'].includes(id))return '';
+        const d=Math.hypot(car.x-r.cx,car.z-r.cz);
+        if (d>8 || (car.x-r.cx)*dx+(car.z-r.cz)*dz < -r.hl-V.hl) return '';
+        if (clearance(r)<1.3) return bike ? '機車已停讓，留意左側' : '來車停讓中，請回到原車道';
+        return bike ? '左側有機車，先別切出' : '對向來車，注意黃線';
+      };
+    }
+    // Walk out and back with a turn at each end. A crossing lights up before
+    // leaving the kerb. People look and wait for a safe gap if a car blocks it.
+    function walk(x,z,ex,ez,color,options={}) {
+      const {height=0,speed=1.24,wait=1.85,crossing=false,uniform=false,marshal=false}=options;
+      const len=Math.hypot(ex-x,ez-z), h=Math.atan2(ex-x,ez-z), root=person(K);
+      const {jacket,bag,limbs}=root.userData.outfit;
+      jacket.color.set(color);bag.color.set(uniform?'#d7ff6e':'#f4c785');
+      const arm=limbs[0].arm, trunk=arm.parent;
+      const foot=new THREE.Mesh(partGeo('walkerShadow',()=>new THREE.PlaneGeometry(1.14,1.24)),shadowMat);
+      foot.rotation.x=-halfPi; foot.position.y=.025; root.add(foot);
+      if(uniform) {
+        for(const s of [-1,1]) {
+          detail(trunk,bag,s*.12,.25,.149,.046,.395,.017);
+          detail(trunk,bag,s*.115,.165,.154,.168,.051,.018);
+        }
+        detail(trunk,jacket,0,.823,.075,.305,.103,.334,.045);
+        detail(trunk,jacket,0,.795,.199,.284,.026,.178,.012);
+      }
+      const signal = crossing || marshal ? led(amber) : null;
+      if (crossing) {
+        for (const side of [-1,1]) {
+          const width=options.width;
+          const strip=detail(K.g,signal,0,.022,z+side*options.edge,width,.014,.092);
+          strip.receiveShadow=false;
+        }
+      }
+      if (marshal) {
+        const sign=new THREE.Group(); root.add(sign); sign.position.set(-.53,1.16,0);
+        detail(sign,rubber,0,0,0,.044,.77,.044);
+        detail(sign,rubber,0,.52,0,.46,.46,.09,.045);
+        detail(sign,signal,0,.52,.05,.397,.397,.041,.02);
+        detail(sign,signal,0,.52,-.05,.397,.397,.041,.02);
+      }
+      const r=Rect(x,z,.295,.272,h);
+      let inRoad=false, blocked=false;
+      const actor=register(K,r,uniform?'工作人員':'行人','pedestrian',
+        {s:0,dir:1,rest:0,wave:0},(m,q,dt)=>{
+        if(dt && len) {
+          if(q.rest>0) q.rest=Math.max(0,q.rest-dt);
+          else {
+            const room=clearance(r)-.36;
+            q.s+=q.dir*Math.max(0,Math.min(speed*dt,room));
+            if((q.s>=len && q.dir>0) || (q.s<=0 && q.dir<0)) {
+              q.s=clamp(q.s,0,len);q.dir*=-1;q.rest=wait;
+            }
+          }
+        }
+        const p=len ? q.s/len : 0;
+        r.cx=lerp(x,ex,p);r.cz=lerp(z,ez,p);
+        const heading=len ? h+(q.dir<0?Math.PI:0) : options.facing??Math.PI;
+        r.rot=heading;
+        root.rotation.y=heading+(q.rest ? q.dir*Math.PI*clamp((q.rest-wait+.58)/.58,0,1) : 0);
+        const floor = options.curb ? clamp((Math.abs(r.cx)-3.06)/.29,0,1)*.16 : height;
+        root.position.set(r.cx,floor,r.cz);
+        blocked=!!len && !q.rest && clearance(r)<=.365;
+        const moving=!!len && !q.rest && !blocked;
+        root.userData.stride(q.s*q.dir,moving);
+        const wasCrossing=inRoad;
+        inRoad=crossing && (q.rest<=.52 || Math.abs(r.cx)<Math.abs(x)-.22);
+        if(crossing) {
+          signal.color.set(inRoad ? amber : green);
+          if (dt && !wasCrossing && inRoad) sound('bell',r.cx,r.cz);
+        }
+        if(marshal) signal.color.set(K.target===K.pickup ? amber : green);
+        q.wave=Math.max(0,q.wave-dt);
+        const beckon=!len && !marshal && Math.hypot(car.x-r.cx,car.z-r.cz)<11;
+        const greeting=!inRoad && (q.wave>0 || beckon);
+        if(greeting || marshal) {
+          const f=marshal || beckon ? 1 : Math.min(1,q.wave*5);
+          arm.rotation.z=-f*(2.4+(reduceMotion.matches?0:.28*Math.sin(q.wave*14)));
+        } else arm.rotation.z=0;
+      });
+      // Workers on a raised island or in the rice field are behind existing solids.
+      actor.off=!len && height>0;
+      actor.greet=()=>{
+        if(inRoad || marshal)return false;
+        actor.t={...actor.t,wave:1.54};
+        return true;
+      };
+      if(crossing) actor.warning=()=>{
+        const dz=z-car.z;
+        if(!inRoad || dz<-.5 || dz>8.9 || Math.abs(r.cx-car.x)>5) return '';
+        return blocked ? '先退出斑馬線，留空間讓行人通過' : '橘燈，停讓行人穿越';
+      };
+    }
+
+    function shutter() {
+      const lamp=led(amber), door=new THREE.Group(); K.g.add(door);
+      const panel=new THREE.MeshStandardMaterial({color:'#5e737a',metalness:.37,roughness:.52});
+      const face=detail(door,panel,0,-1.39,0,2.8,2.78,.084);face.castShadow=face.receiveShadow=true;
+      for(let i=0;i<20;i++)detail(door,MAT.steel,0,-.075-i*.134,-.049,2.79,.023,.016);
+      packScenery({g:door,fixed:[door]});
+      door.position.set(0,2.82,2.59);
+      const sill=detail(K.g,MAT.hazard,0,.08,2.57,2.8,.113,.137);
+      for(const s of [-1,1]) {
+        detail(K.g,darkMat,s*1.477,2.4,2.38,.162,.52,.107);
+        detail(K.g,lamp,s*1.477,2.4,2.313,.087,.396,.038);
+      }
+      const sensor=register(K,Rect(0,2.59,1.39,.066),'車庫鐵捲門','silent',
+        {open:false,lift:0},(m,q,dt)=>{
+          if(dt && !q.open && Math.abs(car.x)<7.9) {
+            q.open=true;sound('gate',0,2.59);
+          }
+          if(q.open)q.lift=Math.min(1,q.lift+dt/1.65);
+          const progress=q.lift*q.lift*(3-2*q.lift);
+          door.scale.y=Math.max(.01,1-progress);
+          sill.position.y=.073+progress*2.706;
+          m.off=progress>.89;
+          lamp.color.set(m.off?green:amber);
+        });
+      localHorn=()=>{
+        if(sensor.t.open)return '';
+        sensor.t={open:true,lift:0};
+        sound('gate',0,2.59);
+        return '收到鳴笛，車庫開門中';
+      };
+      localTip=()=>sensor.off ? '' : sensor.t.open ? '開門中，等綠燈再倒車' : '靠近或鳴笛開啟車庫';
+    }
+    function baySensors() {
+      const empty=led(green),taken=led(red),status=led(green),dark=led('#1a3240');
+      for(const s of [-1,1])for(let i=-4;i<=4;i++) {
+        const x=2.5*i,z=3.37*s;
+        const parked=K.solids.some(o=>o.r.hw>.85 && o.r.hl>1.9 && inRect(o.r,x,5.55*s));
+        detail(K.g,darkMat,x,2.39,z,.44,.139,.21);
+        detail(K.g,!i&&s===1 ? status : parked ? taken : empty,x,2.31,z,.323,.068,.159);
+      }
+      detail(K.g,darkMat,0,1.97,8.34,2.09,.25,.073);
+      const bars=[];
+      for(let i=-4;i<=4;i++)bars.push(detail(K.g,dark,.218*i,1.97,8.29,.16,.136,.04));
+      register(K,Rect(0,8.36,.1,.1),'','silent',{inside:false},(m,q,dt)=>{
+        const active=car.z>1 && Math.abs(car.x)<2.25;
+        if(dt && active && !q.inside) sound('chime',0,6);
+        q.inside=active;
+        const distance=8.45-car.z-Math.abs(Math.cos(car.h))*V.hl-Math.abs(Math.sin(car.h))*V.hw;
+        status.color.set(distance<.38?red:active?amber:green);
+        const count=active ? clamp(Math.ceil((2.8-distance)*1.6),0,5) : 0;
+        bars.forEach((bar,i)=>bar.material=Math.abs(i-4)<count?status:dark);
+      });
+    }
+    if(id==='house') shutter();
+    if(id==='b3') baySensors();
+    if(id==='mall') {
+      walk(16.45,-2.6,16.45,8.7,'#de4732',{speed:1.41});
+      for(const x of [25,31.6])K.line(x,-65,x,65);
+      for(let z=-60;z<60;z+=5)K.line(28.3,z,28.3,z+2.64,{mat:MAT.yellow});
+      traffic(26.65,-66,0,132,6.2,'taxi','#f9be13',51);
+      traffic(29.95,66,Math.PI,132,6.4,'scooter','#e33228',36);
+    }
+    if(id==='angle') walk(3.44,-7.3,3.44,12,'#278fd7');
+    if(id==='bay') walk(-3.1,10.93,6.7,10.93,'#218499',{uniform:true});
+    if(id==='parallel') walk(-4.65,12,-4.65,-8.41,'#027783',{height:.16,uniform:true});
+    if(id==='scurve'||id==='screv') walk(6.3,11.1,13.4,11.1,'#159592',{uniform:true});
+    if(id==='gas') {
+      walk(-4.32,-2.78,-4.32,-2.78,'#007764',{height:.25,uniform:true,facing:2.38});
+      const surface=K.ground(138,3.8,new THREE.MeshStandardMaterial({map:asphaltTex,roughness:.84}),0,17.86,.014);
+      surface.material.map.repeat.set(26,1);
+      for(const z of [16.13,19.56])K.line(-69,z,69,z,{y:.017});
+      traffic(66,17.87,-halfPi,132,7.8,'car','#ad2920',45);
+    }
+    if(id==='uturn') {
+      for(let i=-4;i<=4;i++)K.line(i*.677,1.04,i*.677,3.08,{w:.31,y:.004});
+      walk(-4.01,2.06,4.01,2.06,'#1f679d',{crossing:true,curb:true,speed:1.47,wait:9,width:6.07,edge:1.16});
+    }
+    if(id==='night') {
+      traffic(1.395,-33,0,67,5.9,'scooter','#1f63c9');
+      walk(-4.02,18,-4.02,-17,'#ef683c',{height:.16});
+      walk(-4.86,-10,-4.86,21,'#2799dc',{height:.16,speed:1.41});
+      walk(-4.86,-13,-4.86,-25,'#f39837',{height:.16});
+    }
+    if(id==='lookout') {
+      const bore = new THREE.MeshBasicMaterial({map:canvasTex(512,256,(g,w,h)=>{
+        g.fillStyle='#111b25';g.fillRect(0,0,w,h);
+        for(let i=0;i<12;i++) {
+          const a=.5*(1-.76**i);
+          g.strokeStyle='rgba(88,113,125,'+(.53-i*.045)+')';g.lineWidth=6;
+          g.strokeRect(a*w,a*h,w*(1-2*a),h*(1-2*a));
+          g.fillStyle='#ffeab8';g.fillRect((.25+a*.5)*w,a*h,17*(1-2*a),6*(1-2*a));
+          g.fillRect((.75-a*.5)*w,a*h,17*(1-2*a),6*(1-2*a));
+        }
+      })});
+      for (const s of [-1,1]) {
+        const x=s*36.38;
+        decal(K.g,bore,s*39.39,1.77,-3.62,7.33,3.54,-s*halfPi);
+        decal(K.g,labelMat('清水隧道','#fffdf5','#145d67'),s*33.205,3.68,-3.62,2.22,.47,-s*halfPi);
+        const tunnel=detail(K.g,MAT.concrete,x,3.7,-3.62,6.26,.54,7.77);
+        tunnel.castShadow=true;
+        (K.overhead??=[]).push(tunnel);
+        for(const z of [-7.25,.027]) {
+          K.solid(Rect(x,z,3.13,.163),'隧道壁',3.47,MAT.concrete);
+          detail(K.g,MAT.hazard,s*33.239,1.18,z,.065,2.36,.284);
+        }
+        for(const z of [-5.37,-1.82]) {
+          const bar=detail(K.g,led('#fff1bc'),x,3.38,z,4.6,.065,.136);
+          K.overhead.push(bar);
+        }
+      }
+      K.line(-39,-3.84,39,-3.84,{mat:MAT.yellow,w:.082});
+      traffic(36.87,-5.76,-halfPi,73.74,8.2,'taxi','#fcc82a');
+    }
+    if(id==='taipei') {
+      walk(-5.36,.5,5.36,.5,'#c7428d',{crossing:true,speed:1.56,wait:11,width:10.72,edge:1.44});
+      walk(-4.98,10,-4.98,18,'#488fd7');
+    }
+    if(id==='tainan') {
+      walk(-6.25,12.7,6.25,12.7,'#297ea8');
+      walk(-5.3,-11.2,-5.3,-11.2,'#fa673e',{facing:halfPi});
+    }
+    if(id==='chiayi') walk(-3.73,18.64,3.89,18.64,'#ba5334');
+    if(id==='taitung') walk(5.32,12.3,5.32,12.3,'#d5562d',{height:.29,uniform:true,facing:-2.45});
+    if(['pier','crossing','berth'].includes(id)) {
+      const side=id==='pier'?1:-1, x=K.pickup.cx+side*2.91, z=K.pickup.cz+1.56;
+      walk(x,z,x,z,'#f39412',{uniform:true,marshal:true,facing:Math.PI+side*.35});
+    }
+  }
+  return {build,reset,clear,horn,tip,note};
+})();
+
+// Roadside actions share the simulation clock. Keep fines out of the pose
+// history so rewinding never erases a ticket or advances moving traffic.
+// A visible patrol at the shopping centre and petrol station. The officer and
+// light bar react to the same ticket event as the HUD, including in silent mode.
+function patrol(K,x,z,h,ox,oz) {
+  const unit=K.car(x,z,h,'#eff5ff',{patrol:true});
+  const paint=new THREE.MeshStandardMaterial({color:0x123888,roughness:.37});
+  const word=labelMat('警 察  POLICE','#f9f9ff','#10358b',6);
+  const roof=GEO_SEDAN.CY[3];
+  detail(unit.body,paint,0,roof+.03,-.09,1.06,.078,.264,.022);
+  for(const side of [-1,1]){
+    detail(unit.body,paint,side*.95,.69,-.055,.029,.29,1.96,.01);
+    decal(unit.body,word,side*.969,.69,-.055,1.41,.248,side*Math.PI/2);
+  }
+  const rear=labelMat('POLICE','#fff','#123588',5);
+  decal(unit.body,rear,0,.826,-2.31,.89,.155);
+  detail(unit.body,paint,0,.49,-2.292,1.73,.102,.024);
+  const lights=[0xff1529,0x0e67ff].map((hex,i)=>{
+    const mat=new THREE.MeshBasicMaterial({color:hex,toneMapped:false});
+    detail(unit.body,mat,(i-.5)*.535,roof+.13,-.09,.51,.145,.242,.04);
+    return {mat,hex};
+  });
+  const officer=person(K);
+  officer.position.set(ox,0,oz);
+  K.solid(Rect(ox,oz,.33,.32),'值勤員警',1.8);
+  const {limbs,jacket,bag}=officer.userData.outfit;
+  jacket.color.set('#172e53');bag.color.set('#cefc31');
+  const torso=limbs[0].arm.parent;
+  const gold=new THREE.MeshBasicMaterial({color:'#ffd256'});
+  detail(torso,jacket,0,.861,0,.344,.142,.35,.045);
+  detail(torso,darkMat,0,.789,.101,.334,.029,.288,.014);
+  detail(torso,gold,0,.852,.177,.067,.069,.012,.006);
+  detail(torso,bag,0,.213,.145,.401,.063,.021);
+  detail(torso,gold,.065,.412,.149,.052,.062,.015);
+  detail(torso,darkMat,0,.023,.133,.398,.047,.036);
+  const left=limbs[0],right=limbs[1];
+  const paper=new THREE.MeshBasicMaterial({color:'#ffcec5'});
+  detail(left.elbow,darkMat,0,-.31,.023,.188,.053,.253,.015);
+  detail(left.elbow,paper,0,-.315,.05,.17,.05,.21);
+  detail(right.elbow,darkMat,0,-.279,.055,.024,.035,.17);
+  const foot=new THREE.Mesh(partGeo('walkerShadow',()=>new THREE.PlaneGeometry(1.14,1.24)),shadowMat);
+  foot.rotation.x=-Math.PI/2;foot.position.y=.022;officer.add(foot);
+  K.patrol=age=>{
+    const active=age<3.3, wave=active && !reduceMotion.matches ? Math.sin(age*10) : 0;
+    officer.rotation.y=Math.atan2(car.x-ox,car.z-oz);
+    left.arm.rotation.x=active?-.59:-.15;
+    left.elbow.rotation.x=active?-1.45:-.46;
+    right.arm.rotation.x=active?-.53:-.09;
+    right.arm.rotation.z=active?-.42:0;
+    right.elbow.rotation.x=active?-1.32+.13*wave:-.18;
+    right.elbow.rotation.z=active?-.91+.07*wave:0;
+    for(const [i,{mat,hex}] of lights.entries())
+      mat.color.set(hex).multiplyScalar(active ? 2.2+(i?1:-1)*wave*.9 : .79);
+  };
+}
+
+const roadside = (() => {
+  const fineSeconds = 5, items = ['飲料杯','汽水罐','外帶盒'];
+  let fines = 0, hornWait = 0, age = Infinity, prop, shadow, velocity, grounded;
+  const time = () => fines * fineSeconds;
+  const summary = () => fines ? '亂丟垃圾罰單 ' + fines + ' 張，已加計 ' + time() + ' 秒' : '';
+  const available = () => state === 'play' && mode === 'game' && !ended && !searching && $('coach').hidden;
+  function dispose() {
+    if (prop) { releaseModel(prop); releaseModel(shadow); prop = shadow = null; }
+  }
+  function clear() {
+    dispose();
+    hornWait = fines = 0; age = Infinity;
+    $('citation').hidden = true;
+    $('horn').classList.remove('sounding');
+    $('toss').disabled = false;
+  }
+  function horn() {
+    if (!available() || hornWait > 0) return;
+    hornWait = .58;
+    audio.horn();
+    $('horn').classList.add('sounding');
+    const message = L.duty ? L.duty.horn() : livingStreet.horn();
+    if (typeof message === 'string' && message) toast(message);
+  }
+  function makeItem(kind) {
+    const mat = hex => new THREE.MeshStandardMaterial({color:hex,roughness:.48,emissive:hex,emissiveIntensity:.28});
+    const white = mat('#fffae1'), red = mat('#f03524');
+    const band = (m,t,b,h,y) => {
+      const piece = new THREE.Mesh(new THREE.CylinderGeometry(t,b,h,16),m);
+      piece.position.y=y; prop.add(piece);return piece;
+    };
+    prop = new THREE.Group();
+    if (kind === 0) {
+      band(mat('#ffad0b'),.111,.076,.284,0);
+      band(white,.12,.12,.026,.148);
+      band(red,.106,.095,.083,.033);
+      band(red,.012,.012,.16,.223).rotation.z=.28;
+    } else if (kind === 1) {
+      band(red,.096,.096,.275,0);
+      band(white,.099,.099,.055,-.02);
+      band(white,.09,.098,.022,.141);
+      band(white,.098,.09,.022,-.141);
+      band(darkMat,.036,.036,.008,.153).position.z=.03;
+    } else {
+      detail(prop,white,0,0,0,.34,.17,.27,.04);
+      detail(prop,red,0,0,0,.35,.044,.282,.02);
+      detail(prop,red,0,0,0,.063,.18,.278,.012);
+    }
+    prop.children[0].castShadow=true;
+    shadow=new THREE.Mesh(new THREE.PlaneGeometry(.65,.6),new THREE.MeshBasicMaterial({map:shadowTex,color:0x080619,transparent:true,depthWrite:false}));
+    shadow.rotation.x=-Math.PI/2;
+    L.g.add(prop,shadow);
+  }
+  function toss() {
+    if (!available() || age < 3.3) return;
+    dispose();
+    const kind = fines % items.length;
+    makeItem(kind);
+    const c = Math.cos(car.h), s = Math.sin(car.h), side = V.hw+.045;
+    const seat = V.id==='truck' || V.id==='van' ? .92 : .24;
+    prop.position.set(car.x+side*c+seat*s,V.eye-.04,car.z-side*s+seat*c);
+    velocity=new THREE.Vector3(3.45*c+s*(car.v-.82),3.15,-3.45*s+c*(car.v-.82));
+    prop.rotation.y=car.h;
+    shadow.visible=false; grounded=false; age=0;
+    audio.throwItem();
+    fines++;
+    $('toss').disabled = true;
+    $('reason').textContent='亂丟'+items[kind]+' ・ 第 '+fines+' 張';
+  }
+  function physics(dt) {
+    const p=prop.position, v=velocity;
+    const steps=Math.ceil(dt*90);
+    for(let i=0;i<steps;i++){
+      const h=dt/steps, x=p.x,z=p.z;
+      v.y-=9.81*h;
+      p.addScaledVector(v,h);
+      // Rebound off a shop wall, parked car or passing vehicle.
+      const blocked = o => !o.off && p.y < (o.tall || 1.58) && inRect(o.r,p.x,p.z);
+      if(L.solids.some(blocked) || L.movers.some(blocked)) {
+        p.x=x; p.z=z; v.x*=-.35;v.z*=-.35;
+      }
+      if(p.y<=.12) {
+        if(!grounded) audio.landItem(p.x,p.z,(fines-1)%items.length);
+        grounded=true; p.y=.12;
+        v.y=Math.abs(v.y)>.85 ? -v.y*.31 : 0;
+        v.x*=.66;v.z*=.66;
+      }
+      if(!grounded) { prop.rotation.x+=h*6; prop.rotation.z+=h*5.2; }
+      else {
+        prop.rotation.x=damp(prop.rotation.x,Math.PI*1.5,12,h);
+        prop.rotation.z=damp(prop.rotation.z,Math.PI*2,12,h);
+      }
+    }
+    shadow.visible=true; shadow.position.set(p.x,.034,p.z);
+    shadow.material.opacity=.75/(1+p.y);
+  }
+  function step(dt) {
+    if(hornWait>0 && (hornWait-=dt)<=0) $('horn').classList.remove('sounding');
+    if (!prop) return;
+    const prev=age; age+=dt;
+    if(age<2.35) physics(dt);
+    if(prev<.68 && age>=.68) {
+      audio.ticket(); $('citation').hidden=false;
+    }
+    if(age>=3.3) {
+      $('citation').hidden=true;
+      $('toss').disabled=false;
+      const k=Math.max(.001,1-(age-3.3)*2);
+      prop.scale.setScalar(k);shadow.scale.setScalar(k);
+      if(age>=3.8) dispose();
+    }
+  }
+  return { step, clear, horn, toss, time, summary, get age() { return age; } };
+})();
+const scoredTime = () => runT + roadside.time();
+for (const [id,action] of [['horn',roadside.horn],['toss',roadside.toss]]) {
+  // Pointer events let a second finger honk while another holds a pedal.
+  const button=$(id);
+  button.addEventListener('pointerdown',e=>{
+    if (e.pointerType==='touch') { e.preventDefault(); action(); }
+  });
+  button.onclick=e=>{ if(e.pointerType!=='touch') action(); };
+}
+let padHorn=false,padThrow=false;
+function readRoadButtons(horn, toss) {
+  if (horn && !padHorn) roadside.horn();
+  if (toss && !padThrow) roadside.toss();
+  padHorn=horn;padThrow=toss;
+}
+
 const keys = {}, pedal = { fwd: 0, rev: 0, brake: 0 };
 let touchWheelDeg = 0, wheelPointer = null, devSteer = null; // devSteer: test harness override
 const WHEEL_LOCK = WHEEL_LOCK_DEG; // degrees lock-to-lock / 2, like a real car
@@ -3441,6 +4835,8 @@ addEventListener('keydown', e => {
   if (state === 'play' && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (e.repeat) return;
   if (state === 'play') {
+    if (e.code === 'KeyF') roadside.horn();
+    if (e.code === 'KeyT') roadside.toss();
     if (e.code === 'KeyC') cycleCam();
     if (e.code === 'KeyR' && mode === 'game') startLevel(curLevel);
     if (e.code === 'Escape' || e.code === 'KeyP') pause(true);
@@ -3520,15 +4916,20 @@ function readInput() {
   let fwd = +(!!(keys.KeyW || keys.ArrowUp || pedal.fwd)), rev = +(!!(keys.KeyS || keys.ArrowDown || pedal.rev));
   let brake = !!(keys.Space || pedal.brake), slow = !!(keys.ShiftLeft || keys.ShiftRight || slowToggle);
   const key = +(!!(keys.KeyD || keys.ArrowRight)) - +(!!(keys.KeyA || keys.ArrowLeft));
-  let stick = 0;
+  let stick = 0, horn=false, toss=false;
   for (const p of (navigator.getGamepads?.() ?? [])) {
     if (!p) continue;
     const raw = p.axes[0] || 0, x = clamp((Math.abs(raw)-.1)/.9,0,1);
     if (x > 0) stick = Math.sign(raw) * x * (.52+.48*x);
     const trigger = i => clamp(((p.buttons[i]?.value || 0)-.04)/.96,0,1);
     fwd = Math.max(fwd,trigger(7)); rev = Math.max(rev,trigger(6));
+    if(p.mapping==='standard') {
+      horn ||= !!p.buttons[2]?.pressed;
+      toss ||= !!p.buttons[3]?.pressed;
+    }
     brake ||= !!p.buttons[0]?.pressed; slow ||= !!p.buttons[4]?.pressed;
   }
+  readRoadButtons(horn,toss);
   if (key) steeringSource = 'keys';
   else if (stick && wheelPointer === null) steeringSource = 'pad';
   const target = devSteer ?? (steeringSource === 'wheel' ? touchWheelDeg/WHEEL_LOCK : steeringSource === 'pad' ? stick : null);
@@ -4031,7 +5432,7 @@ const failsOf = i => store.get('fails2', {})[LEVELS[i].id] || 0;
 function unlocked(i) { if (i === 0) return true; return starsOf(i - 1) > 0 || failsOf(i - 1) >= 3 || starsOf(i) > 0; }
 const canUse = (lv, v) => !(lv.noVeh || []).includes(v.id);
 function show(id) {
-  for (const s of ['title', 'garage', 'levelsScreen', 'intro', 'result', 'pause', 'examMenu', 'report']) $(s).hidden = s !== id;
+  for (const s of ['title', 'garage', 'levelsScreen', 'intro', 'result', 'pause', 'examMenu', 'report', 'dispatch']) $(s).hidden = s !== id;
   document.body.classList.toggle('playing', !id);
   if (id) {
     $('pip').hidden = true;
@@ -4058,6 +5459,7 @@ function countDirection() {
 function jobProgress(id, offset, angle) {
   const [, description, type, cap] = jobs[id];
   if (practice) return '關閉練習模式再接委託';
+  if (roadside.time()) return '這趟收到了罰單';
   if (assisted) return '這趟用了提示或倒帶';
   switch (type) {
     case 'forward': return wentBack ? '這趟有倒車' : '';
@@ -4069,7 +5471,7 @@ function jobProgress(id, offset, angle) {
     case 'kei': if (V.id !== 'kei') return '這份委託指定使用小車'; break;
     case 'home': if (offset > 15) return description; break;
   }
-  return runT > cap ? '超過 ' + cap + ' 秒' : '';
+  return scoredTime() > cap ? '超過 ' + cap + ' 秒' : '';
 }
 function resolveJob(lv, offset, angle) {
   const missed = jobProgress(lv.id, offset, angle);
@@ -4152,7 +5554,7 @@ $('mapToggle').onclick=()=>{ toggleMap(map.hidden); store.set('map', !map.hidden
 
 function paintPractice() {
   $('jobTotal').textContent = '車手委託　' + jobTotal() + ' / 12';
-  $('practiceNote').textContent = practice ? '練習時可修正擦撞。過關拿一星，委託暫停。' : '每關都有額外委託，不用提示或倒帶完成，累積 3、8、12 份解鎖新車色。';
+  $('practiceNote').textContent = practice ? '練習時可修正擦撞。過關拿一星，委託暫停。' : '每關都有額外委託，零罰單、不用提示或倒帶完成，累積 3、8、12 份解鎖新車色。';
   $('practiceBtn').setAttribute('aria-pressed', practice); $('practiceBtn').firstElementChild.textContent = '練習模式：' + (practice ? '開' : '關'); $('practiceBtn').classList.toggle('primary', practice);
 }
 function renderLevels() {
@@ -4176,41 +5578,52 @@ function renderLevels() {
   $('totalStars').textContent = `★ ${tot} / ${LEVELS.length * 3}`;
 }
 function loadLevel(i) {
-  const retry=i===curLevel && L && mode==='game' && L.stage===i;
-  curLevel = i; rand = mulberry32(1000 + i * 77);
+  const retry=i===curLevel && L && mode==='game' && L.stage===i && L.day===stages[i].day;
+  curLevel = i;
   const lv = stages[i];
+  const layout = onDaily() ? LEVELS.findIndex(level => level.id === lv.id) : i;
+  rand = mulberry32(1000 + layout * 77);
   if (onTrip()) {
     practice = false;
     const tour = onTour();
-    document.body.classList.toggle('harbor', !tour);
+    document.body.classList.toggle('district', dispatched());
+    document.body.classList.toggle('harbor', !tour && !dispatched());
     document.body.classList.toggle('tour', tour);
-    if (tour) {
+    if (tour || dispatched()) {
       // A loan car must never change the saved garage selection or paint.
       const spec = VEH.find(v => v.id === lv.car);
-      if (!V.hidden || V.id !== spec.id) mountVehicle({...spec,hidden:true,build:() => spec.build(LIVERIES[spec.color])});
+      if (!V.hidden || V.id !== spec.id || (!retry && spec.id==='van')) mountVehicle({...spec,hidden:true,build:() => lv.id==='bakery' ? snackVan(LIVERIES[1],'晨 光 麵 包') : spec.build(LIVERIES[spec.color ?? (spec.id==='kei'?1:0)])});
       player.passenger?.(false);
     } else {
       if (V !== portTruck) mountVehicle(portTruck);
       player.cargo.visible = false;
     }
-    document.documentElement.style.setProperty('--portrait','url("' + artPath + (tour ? 'qing' : 'cheng') + '.webp")');
-    $('driverName').textContent = tour ? '小晴' : '阿澄';
-    $('hHint').hidden = $('inGarage').hidden = true;
+    if(dispatched()) presentDriver(V);
+    else {
+      document.documentElement.style.setProperty('--portrait','url("' + artPath + (tour ? 'qing' : 'cheng') + '.webp")');
+      $('driverName').textContent = tour ? '小晴' : '阿澄';
+    }
+    $('hHint').hidden = !dispatched(); $('inGarage').hidden = true;
+
     for (const id of ['inBack','resList']) $(id).firstElementChild.textContent = tripName();
   }
   if(retry) {
     if(L.pickup && L.pickup!==L.target) moveTarget(L.pickup);
     clearHint();resetCar();return;
   }
-  L=newLevel(); L.stage=i;
-  const spec = onTour() ? buildTour(L,lv) : onTrip() ? buildPort(L,lv) : lv.build(L);
+  L=newLevel(); L.stage=i; L.day=lv.day;
+  const spec = onDuty() ? buildDistrict(L,lv) : onTour() ? buildTour(L,lv)
+    : onTrip() && !onDaily() ? buildPort(L,lv) : lv.build(L);
   if (L.drop && onTrip()) L.pickup = spec.target;
   L.target = spec.target; L.start = spec.start; L.cam = spec.cam;
-  setLight(lv.light); setting(L,lv.id); setTarget(L,L.target);
+  setLight(lv.light);
+  if (!onDuty()) livingStreet.build(L,lv.id);
+  setting(L,lv.id); setTarget(L,L.target);
   winUniform.value = lv.light === 'night' ? 1.1 : lv.light === 'sunset' ? 0.8 : 0.25;
   clearHint(); resetCar();
 }
 function resetCar() {
+  roadside.clear();
   const [x,z,h] = L.start;
   releaseControls();
   Object.assign(car,{x,z,h,...stoppedDrive});
@@ -4219,14 +5632,20 @@ function resetCar() {
   slowToggle=false; steeringSource='keys'; touchWheelDeg=camYawOff=shakeT=0;
   lookYaw=lookAnim=0;
   for (const m of L.movers) { m.t = 0; m.update(0); }
+  L.duty?.reset();livingStreet.reset();
 }
 function openIntro(i) {
   loadLevel(i); const lv = stages[i];
   $('inNo').textContent = onTrip() ? `${tripLabel()} · ${lv.place}` : `LEVEL ${i + 1} · ${lv.place}`; $('inName').textContent = lv.name; $('inDesc').textContent = lv.desc;
   $('inRules').innerHTML = ''; for (const r of [...lv.rules, `上限 ${fmtT(lv.time)}`, `目標 ${fmtT(lv.par)}`]) { const c = document.createElement('span'); c.className = 'chip' + (r.includes('失敗') ? ' red' : ''); c.textContent = r; $('inRules').append(c); }
   $('inTips').innerHTML = ''; for (const t of lv.tips) { const li = document.createElement('li'); li.textContent = t; $('inTips').append(li); }
+  const note = onDuty() ? '' : livingStreet.note(lv.id);
+  if (note) { const li=document.createElement('li'); li.textContent=note; $('inTips').append(li); }
   $('inJob').hidden = false;
-  if (onTour()) {
+  if (dispatched()) {
+    $('jobName').textContent = (onDaily() ? '每日獎章' : '勤務單') + '　/　' + V.name;
+    $('jobTask').textContent = onDaily() ? lv.mission.text+'，零罰單、不用提示或倒帶。' : lv.task+'。累計 6 星解鎖金桔橘。';
+  } else if (onTour()) {
     const carPrize = V.stamp === lv.id ? V.name + (hasStamp(lv.id) ? '已解鎖' : '・首過解鎖') : '旅行車・四章解鎖山櫻粉';
     $('jobName').textContent = (hasStamp(lv.id) ? '✓ 已蓋章' : '環島護照') + '　/　' + carPrize;
     $('jobTask').textContent = lv.task + '，全車入框後鬆開油門停穩一秒。';
@@ -4235,12 +5654,12 @@ function openIntro(i) {
     $('jobTask').textContent = '取貨 → ' + (lv.reverse ? '倒車交貨' : '交貨') + '，兩站都要全車入框，鬆開油門停穩一秒。';
   } else {
     $('jobName').textContent = (completed()[lv.id] ? '✓ 已完成' : '車手委託') + '  /  ' + jobs[lv.id][0];
-    $('jobTask').textContent = practice ? '練習中，關閉練習模式即可挑戰。' : jobs[lv.id][1] + '，不用提示或倒帶。';
+    $('jobTask').textContent = practice ? '練習中，關閉練習模式即可挑戰。' : jobs[lv.id][1] + '，零罰單、不用提示或倒帶。';
   }
   const ok = canUse(lv, V);
   $('inVeh').textContent = ok ? `使用車輛：${V.name}（長 ${(V.hl * 2).toFixed(1)} m・寬 ${(V.hw * 2).toFixed(1)} m・迴轉半徑 ${turnRadius(V).toFixed(1)} m）` : `${V.name}停不進這一格（車太大），請先換車。`;
   $('inVeh').classList.toggle('blocked', !ok);
-  if (ok && isTouch && !onTour()) $('inNo').textContent += ' · ' + V.name;
+  if (ok && isTouch && !onTour() && !dispatched()) $('inNo').textContent += ' · ' + V.name;
   $('inGo').firstElementChild.textContent = practice ? '開始練習' : '開始挑戰';
   $('inGo').disabled = !ok; $('inGo').style.opacity = ok ? '' : '.4';
   state = 'intro'; show('intro'); $('hud').hidden = true; $('touch').classList.remove('on');
@@ -4258,8 +5677,10 @@ function beginDrive() {
   state = 'play'; ended = false; runT = 0; holdT = 0; snapCam = true; assisted = false; bumped = 0; rewindsLeft = 2; history.length = 0; lastSuccess = false; clearHint();
   show(null); $('hud').hidden = false; $('touch').classList.add('on');
   confetti.visible = false;
-  $('hLv').textContent = onTour() ? '環島 ' + stampNumber() : onTrip() ? '夜班 ' + portNumber(curLevel) : 'LV' + (curLevel + 1);
+  livingStreet.reset();roadside.clear();
+  $('hLv').textContent = onDaily() ? '每日' : onDuty() ? '勤務 ' + dutyNumber() : onTour() ? '環島 ' + stampNumber() : onTrip() ? '夜班 ' + portNumber(curLevel) : 'LV' + (curLevel + 1);
   $('hName').textContent = L.pickup ? (onTour() ? '接客  1/2' : '取貨  1/2') : lv.name;
+  L.duty?.paint();
   $('hRules').innerHTML = ''; if (practice) { const c = document.createElement('span'); c.className = 'chip'; c.textContent = '練習模式'; $('hRules').append(c); } for (const r of lv.rules) { const c = document.createElement('span'); c.className = 'chip red'; c.textContent = r; $('hRules').append(c); }
   $('hPar').textContent = '目標 ' + fmtT(lv.par); $('hCam').textContent = (narrow() ? '' : '視角：') + CAMS[camMode]; updateHintBtn();
   setStatus((practice ? '練習模式・' : '') + directions(), null, null);
@@ -4271,15 +5692,20 @@ function pause(on) {
   if (on && state === 'play') {
     releaseControls(); state = 'pause'; show('pause'); $('pResume').focus();
     const ex = mode === 'exam';
-    $('pauseJob').hidden = ex;
-    if (onTrip()) {
+    $('pauseJob').hidden = $('pauseControls').hidden = ex;
+    $('pauseControls').textContent = (isTouch ? '點「鳴笛」可叫門。' : 'F 鳴笛、T 丟東西。') + '亂丟東西會收到警察罰單，每張加計 5 秒，倒帶不撤單。';
+    $('pauseFine').hidden = ex || !roadside.time();
+    $('pauseFine').textContent = roadside.summary();
+    if (onDaily()) {
+      $('pauseJob').textContent=stages[curLevel].mission.text+'，零罰單、不用提示或倒帶。';
+    } else if (onTrip()) {
       $('pauseJob').textContent = stages[curLevel].name + ' · ' + directions();
     } else if (!ex) {
       const id = stages[curLevel].id;
       $('pauseJob').textContent = jobs[id][0] + ' · ' + (jobProgress(id, 0, 0) || jobs[id][1]) + '　已換向 ' + changes + ' 次';
     }
     $('pRetry').firstElementChild.textContent = ex ? '重考本項' : '重來本關'; $('pList').firstElementChild.textContent = ex ? '考照選單' : onTrip() ? tripName() : '關卡列表';
-    $('pHint').hidden = ex || onTrip(); $('pGiveUp').hidden = !ex; $('pCam').firstElementChild.textContent = '視角：' + CAMS[camMode];
+    $('pHint').hidden = ex || (onTrip() && !dispatched()); $('pGiveUp').hidden = !ex; $('pCam').firstElementChild.textContent = '視角：' + CAMS[camMode];
     if (!ex) $('pHint').firstElementChild.textContent = `提示路線 ×${hintsLeft()}`;
   }
   else if (!on && state === 'pause') { state = 'play'; show(null); }
@@ -4292,13 +5718,21 @@ function finish(success, reason) {
   const [u] = toLocal(t, car.x, car.z), angErr = Math.abs(wrapAngle(car.h - t.rot)) / DEG;
   let stars = 0;
   let gained = 0;
-  const saveKey = onTour() ? 'tour' : 'harbor';
+  const time = scoredTime();
+  $('resFine').hidden=!roadside.time();
+  $('resFine').textContent=roadside.summary();
+  const saveKey = onDaily() ? 'daily' : onDuty() ? 'district' : onTour() ? 'tour' : 'harbor';
+  const recordId=onDaily() ? lv.day : lv.id;
   const dispatches = onTrip() ? (store.get(saveKey, {}) || {}) : {};
-  const entry = dispatches[lv.id] || { stars: 0, fails: 0 };
+  const entry = dispatches[recordId] || { stars: 0, fails: 0 };
   const record = onTrip() ? entry.best : store.get('best2', {})[lv.id];
-  const newBest = success && (!record || runT < record);
+  const newBest = success && (!record || time < record);
   $('resJob').hidden = !success;
-  if (success && onTour()) {
+  if (success && onDaily()) {
+    $('resJob').textContent=dailyScore(lv,entry,dispatches,Math.abs(u)*100,angErr,time);
+  } else if (success && onDuty()) {
+    $('resJob').textContent='✓ '+lv.place+'　完成 '+lv.stops.length+' 站';
+  } else if (success && onTour()) {
     const first = !entry.stars;
     const collected = TOUR.filter(t => t.id === lv.id || dispatches[t.id]?.stars).length;
     const rewards = [];
@@ -4318,15 +5752,20 @@ function finish(success, reason) {
     $('resJob').textContent = onTrip() ? '✓ 六箱貨物已送達 · ' + lv.place : resolveJob(lv, Math.abs(u)*100, angErr);
   }
   if (success) {
-    stars = 1 + (runT <= lv.par ? 1 : 0) + (runT <= lv.par && Math.abs(u) <= 0.15 && angErr <= 1.5 ? 1 : 0); if (assisted) stars = Math.min(stars, 2); if (practice) stars = 1;
+    stars = 1 + (time <= lv.par ? 1 : 0) + (time <= lv.par && Math.abs(u) <= 0.15 && angErr <= 1.5 ? 1 : 0); if (assisted) stars = Math.min(stars, 2); if (practice) stars = 1;
     if (onTrip()) {
       gained = Math.max(0, stars - entry.stars);
+      if (onDuty() && gained) store.set('hints',Math.min(9,hintsLeft()+gained));
+      if (onDuty()) {
+        const before=dutyStars(dispatches);
+        $('resJob').textContent+=' ・ ★ '+(before+gained)+' / 9'+(before<6 && before+gained>=6?'　解鎖金桔橘':'');
+      }
       entry.stars += gained;
-      if (newBest) entry.best = runT;
+      if (newBest) entry.best = time;
     } else {
       const st = starMap(), before = st[lv.id] || 0; st[lv.id] = Math.max(before, stars); store.set('stars2', st); gained = st[lv.id] - before;
       if (gained > 0) store.set('hints', Math.min(9, hintsLeft() + gained));
-      const bt = store.get('best2', {}); if (!bt[lv.id] || runT < bt[lv.id]) { bt[lv.id] = runT; store.set('best2', bt); }
+      const bt = store.get('best2', {}); if (!bt[lv.id] || time < bt[lv.id]) { bt[lv.id] = time; store.set('best2', bt); }
     }
     audio.tone(784, 0.12, 0.14, 'triangle'); audio.tone(988, 0.12, 0.14, 'triangle', 0.12); audio.tone(1319, 0.3, 0.14, 'triangle', 0.24);
     confettiBurst(); celebrateT = 0;
@@ -4340,7 +5779,7 @@ function finish(success, reason) {
     }
   }
   if (onTrip()) {
-    dispatches[lv.id] = entry;
+    dispatches[recordId] = entry;
     store.set(saveKey, dispatches);
   }
   const canRewind = !success && reason !== '時間到' && rewindsLeft > 0 && history.length > 0;
@@ -4358,29 +5797,32 @@ function finish(success, reason) {
     if (fails >= 3 && curLevel < LEVELS.length - 1) feedback += ' 下一關已解鎖。';
   } else if (practice) {
     feedback = '練習完成，擦撞 ' + bumped + ' 次。關閉練習模式可挑戰三星。';
-  } else if (runT > lv.par) feedback = '再快 ' + (runT-lv.par).toFixed(1) + ' 秒就能達到目標時間。';
+  } else if (time > lv.par) feedback = '再快 ' + (time-lv.par).toFixed(1) + ' 秒就能達到目標時間。';
   else if (assisted) feedback = '達到目標時間了，下次試試自己完成。';
   else if (stars < 3) feedback = '再試一次，把左右偏移控制在 15 公分、角度誤差控制在 1.5° 以內。';
   else feedback = '時間和角度都漂亮，三星入庫！';
   $('resMsg').textContent = (gained ? '★ +' + gained + '　' : '') + feedback;
   $('resStats').innerHTML = '';
   const add = (v, l) => { const d = document.createElement('div'); d.className = 'stat'; d.innerHTML = '<b></b><span></span>'; d.firstChild.textContent = v; d.lastChild.textContent = l; $('resStats').append(d); };
-  add(recordTime(runT), newBest ? '個人最佳' : '用時');
+  add(recordTime(time), newBest ? '個人最佳' : '用時');
   add(success ? Math.round(Math.abs(u) * 100) + ' cm' : changes, success ? '左右偏移' : '換向次數');
   add(success ? angErr.toFixed(1) + '°' : fails, success ? '角度誤差' : '累積失敗');
-  const hasNext = onTrip() ? (onTour() ? TOUR : PORT).includes(stages[curLevel + 1]) : curLevel < LEVELS.length - 1 && unlocked(curLevel + 1);
+  const hasNext = onTrip() ? !onDaily() && (onDuty() ? DISTRICT : onTour() ? TOUR : PORT).includes(stages[curLevel + 1]) : curLevel < LEVELS.length - 1 && unlocked(curLevel + 1);
   $('resNext').hidden = !hasNext;
   $('resNext').firstElementChild.textContent = success ? '下一關 →' : '先跳過 →';
   setTimeout(() => { if (state === 'result' && ended) { show('result'); $('hud').hidden = true; $('touch').classList.remove('on'); (canRewind ? $('resRewind') : hasNext && success ? $('resNext') : $('resRetry')).focus(); } }, success ? 1600 : 1100);
 }
 function directions() {
+  if (L.duty) return L.duty.hint();
+  const street=livingStreet.tip();
+  if (street) return street;
   if (onTour()) {
     if (L.pickup) return L.target === L.pickup ? '在招呼站停穩一秒接客' : '靠右停到飯店門口下客';
     if (L.barrier && car.z < -2.8) return L.barrier.off ? '柵欄已開，直走通過鐵軌' : '紅燈，停在黃線前等火車';
     if (L.barrier) return '往左前方的車站靠';
     return stages[curLevel].task;
   }
-  if (onTrip()) {
+  if (onTrip() && !onDaily()) {
     if (L.target === L.pickup) return '取貨格內停穩一秒';
     if (L.target.rev && car.z < -5) return '方向盤回正，慢慢倒進綠框';
     if (!L.target.rev && car.z > 3) return '對準月台招牌，停進交貨格';
@@ -4407,7 +5849,8 @@ function evaluate(dt) {
   const t = L.target.rect, inside = corners(carRect()).every(([x, z]) => inRect(t, x, z));
   const diff = wrapAngle(car.h - t.rot), ang = Math.abs(diff) / DEG;
   const lv = stages[curLevel];
-  if (runT > lv.time) return finish(false, '時間到');
+  if (scoredTime() > lv.time) return finish(false, '時間到');
+  if (L.duty?.evaluate(dt,inside,ang)) return;
   if (inside && ang <= L.target.tol) {
     const still = Math.abs(car.v) < 0.04 && car.gear === 'N';
     if (still) {
@@ -4545,7 +5988,8 @@ function drawHint(res) {
   hintMesh = m; scene.add(m); $('legend').hidden = false;
 }
 function useHint() {
-  if (onTrip()) return;
+  if (onTrip() && !dispatched()) return;
+  if (L.duty && goalAt(car.x,car.z,car.h)) return toast(L.duty.hint());
   if (state !== 'play' || searching) return;
   if (hintsLeft() <= 0) { toast('提示用完了'); setStatus('提示用完了：新拿到的星星會補充提示次數', 'bad', null); return; }
   car.v = 0; searching = fullSearch(car.x, car.z, car.h); updateHintBtn(); setStatus('規劃路線中…', null, null);
@@ -4688,6 +6132,7 @@ function person(K) {
       elbow.rotation.x=-.285+.131*swing;
     }
   };
+  root.userData.outfit={jacket,bag,pants,limbs};
   root.userData.stride(0,false);
   root.traverse(m=>{if(m.isMesh)m.castShadow=true;});
   return root;
@@ -5116,7 +6561,7 @@ function showCoach(key) {
   $('coachDriver').textContent = $('driverName').textContent + '　/　DRIVING TIPS';
   $('coachFocus').innerHTML = mode === 'exam'
     ? '<strong>場考</strong>用上方按鈕繫安全帶、轉頭和打方向燈。依序完成黃色標出的動作。'
-    : '<strong>小地圖</strong>白色是你的車，綠色是車位。虛線會隨方向盤轉動，顯示後輪軸的預估路線。';
+    : '<strong>小地圖</strong>白色是你的車，綠色是車位。虛線會隨方向盤轉動，顯示後輪軸的預估路線。<br><strong>街道</strong>點鳴笛可叫門。丟東西會被警察開單，每張加計 5 秒。';
   coach.hidden = false;
   $('touch').inert = $('hud').inert = true;
   ok.onclick = () => {
@@ -5201,6 +6646,8 @@ function renderGarage() {
     const prize = prizeColors[i-7];
     if (prize) button.disabled = count < prize[0];
     if (i === 11) button.disabled = !stampedAll();
+    if (i === 12) button.disabled = dutyStars()<6;
+    if (i === 13) button.disabled = medals()<3;
   });
   $('paintNote').textContent = '車手委託 ' + count + ' / 12';
   for (const [n, name] of prizeColors) {
@@ -5211,6 +6658,9 @@ function renderGarage() {
   const bonus = document.createElement('span');
   bonus.textContent = (stampedAll() ? '✓ ' : '環島 4 章 ') + '山櫻粉';
   $('paintNote').append(bonus);
+  for (const text of [(dutyStars()>=6?'✓ ':'勤務 6 星 ')+dutyReward[0],(medals()>=3?'✓ ':'每日 3 章 ')+dailyReward[0]]) {
+    const tag=document.createElement('span'); tag.textContent=text; $('paintNote').append(tag);
+  }
   $('carSpecs').textContent = V.name + '　' + V.desc;
   $('garageStars').textContent = `★ ${totalStars()}`; $('vehs').innerHTML = '';
   for (const v of VEH) {
@@ -5246,12 +6696,12 @@ $('inGarage').onclick = () => openGarage('intro');
 $('garageDone').onclick = () => { if (garageReturn === 'intro') openIntro(curLevel); else { state = 'title'; show('title'); } };
 $('resRewind').onclick = rewind;
 $('hHint').onclick = useHint;
-const colorNames = ['鈷藍','朱紅','亮黃','松綠','珍珠白','桃紅','石墨黑',...prizeColors.map(p=>p[1]),'海水藍','山櫻粉'];
-LIVERIES.push(...prizeColors.map(p=>p[2]),...tourColors);
+const colorNames = ['鈷藍','朱紅','亮黃','松綠','珍珠白','桃紅','石墨黑',...prizeColors.map(p=>p[1]),'海水藍','山櫻粉',dutyReward[0],dailyReward[0]];
+LIVERIES.push(...prizeColors.map(p=>p[2]),...tourColors,dutyReward[1],dailyReward[1]);
 LIVERIES.forEach((hex,i) => {
   const b = document.createElement('button'), prize = prizeColors[i-7];
   b.className = 'sw'; b.style.background = hex;
-  b.title = colorNames[i] + (i === 11 ? ' · 集滿四個環島章' : prize ? ' · 完成 ' + prize[0] + ' 份委託' : '');
+  b.title = colorNames[i] + (i === 12 ? ' · 勤務 6 星' : i === 13 ? ' · 每日 3 章' : i === 11 ? ' · 集滿四個環島章' : prize ? ' · 完成 ' + prize[0] + ' 份委託' : '');
   b.setAttribute('aria-label', b.title); b.onclick = () => setLivery(i);
   $('swatches').append(b);
 });
@@ -5264,6 +6714,14 @@ if (linkedTrip() < 0) {
   chooseVehicle(picked || (saved && carUnlocked(saved) ? saved : VEH[1]));
 }
 $('practiceBtn').onclick = () => { practice = !practice; store.set('practice', practice); paintPractice(); };
+$('toDispatch').onclick = $('levelsDispatch').onclick = () => {
+  window.history.replaceState(null,'','#dispatch');openDispatch();
+};
+$('dispatchBack').onclick = () => {
+  window.history.replaceState(null,'',location.pathname+location.search);
+  if (onTrip()) return location.reload();
+  state='title';show('title');
+};
 $('toLevels').onclick = () => { audio.init(); state = 'levels'; renderLevels(); show('levelsScreen'); };
 $('backTitle').onclick = () => { state = 'title'; show('title'); };
 $('inGo').onclick = () => (mode === 'exam' ? beginStation() : beginDrive());
@@ -5325,8 +6783,9 @@ function frame() {
   requestAnimationFrame(frame);
   const dt = clamp(clock.getDelta(), .0001, .08);
   adaptResolution(dt);
+  audio.sync();
   // The title mural is opaque. No need to run the 3D passes behind it.
-  if (state === 'title' && location.hash !== '#dev') return;
+  if ((state === 'title' && location.hash !== '#dev') || state==='dispatch') return;
   // The first-run touch instructions must not consume the player's countdown.
   const coaching = state === 'play' && !$('coach').hidden;
   if (state === 'play' && !coaching && mode === 'exam') { examFrame(dt); }
@@ -5348,9 +6807,9 @@ function frame() {
         bumped++; lastBumpT=performance.now(); toast(hit+'！'); audio.crash(); shakeT=.35;
       }
     }
-    if (!ended) { runT += dt; evaluate(dt); }
+    if (!ended) { runT += dt; roadside.step(dt); evaluate(dt); }
     updateSensors(); paintSensors();
-    const tl = stages[curLevel].time - runT;
+    const tl = stages[curLevel].time - scoredTime();
     $('hTime').textContent = fmtT(tl); $('hTime').classList.toggle('low', tl < 15);
     if (!ended) paintDriving(dt);
   } else if (state === 'pause' || state === 'result') {
@@ -5374,6 +6833,7 @@ function frame() {
   const motion=reduceMotion.matches || state!=='play' ? 0 : 1;
   player.body.rotation.x=damp(player.body.rotation.x,-clamp(car.accel*.004,-.019,.012)*motion,9,dt);
   player.body.rotation.z=damp(player.body.rotation.z,-car.steer*car.v*car.v*.0023*motion,7,dt);
+  L?.patrol?.(roadside.age);
   updateConfetti(dt);
   if (tgtMeshes.mesh) tgtMeshes.mesh.material.opacity = reduceMotion.matches ? 1 : .94+.06*Math.sin(performance.now()/320);
   if (L) updateCamera(dt);
@@ -5399,7 +6859,7 @@ function frame() {
   if (state==='play' && !$('pip').hidden) renderRear();
 }
 if (location.hash === '#dev') window.dev = {
-  car, LEVELS, PORT, TOUR, VEH, startLevel, loadLevel, mountVehicle, hit: () => hitCheck(), goal: () => goalAt(car.x, car.z, car.h),
+  car, LEVELS, PORT, TOUR, DISTRICT, VEH, startLevel, loadLevel, mountVehicle, hit: () => hitCheck(), goal: () => goalAt(car.x, car.z, car.h),
   place(x, z, h) { Object.assign(car, { x, z, h, v: 0 }); }, finish: () => finish(true), get state() { return state; }, get L() { return L; },
   setCam: m => { camMode = m; snapCam = true; },
   hintNow() { const g = fullSearch(car.x, car.z, car.h); let r; do { r = g.next(); } while (!r.done); if (r.value) drawHint(r.value); return !!r.value; },
@@ -5412,6 +6872,7 @@ if (player) loadLevel(0);
 function routeHash() {
   const h = location.hash.slice(1);
   if(mode==='exam' && !h.startsWith('exam-'))leaveExam();
+  if (h==='dispatch') return openDispatch();
   const trip = linkedTrip();
   if (onTrip() || (trip >= 0 && state !== 'title')) return location.reload();
   if (trip >= 0) return openIntro(trip);

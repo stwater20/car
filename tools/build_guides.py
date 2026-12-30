@@ -7,6 +7,7 @@ PUBLISHED = '2026-12-08'
 DATE = '2026-12-16'
 COLLECTIONS = [('tour', '環島集章攻略', '四站實景與限定車色。'), ('cars', '車款圖鑑', '比較七款車的尺寸、迴轉半徑和解鎖條件。')]
 HARBOR_DATE = '2026-12-29'
+DUTY_DATE = '2026-12-30'
 COVERS = {
     'reverse-parking': ('reverse-bay', '俯視駕訓班倒車入庫的綠色車格與黃線'),
     'parallel-parking': ('parallel', '路邊停車場地和前後紅白桿'),
@@ -20,7 +21,7 @@ COVERS = {
 MAKER = {"@type": "Organization", "name": "sectools.tw", "url": "https://sectools.tw/"}
 
 def page(slug, title, h1, desc, lede, body, faqs, related, keywords, crumbs_name):
-    modified = HARBOR_DATE if slug in ('', 'parking-missions') else DATE
+    modified = DUTY_DATE if slug == 'parking-missions' else HARBOR_DATE if not slug else DATE
     url = BASE + 'guide/' + (slug + '/' if slug else '')
     cover, image_alt = COVERS[slug]
     image = BASE + 'assets/' + cover + '.jpg'
@@ -412,7 +413,7 @@ GUIDES['parking-missions'] = dict(
   desc='查詢《停好停滿》12 關的委託目標、轉向和停車技巧，直接進入指定關卡練習。了解三星評分、換向次數，以及隱藏車色與車款的解鎖方式。',
   lede='停進格子算過關，車手委託是另外一個挑戰。想拿到限定車色，可以先從新手上路、斜角停車和加油站這三關開始。',
   summary='12 關實景、委託條件、三星與隱藏車色。', crumb='車手委託攻略', kw=['停好停滿', '遊戲攻略', '車手委託'],
-  body=f"""<div class="callout">先關閉練習模式。委託需要在同一趟完成指定條件並停妥，全程不用提示路線或倒帶。小地圖、倒車顯影和切換視角都能照常使用。</div>
+  body=f"""<div class="callout">先關閉練習模式。委託需要在同一趟完成指定條件並停妥，全程不用提示路線或倒帶，也不能收到罰單。駕駛從車窗丟東西會被警察開單，每張加計 5 秒。小地圖、倒車顯影和切換視角都能照常使用。</div>
 <h2>每關的目標與過關技巧</h2>
 <p>點關卡圖就能直接挑戰。小地圖裡的白車是你，綠格內的箭頭是最後車頭該朝的方向，虛線則依現在的轉角推算後輪軸會走的路線。</p>
 <ol class="missions">{''.join(missions)}</ol>
@@ -453,7 +454,8 @@ updated = set(extra_images) | {'', 'play/', 'harbor/', 'guide/', 'guide/parking-
 urls = ['', 'play/', 'drive/', 'harbor/', *extra_images, 'guide/'] + [f'guide/{s}/' for s in GUIDES]
 images = {
     **extra_images,
-    '': ['tour.webp', 'harbor.webp', 'tw9.webp', 'kei.webp'],
+    '': ['tour.webp', 'harbor.webp', 'tw9.webp', 'kei.webp',
+         'stages/duty-bakery.webp', 'stages/duty-fish.webp', 'stages/duty-cinema.webp'],
     'harbor/': ['harbor.webp', 'stages/port-pier.webp', 'stages/port-crossing.webp', 'stages/port-berth.webp'],
     'guide/parking-missions/': [f'stages/{key}.webp' for key in contracts],
 }
@@ -461,7 +463,8 @@ sm = ('<?xml version="1.0" encoding="UTF-8"?>\n'
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
       'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n')
 for u in urls:
-    sm += f'  <url><loc>{BASE}{u}</loc><lastmod>{HARBOR_DATE if u in updated else DATE}</lastmod>'
+    modified = DUTY_DATE if u in ('', 'play/', 'guide/parking-missions/') else HARBOR_DATE if u in updated else DATE
+    sm += f'  <url><loc>{BASE}{u}</loc><lastmod>{modified}</lastmod>'
     for asset in images.get(u, []):
         sm += f'\n    <image:image><image:loc>{BASE}assets/{asset}</image:loc></image:image>'
     sm += ('\n  ' if u in images else '') + '</url>\n'

@@ -11,7 +11,7 @@ const html = fs.readFileSync(source, 'utf8');
 const three = path.resolve(path.dirname(require.resolve('three')), '..');
 const errors = [];
 
-async function open(browser, hash, mobile = false) {
+async function open(browser, hash, mobile = false, date) {
   const page = await browser.newPage({
     viewport: mobile ? { width: 390, height: 844 } : { width: 1100, height: 680 },
     isMobile: mobile, hasTouch: mobile
@@ -38,8 +38,10 @@ async function open(browser, hash, mobile = false) {
     localStorage.setItem('park.coach', 'true');
     localStorage.setItem('park.coachExam', 'true');
   });
+  if (date) await page.addInitScript(ms => { Date.now = () => ms; }, date);
   await page.goto('http://localhost/play/#' + hash);
   if (hash === 'dev') await page.waitForFunction(() => !!window.dev);
+  else if (hash === 'dispatch') await page.locator('#dailyCard').waitFor();
   else await page.locator('#inGo').click();
   return page;
 }
@@ -63,6 +65,14 @@ async function keyboard(browser) {
   assert(await p.locator('#pip').isVisible(), 'Keep the rear view while settling');
   await p.locator('#pip').waitFor({ state: 'hidden' });
   await kb.press('r');
+  await parkAtPump(p);
+  assert.equal(await p.locator('#resStars .on').count(), 3);
+  await p.close();
+  console.log('Public level, keyboard, pause, reverse view and three-star stop passed');
+}
+
+async function parkAtPump(p) {
+  const kb = p.keyboard;
   await kb.down('w');
   await p.waitForFunction(() => {
     const match = document.querySelector('#statusTxt').textContent.match(/車尾超出 (\d+) 公分/);
@@ -73,9 +83,6 @@ async function keyboard(browser) {
   await p.waitForFunction(() => document.querySelector('#hGear').textContent === 'N');
   await kb.up('Space');
   await p.locator('#result').waitFor();
-  assert.equal(await p.locator('#resStars .on').count(), 3);
-  await p.close();
-  console.log('Public level, keyboard, pause, reverse view and three-star stop passed');
 }
 
 async function controls(browser) {
@@ -107,12 +114,16 @@ async function controls(browser) {
     await p.waitForFunction(() => dev.car.steer === 0);
   }
   await p.evaluate(() => dev.startLevel(0));
+  await p.locator('#toss').tap();
+  await p.locator('#citation').waitFor();
   await p.keyboard.down('s');
   await p.locator('#resRewind').waitFor();
   await p.keyboard.up('s');
   assert(await p.evaluate(() => dev.hit() === null && dev.car.v === 0), 'Stop at the last collision-free position');
   await p.locator('#resRewind').tap();
   await p.waitForFunction(() => dev.state === 'play' && dev.car.v === 0 && !dev.hit());
+  await p.keyboard.press('Escape');
+  assert.match(await p.locator('#pauseFine').textContent(), /1 張.*5 秒/);
   await p.close();
   console.log('Multi-touch in both orientations, collision and rewind passed');
 }
@@ -129,11 +140,78 @@ async function routes(browser) {
   console.log(tests.length + ' permitted vehicle/level combinations passed');
 }
 
+async function tickets(browser) {
+  const p = await open(browser, 'lv-gas');
+  const kb = p.keyboard;
+  for (const [i,item] of ['飲料杯','汽水罐','外帶盒'].entries()) {
+    await kb.press('t');
+    await kb.press('t'); // No double ticket during a single throw.
+    await p.locator('#citation').waitFor();
+    assert.equal(await p.locator('#reason').textContent(), '亂丟' + item + ' ・ 第 ' + (i+1) + ' 張');
+    await p.locator('#citation').waitFor({state:'hidden'});
+  }
+  await kb.press('Escape');
+  await kb.press('t');
+  assert.match(await p.locator('#pauseFine').textContent(), /3 張.*15 秒/);
+  await kb.press('Escape');
+  await parkAtPump(p);
+  assert.match(await p.locator('#resFine').textContent(), /3 張.*15 秒/);
+  assert.match(await p.locator('#resJob').textContent(), /罰單/);
+  assert((await p.evaluate(() => JSON.parse(localStorage.getItem('park.best2')).gas)) >= 15);
+  await kb.press('r');
+  await kb.press('Escape');
+  assert(await p.locator('#pauseFine').isHidden());
+  await p.close();
+  console.log('Three throws, cooldown, penalty time, job and restart passed');
+}
+
+async function dispatch(browser) {
+  // Pin a day whose loan goes to the petrol station. Taiwan midnight is UTC 16:00.
+  const day = 21080; // GT, petrol station, 12 cm precision
+  const p = await open(browser, 'dispatch', false, day * 86400000);
+  assert.equal(await p.locator('.route-card').count(), 3);
+  await p.locator('#dailyCard').click();
+  assert.equal(await p.locator('#inName').textContent(), '加油站');
+  await p.locator('#inGo').click();
+  await parkAtPump(p);
+  const save = await p.evaluate(day => {
+    const daily = JSON.parse(localStorage.getItem('park.daily'));
+    return [daily[day].medal, daily[day].stars, localStorage.getItem('park.stars2'), localStorage.getItem('park.jobs')];
+  }, day);
+  assert.deepEqual(save, [true,3,null,null]);
+  await p.locator('#resList').click();
+  assert.match(await p.locator('#dailyCard').textContent(), /已得獎章/);
+  await p.locator('.route-card').first().click();
+  await p.locator('#inGo').click();
+  const kb = p.keyboard;
+  await kb.press('f');
+  assert.match(await p.locator('#hName').textContent(), /叫門/);
+  await kb.down('w');
+  await p.waitForFunction(() => {
+    const match = document.querySelector('#statusTxt').textContent.match(/車尾超出 (\d+) 公分/);
+    return match && Number(match[1]) <= 41;
+  });
+  await kb.down('Space');
+  await kb.up('w');
+  await p.waitForFunction(() => document.querySelector('#hGear').textContent === 'N');
+  await kb.up('Space');
+  await kb.press('f');
+  await p.waitForFunction(() => document.querySelector('#hName').textContent.includes('送餐'));
+  await kb.press('r');
+  assert.match(await p.locator('#hName').textContent(), /叫門/);
+  await p.close();
+  console.log('Daily loan, isolated medal save and bakery horn gate passed');
+}
+
 async function main() {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   try {
     await keyboard(browser);
     await controls(browser);
+    if (process.argv.includes('--street')) {
+      await tickets(browser);
+      await dispatch(browser);
+    }
     if (process.argv.includes('--routes')) await routes(browser);
     assert.deepEqual(errors, []);
   } finally {
