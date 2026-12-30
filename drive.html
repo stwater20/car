@@ -123,7 +123,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .sw:hover{transform:skewX(-12deg) translateY(-2px)}
 .sw[aria-pressed="true"]{outline-color:var(--paper)}
 .sw:focus-visible{outline-color:var(--sky)}
-.carname{font-weight:800;font-style:italic;font-size:22px;letter-spacing:.04em;text-align:right}
+.carname{display:block;cursor:pointer;border:0;background:transparent;padding:0;color:inherit;font-family:inherit;font-weight:800;font-style:italic;font-size:22px;letter-spacing:.04em;text-align:right}
 .carname small{display:block;font-weight:600;font-style:normal;font-size:12px;letter-spacing:.24em;color:var(--mute)}
 .times{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .chip{font-family:var(--f-display);font-weight:700;font-style:italic;font-size:14px;letter-spacing:.14em;background:rgba(255,255,255,.1);color:var(--paper);border:0;padding:7px 14px;cursor:pointer;transform:skewX(-12deg)}
@@ -551,7 +551,7 @@ body.clubLeft .steer:not(:active) .steer-base{left:auto;right:18px}
 #limitBtn:focus-visible{outline:2px solid var(--sky)}
 #limitSignal{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:#ffe78a;color:#0d1729;font:900 clamp(10px,1.4vw,15px)/1.2 var(--f-display);letter-spacing:.03em;border-radius:3px;white-space:nowrap;padding:1px 4px}
 body.is-touch #limitSignal{top:5%}
-/* The route atlas contains two independent solo modes. */
+/* The route atlas contains three independent solo modes. */
 #title .departures #driverCentre{grid-column:2;padding:7px 12px}
 #titleTaxi{grid-column:1;background:#112e32e8;color:#91ffe2;border:1px solid #7adfc3;border-radius:8px;
  font:800 16px var(--f-zh);padding:7px 12px;min-height:40px;cursor:pointer}
@@ -639,6 +639,8 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
 
 </style>
 <link rel="stylesheet" href="site/assets/driver-club.css">
+<link rel="stylesheet" href="site/assets/driver-lights.css">
+<link rel="stylesheet" href="site/assets/driver-rally.css">
 <link rel="stylesheet" href="site/assets/driver-atlas.css">
 <link rel="stylesheet" href="site/assets/driver-replay.css">
 
@@ -686,7 +688,7 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
   </aside>
   <div id="leg" hidden>
     <div><strong id="legTitle"></strong><b id="legTime"></b></div>
-    <span id="legTask"></span><span id="fareLive" hidden></span><i id="legProgress"></i>
+    <span id="legTask"></span><span id="fareLive" hidden></span><span id="rallyCue"></span><i id="legProgress"></i>
   </div>
   <span id="roadNotice" hidden></span>
   <div class="region" id="region"><span class="eyebrow">Now entering</span><span class="name" id="regionName">Hualien City</span><span class="zh" id="regionZh">花蓮市區</span></div>
@@ -746,7 +748,7 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
     <p>從花蓮市區的直立招牌和夜市燈籠出發，沿著七星潭的太平洋海岸北上，穿過清水斷崖的明隧道，開進太魯閣峽谷。想換個玩法？挑一趟旅程，沿途集章、外送或挑戰單圈紀錄。</p>
   </div>
   <div class="right">
-    <div class="carname" id="carName">TW-9 Formosa GT<small>PACIFIC BLUE</small></div>
+    <button type="button" data-club="look" class="carname" id="carName" title="選擇車款">TW-9 Formosa GT<small>PACIFIC BLUE</small></button>
     <div class="panel-label">車色 · LIVERY</div>
     <div class="swatches" id="swatches"></div>
     <div class="panel-label">時段 · TIME OF DAY</div>
@@ -760,7 +762,7 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
       <kbd>J · F · G</kbd><span>旅程 · 鳴笛 · 丟東西</span>
       <kbd>C · T · R</kbd><span>視角 · 時段 · 重置</span>
     </div>
-    <div class="departures"><button id="titleTaxi">載客勤務</button><button class="clubLaunch" id="driverCentre" data-club="look">改裝・成就・設定</button><button id="titleRoutes">挑選旅程</button><button class="go" id="go"><span>開始駕駛</span></button></div>
+    <div class="departures"><button id="titleTaxi">載客勤務</button><button id="titleRally">山海拉力</button><button id="titleRoutes">挑選旅程</button><button class="go" id="go"><span>開始駕駛</span></button><button class="clubLaunch" id="driverCentre" data-club="look">換車・改裝・設定</button></div>
     <nav id="driveLinks" aria-label="其他玩法"><a href="../">遊戲首頁</a>　<a href="../play/">3D 停車挑戰</a></nav>
     <a href="https://sectools.tw/tools" target="_blank" rel="noopener author" style="color:var(--mute);font-size:14px;text-decoration:none">由 <b style="color:var(--sky)">sectools.tw</b> 製作與維護</a>
   </div>
@@ -797,15 +799,17 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
 
 <section hidden id="routes" role="dialog" aria-modal="true" aria-labelledby="routeTitle">
   <div class="guide">
-    <header><h2 id="routeTitle">花蓮旅程 <i>ROAD TRIPS</i></h2><span id="routeStars"></span><button id="routeClose">返回</button></header>
-    <div id="result" hidden role="status"><strong id="summary"></strong><div id="breakdown"></div><button hidden id="clubMedal" data-club="stats"></button>
+    <header><h2 id="routeTitle"><span>花蓮旅程</span> <i>ROAD TRIPS</i></h2><span id="routeStars"></span><button id="routeClose">返回</button></header>
+    <div id="result" hidden role="status"><strong id="summary"></strong><div id="breakdown"></div><button id="rallyNext" hidden>下一賽段</button><button hidden id="clubMedal" data-club="stats"></button>
     <div id="paceReplay" hidden><button type="button" id="paceOpen">▶ 行車回放</button><span id="paceNote"></span></div></div>
     <div class="atlas">
       <div>
-        <nav id="modeTabs" aria-label="玩法"><button id="journeyTab">六條旅程</button><button id="fareTab">載客勤務</button></nav>
+        <nav id="modeTabs" aria-label="玩法"><button id="journeyTab">六條旅程</button><button id="fareTab">載客勤務</button><button id="rallyTab">山海拉力</button></nav>
         <button id="daily"></button>
         <div id="fareCash" hidden></div>
+        <div id="rallyRank"></div>
         <div id="paths"></div>
+        <div id="rallyBrief"><b>單人封路計時</b>　車身中心穿過橘門，漏門加 3 秒且無法拿三星。依次集滿 3、6、9 星可得銅、銀、金盃和額外風格分。</div>
         <div id="fareBrief"><b>右側綠框內停穩 2 秒</b>，按住手煞車等乘客上下車。載客後平順起步和轉彎，超速、碰撞或違規會扣服務分。評分越高，車資越多。</div>
       </div>
       <div class="routeView">
@@ -821,7 +825,7 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
 
 <dialog id="paceReview" aria-labelledby="paceName">
   <div id="paceOrbit"><span>拖曳環繞 · 點兩下重置角度</span></div>
-  <div class="paceTop"><div><b>行車回放</b><h2 id="paceName"></h2></div><button type="button" id="paceClose">返回</button></div>
+  <div class="paceTop"><div><b>行車回放</b><h2 id="paceName"></h2></div><nav><button type="button" id="paceInspect" aria-pressed="false" title="駕駛分析，手把 X">分析</button><button type="button" id="paceLoop" aria-pressed="false">循環</button><button type="button" id="paceClose">返回</button></nav></div>
   <canvas id="paceMap" width="1100" height="600" aria-label="本趟及個人最佳軌跡"></canvas>
   <div class="paceLegend"><span>● 本趟路線</span><span>● 煞車</span><span id="paceBest"></span></div>
   <div class="paceTransport">
@@ -854,7 +858,9 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
   </div>
 </dialog>
 <script src="site/assets/driver-atlas.js"></script>
+<script src="site/assets/driver-rally.js"></script>
 <script src="site/assets/driver-ride.js"></script>
+<script src="site/assets/driver-lights.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -1377,6 +1383,7 @@ ocean.rotation.x=-Math.PI/2;ocean.position.y=SEA;scene.add(ocean);
         totalEmissiveRadiance+=lightColor*shimmer*evening*(.11+.21*grain.g+.07*grain.b)*(1.+.84*wet);
       }
     `);
+    roadLamps.shade(sh);
   };
   road.receiveShadow = true; scene.add(road);
 }
@@ -2368,7 +2375,7 @@ function loft(zA, zB, nz_, nA, sect, opts = {}) {
 // Exterior panels share local coordinates (front +Z). Only the player's GT
 // uses the fine mesh. Sedans use a cached, lower-resolution shell in traffic.
 function makeCarGeos(v) {
-  const gt=v==='coupe';
+  const gt=v!=='sedan', touring=v==='coast';
   const Z=[-2.26,-2.16,-1.92,-1.5,-1,-.4,.3,.9,1.4,1.86,2.16,2.33];
   const widths=[.78,.892,.955,.978,.964,.941,.949,.952,.969,.946,.882,.716];
   const heights=gt?[.897,.946,.96,.953,.947,.937,.923,.899,.87,.82,.702,.56]:
@@ -2395,12 +2402,12 @@ function makeCarGeos(v) {
     }
     body.computeVertexNormals();
   }
-  const zc=gt?[-1.61,-1.14,-.62,-.19,.31,.67,1.095]:[-1.62,-1.35,-.85,-.2,.45,.8,1.06];
-  const yc=gt?[.94,1.122,1.312,1.365,1.33,1.178,.887]:[1,1.25,1.42,1.45,1.4,1.2,.95];
-  const cab=z=>({w:.893-.051*Math.pow(z+.15,2),y0:top(z)-.054,y1:Math.max(top(z)-.054,cr1(zc,yc,z)),n:3.46,taper:.79});
+  const zc=touring?[-2.1,-1.88,-1.54,-.44,.23,.72,1.14]:gt?[-1.61,-1.14,-.62,-.19,.31,.67,1.095]:[-1.62,-1.35,-.85,-.2,.45,.8,1.06];
+  const yc=touring?[.963,1.335,1.549,1.586,1.517,1.299,.942]:gt?[.94,1.122,1.312,1.365,1.33,1.178,.887]:[1,1.25,1.42,1.45,1.4,1.2,.95];
+  const cab=z=>({w:touring ? .903-.031*(z+.55)**2:.893-.051*Math.pow(z+.15,2),y0:top(z)-.054,y1:Math.max(top(z)-.054,cr1(zc,yc,z)),n:3.46,taper:.79});
   const panel=(a,b,u,w,offset=0,n=gt?30:14,k=gt?12:6)=>
     loft(a,b,n,k,cab,{a0:u,a1:w,half:true,grow:offset});
-  const aft=gt?-.61:-.89, front=gt ? .338 : .46;
+  const aft=touring?-1.57:gt?-.61:-.89, front=gt ? .338 : .46;
   const cabin=panel(zc[0],zc[6],0,Math.PI,0,gt?52:24,gt?34:18);
   const roof=panel(aft,front,.64,Math.PI-.64,.014);
   const pillars=[],trim=[];
@@ -2409,6 +2416,7 @@ function makeCarGeos(v) {
     pillars.push(strip(zc[0],aft+.014,0,.652,.015,15,8),strip(front-.01,zc[6],.475,.655));
     trim.push(strip(zc[0],zc[6],0,.089,.017),strip(aft,front,.567,.635,.021),
       strip(-.4,-.292,0,.602,.017,3,7),strip(front,zc[6],.436,.48,.019));
+    if(touring)trim.push(strip(-1.282,-1.194,0,.65,.021,5,7));
     if (gt) for (const centre of wheelZ) {
       const points=[];
       for (let k=0;k<=24;k++) {
@@ -2499,13 +2507,14 @@ const gtStamp=new THREE.MeshBasicMaterial({map:canvasTex(512,68,(g,w,h)=>{
 // Traffic cars share their trim geometry and the GT keeps independent lens materials.
 const sedanShells=new Map();
 function buildCar(hex,opts={}) {
-  const gt=!opts.sedan,G_=gt?GEO_COUPE:GEO_SEDAN;
+  const touring=opts.shape==='coast', sprint=opts.shape==='rs', kit=opts.kit;
+  const gt=!opts.sedan,G_=touring?makeCarGeos('coast'):gt?GEO_COUPE:GEO_SEDAN;
   const root=new THREE.Group(),body=new THREE.Group();root.add(body);
-  const paint=new THREE.MeshPhysicalMaterial({color:hex,roughness:gt ? .244 : .35,metalness:gt ? .37 : .36,clearcoat:gt ? .96 : .6,clearcoatRoughness:.127,envMapIntensity:.92});
-  const tailMat=new THREE.MeshBasicMaterial({color:0xf52937,toneMapped:false});
-  const highStop=gt?new THREE.MeshBasicMaterial({color:0x750418,toneMapped:false}):null;
-  const reverse=gt?new THREE.MeshBasicMaterial({color:0x596074,toneMapped:false}):null;
-  const running=gt?new THREE.MeshBasicMaterial({color:0xbfdffd,toneMapped:false}):headMat;
+  const paint=kit?.paint??new THREE.MeshPhysicalMaterial({color:hex,roughness:gt ? .244 : .35,metalness:gt ? .37 : .36,clearcoat:gt ? .96 : .6,clearcoatRoughness:.127,envMapIntensity:.92});
+  const tailMat=kit?.tailMat??(new THREE.MeshBasicMaterial({color:0xf52937,toneMapped:false}));
+  const highStop=kit?.highStop??(gt?new THREE.MeshBasicMaterial({color:0x750418,toneMapped:false}):null);
+  const reverse=kit?.reverse??(gt?new THREE.MeshBasicMaterial({color:0x596074,toneMapped:false}):null);
+  const running=kit?.running??(gt?new THREE.MeshBasicMaterial({color:0xbfdffd,toneMapped:false}):headMat);
   const add=(geo,mat,parent=body,shadow=false)=>{
     const m=new THREE.Mesh(geo,mat);m.castShadow=shadow;parent.add(m);return m;
   };
@@ -2519,10 +2528,10 @@ function buildCar(hex,opts={}) {
   };
   // A sky-only PMREM lacks a ground plane. Add the dark road and a cool
   // horizon line in reflection space without rendering another scene per frame.
-  const glass=gt?glassMat.clone():glassMat;
+  const glass=kit?.glass??(gt?glassMat.clone():glassMat);
   if (gt) {
     body.scale.set(.972,1,.984);
-    for (const finish of [paint,glass]) finish.onBeforeCompile=shader=>{
+    if(!kit)for (const finish of [paint,glass]) finish.onBeforeCompile=shader=>{
       shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>', `
         vec3 gtView = normalize(vViewPosition);
         vec3 gtRay = inverseTransformDirection(reflect(-gtView,normal), viewMatrix);
@@ -2557,7 +2566,7 @@ function buildCar(hex,opts={}) {
     trim(paint,0,.538,-2.123,1.835,.513,.332,.147);
     trim(darkMat,0,.773,-2.217,1.71,.178,.173,.072);
     trim(darkMat,0,.515,-2.289,.621,.214,.026,.013);
-    const plate=add(new THREE.PlaneGeometry(.535,.17),gt?gtPlate:opts.taxi?taxiPlate:sedanPlate);
+    const plate=add(new THREE.PlaneGeometry(.535,.17),kit?plateMaterial(touring?'TW-6':'TW-7R','#eeeadd','#101627'):gt?gtPlate:opts.taxi?taxiPlate:sedanPlate);
     plate.rotation.y=Math.PI;plate.position.set(0,.515,-2.304);
     trim(darkMat,0,.286,-2.151,1.767,.202,.326,.08);
     trim(paint,0,.456,2.11,1.738,.409,.399,.162);
@@ -2577,11 +2586,24 @@ function buildCar(hex,opts={}) {
       trim(running,d*.652,.696,2.274,.376,.019,.022).rotation.y=d*.388;
       if(!gt)trim(tailMat,d*.582,.776,-2.309,.465,.054,.014);
       if (!gt) continue;
+      if(sprint){
+        for(const x of [.457,.708]){
+          const ring=add(new THREE.TorusGeometry(.079,.017,7,32),tailMat);
+          ring.position.set(d*x,.775,-2.347);
+          add(new THREE.CircleGeometry(.099,32),gtLens).rotateY(Math.PI).position.set(d*x,.775,-2.339);
+          add(new THREE.CircleGeometry(.038,20),x<.5?reverse:darkMat).rotateY(Math.PI).position.set(d*x,.775,-2.35);
+        }
+      }else if(touring){
+        trim(gtLens,d*.692,.78,-2.313,.309,.144,.024,.011);
+        for(const x of [.591,.666,.741])trim(tailMat,d*x,.784,-2.331,.036,.106,.02,.009);
+        trim(reverse,d*.405,.749,-2.317,.188,.029,.022);
+      }else{
       trim(gtLens,d*.578,.777,-2.306,.487,.112,.014,.007);
       trim(tailMat,d*.579,.81,-2.317,.446,.021,.013);
       trim(tailMat,d*.579,.741,-2.317,.449,.019,.013);
       for (let k=0;k<4;k++)trim(tailMat,d*(.534+.069*k),.778,-2.321,.023,.071,.012).rotation.z=d*.38;
       trim(reverse,d*.413,.767,-2.323,.105,.021,.012);
+      }
       trim(gtLens,d*.737,.435,-2.274,.156,.043,.044,.017);
       trim(darkMat,d*.748,.536,-2.269,.176,.123,.064,.024);
       trim(chromeMat,d*.748,.54,-2.306,.132,.014,.013);
@@ -2614,23 +2636,28 @@ function buildCar(hex,opts={}) {
         curve(darkMat,[seam(z,.828),seam(z+slant,.751),seam(z+slant,.646),
           seam(z+slant,.517),seam(z+slant,.431),seam(z,.376),seam(z*.92,.339)],.005);
       }
+      if(kit)continue;
       // The wing endplates frame a pair of angled uprights.
       trim(darkMat,d*.582,1.026,-1.916,.038,.226,.129).rotation.x=-.36;
       trim(paint,d*.878,1.139,-1.968,.044,.148,.347,.021).rotation.x=.115;
       trim(darkMat,d*.899,1.139,-1.968,.013,.073,.26,.006).rotation.x=.115;
     }
     if(gt) {
+      if(kit)fitBodywork({touring,trim,curve,add,paint,highStop,tailMat});
+      else{
       const blade=trim(darkMat,0,1.132,-1.981,1.772,.052,.267,.024);
       blade.rotation.x=.134;blade.castShadow=true;
       trim(paint,0,1.158,-2.091,1.737,.028,.051,.013);
       trim(highStop,0,1.132,-2.122,.7,.022,.019);
       trim(tailMat,0,.81,-2.311,.727,.017,.013);
+      }
       const word=add(new THREE.PlaneGeometry(.567,.075),gtStamp);
       word.rotation.y=Math.PI;word.position.set(0,.752,-2.308);
       for(let k=-2;k<=2;k++)trim(discMat,0,.449+k*.036,2.34,.795,.009,.011);
       trim(chromeMat,0,.621,2.264,.135,.026,.039,.012).rotation.x=.405;
     } else if (opts.taxi) trim(taxiMat,0,1.524,-.14,.61,.184,.291);
     packPanels(body);
+    if(kit)return body.children.slice();
     if (!gt) sedanShells.set(opts.taxi,{parts:body.children.slice(),paint,tailMat});
   }
   const sh=add(new THREE.PlaneGeometry(3.1,6),shadowMat,root);
@@ -2658,7 +2685,8 @@ function buildCar(hex,opts={}) {
     highStop.color.setRGB(braking?4.3:.24,.009,.018);
     reverse.color.setRGB(backing?2.3:.11,backing?2.5:.13,backing?2.8:.16);
   }
-  return {root,body,paint,wheels,tailMat,lights:gt?lights:null};
+  return {root,body,paint,wheels,tailMat,lights:gt?lights:null,
+    kit:gt?{paint,glass,tailMat,highStop,reverse,running}:null};
 }
 function buildScooter(color, shirt, helmet) {
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
@@ -2681,7 +2709,87 @@ function buildScooter(color, shirt, helmet) {
   for (const z of [0.55, -0.55]) { const pivot = new THREE.Group(); pivot.position.set(0, 0.22, z); root.add(pivot); const spin = new THREE.Group(); pivot.add(spin); const t = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 16), tyreMat); t.rotation.z = Math.PI / 2; spin.add(t); wheels.push({ pivot, spin, front: z > 0 }); }
   return { root, body, wheels, paint, tailMat };
 }
+// The three homologated road cars use a common wheelbase, light wiring and
+// impact envelope. Roofline, aero and tail panels are baked just once per car.
+function fitBodywork({touring,trim,curve,add,paint,highStop,tailMat}){
+  if(touring){
+    // Extended glazed hatch, roof rails, crossbars and a two-tone surfboard.
+    for(const d of [-1,1]){
+      curve(darkMat,[[d*.53,1.49,-1.56],[d*.53,1.644,-1.36],[d*.53,1.66,-.54],[d*.53,1.622,.036],[d*.53,1.484,.21]],.032);
+      curve(chromeMat,[[d*.79,.966,-1.73],[d*.888,.944,-1.03],[d*.89,.933,-.42]],.012);
+      trim(darkMat,d*.95,.782,.097,.026,.05,.187,.01);
+      trim(paint,d*.965,.78,.097,.017,.022,.165,.008);
+      trim(darkMat,d*.836,.27,-1.7,.242,.293,.04,.014);
+      trim(chromeMat,d*.673,.365,-2.317,.254,.035,.018,.009);
+      trim(discMat,d*.922,.301,.107,.159,.141,1.841,.033);
+      trim(tailMat,d*.43,.819,-2.32,.272,.024,.02);
+    }
+    const board=new THREE.MeshStandardMaterial({color:0xff9140,roughness:.379,metalness:.14});
+    for(const z of [-1.218,-.096]){
+      trim(darkMat,0,1.678,z,1.41,.055,.084,.023);
+      trim(darkMat,.15,1.758,z,.673,.089,.045,.019);
+    }
+    const surf=add(new THREE.SphereGeometry(1,32,15),board);
+    surf.position.set(.15,1.755,-.62);surf.scale.set(.339,.049,1.44);surf.castShadow=true;
+    curve(chromeMat,[[.15,1.766,-2.028],[.15,1.801,-1.215],[.15,1.805,-.61],[.15,1.8,-.05],[.15,1.772,.73]],.014);
+    trim(darkMat,.15,1.85,-1.787,.024,.157,.191,.011).rotation.x=-.45;
+    trim(paint,0,1.537,-1.645,1.289,.086,.294,.041).rotation.x=-.098;
+    trim(highStop,0,1.527,-1.795,.6,.027,.013);
+    trim(darkMat,.042,1.062,-2.09,.831,.03,.027).rotation.z=.097;
+    trim(darkMat,.189,1.042,-2.089,.44,.038,.041).rotation.z=.17;
+    trim(chromeMat,0,.426,-2.322,1.57,.034,.026,.011);
+  }else{
+    // Hillclimb trim. Twin vanes, a split wing, auxiliary lamps and tow loops.
+    const red=new THREE.MeshStandardMaterial({color:0xff3421,metalness:.38,roughness:.28});
+    for(const d of [-1,1]){
+      trim(darkMat,d*.478,1.152,-1.919,.059,.51,.131,.024).rotation.x=-.37;
+      trim(darkMat,d*.478,1.139,-1.992,.031,.414,.087,.014).rotation.x=.29;
+      trim(paint,d*.944,1.392,-2.015,.037,.221,.42,.016).rotation.x=.19;
+      trim(red,d*.944,1.458,-2.013,.042,.046,.403,.014).rotation.x=.19;
+      trim(darkMat,d*.981,.236,.104,.119,.092,1.928,.028);
+      trim(red,d*.987,.205,.104,.119,.022,1.828,.009);
+      for(const z of [-1.74,1.013])trim(red,d*.887,.23,z,.255,.294,.029,.012).rotation.x=.17;
+      for(const x of [.115,.343]){
+        add(new THREE.CylinderGeometry(.105,.108,.095,24).rotateX(Math.PI/2),darkMat).position.set(d*x,.646,2.316);
+        add(new THREE.CircleGeometry(.083,24),chromeMat).position.set(d*x,.646,2.368);
+        trim(darkMat,d*x,.646,2.372,.018,.175,.012);
+      }
+    }
+    trim(darkMat,0,1.382,-1.996,1.905,.053,.263,.024).rotation.x=.156;
+    trim(darkMat,0,1.459,-2.17,1.895,.042,.096,.02).rotation.x=.25;
+    trim(highStop,0,1.39,-2.131,.529,.02,.018);
+    trim(paint,0,1.36,-.168,.625,.157,.625,.072).rotation.x=.064;
+    trim(darkMat,0,1.388,.146,.49,.057,.038,.014);
+    trim(darkMat,0,.212,2.171,1.902,.043,.438,.02);
+    add(new THREE.TorusGeometry(.063,.015,6,20),red).position.set(-.588,.422,-2.363);
+  }
+}
+const chassisList=[
+  {id:'gt',title:'TW-9 Formosa GT',short:'TW-9',label:'GT 跑車',paint:0,
+    power:1,brake:1,rack:1,corner:1,settle:1,timbre:1,cabin:0,
+    note:'均衡的加速與轉向，適合第一次跑環線。'},
+  {id:'coast',title:'TW-6 Coast',short:'TW-6',label:'海岸旅行車',paint:3,
+    power:.84,brake:.96,rack:.84,corner:.97,settle:1.22,timbre:.86,cabin:.15,
+    note:'起步柔和，轉向漸進，收油後車尾容易回穩。適合載客。'},
+  {id:'rs',title:'TW-7R Sprint',short:'TW-7R',label:'競技跑車',paint:4,
+    power:1.12,brake:1.08,rack:1.19,corner:1.055,settle:.9,timbre:1.12,cabin:0,
+    note:'加速快，煞車強，轉向直接。連續彎前先收油，以免車尾滑出。'}
+];
+let chassis=chassisList[0];
 const player = buildCar(LIVERIES[0].hex, { wing: true, caliper: 0xffc21a });
+const shells=new Map([['gt',player.body.children.slice()]]);
+function installModel(id){
+  const next=chassisList.find(c=>c.id===id);
+  if(!next||chassis===next)return;
+  if(!shells.has(id))shells.set(id,buildCar(null,{shape:id,kit:player.kit}));
+  // Replace rigid shell meshes only. Springs, wheels, lights and nitrous stay mounted.
+  player.body.remove(...shells.get(chassis.id));
+  const panels=shells.get(id);
+  for(const m of panels)m.layers.set(1);
+  player.body.add(...panels);
+  chassis=next;
+}
+installModel(store.get('chassis','gt'));
 scene.add(player.root);
 /* Vehicle studio. Restrict edits to this player's painted parts. Shared
    traffic geometry, mission signs, lenses and the driving-school car stay stock. */
@@ -2699,7 +2807,7 @@ const atelier=(()=>{
     stock:['#f2f0e2','#15202d','#606a79'],pacific:['#0b3e75','#f6fcff','#59d9ff'],
     night:['#101624','#ffc85b','#ff9a18'],jade:['#035451','#e6fff6','#5cf8bf'],pink:['#ffb6d6','#5b133d','#fff4fb']
   };
-  const defaults={kei:'KEI-02',gt:'TW-9',suv:'PF-72',truck:'PF-78',van:'TN-66',wagon:'PF-09',taxi:'TAX-88'};
+  const defaults={coast:'TW-6',rs:'TW-7R',kei:'KEI-02',gt:'TW-9',suv:'PF-72',truck:'PF-78',van:'TN-66',wagon:'PF-09',taxi:'TAX-88'};
   const validPlate=/^[A-Z0-9]+(?:-[A-Z0-9]+)?$/;
   const valid=(k,v)=>Object.hasOwn(options,k) && options[k].some(([id])=>id===v);
   const fresh=()=>({stripe:'stock',wheel:'stock',plate:'stock',registration:''});
@@ -2756,7 +2864,7 @@ const atelier=(()=>{
       // Roof racks, taxi signs, cab-over windshields and the GT wing all
       // need different artwork clearances. Place badges on flat panels only.
       const badges={
-        gt:[[176,68],[539,82]],truck:[[192,92]],van:[[345,109],[716,109]],
+        coast:[[176,68]],rs:[[176,68]],gt:[[176,68],[539,82]],truck:[[192,92]],van:[[345,109],[716,109]],
         kei:[[163,60],[637,102]],suv:[[163,60],[637,105]],
         wagon:[[163,60]],taxi:[[176,72],[901,50]]
       }[id];
@@ -2926,7 +3034,7 @@ const atelier=(()=>{
   }
   function mount(){
     detach();
-    id='gt';
+    id=chassis.id;
     spec=fresh();
     if(!Object.hasOwn(defaults,id))return;
     const saved=store.get(key(),{})||{};
@@ -2979,6 +3087,11 @@ const flames = [];
 const headSpot = new THREE.SpotLight(0xfff1dd, 0, 140, 0.55, 0.5, 1.2);
 headSpot.position.set(0, 0.9, 2.2); headSpot.target.position.set(0, 0, 22); player.body.add(headSpot, headSpot.target);
 const tailGlow = new THREE.PointLight(0xff2a3a, 0, 9, 2); tailGlow.position.set(0, 0.8, -2.8); player.body.add(tailGlow);
+const roadLamps=window.createDriverLights({
+  THREE,scene,store,headSpot,tailGlow,highway:true,
+  available:()=>state==='drive',
+  reset:()=>state==='title'
+});
 
 /* ---------- traffic: cars, yellow taxis and plenty of scooters, all keeping right ---------- */
 const CAR_COLORS = ['#f2f0ea', '#c9c9cf', '#20222b', '#3a6ea5', '#8c1c22', '#7a8f9c', '#e8e2d0'];
@@ -3125,7 +3238,7 @@ const trafficCtl = (() => {
     for(let k=0;k<8;k++)vehicle(false,k,8,dir);
     for(let k=0;k<10;k++)vehicle(true,k,10,dir);
   }
-  const ctl={walker,crossings,notice:'',yields:0,reset,restart,horn,tick};
+  const ctl={walker,crossings,notice:'',yields:0,closed:false,reset,restart,horn,tick};
   const initialCars=traffic.map(({s,speed})=>({s,speed}));
   const initialLights=crossings.map(c=>c.left);
   function restart(){
@@ -3166,7 +3279,7 @@ const trafficCtl = (() => {
         c.x=c.x<0?-7.38:7.38;c.dir=-Math.sign(c.x);c.walking=false;
         signal(c,'green',9);
       } else signal(c,c.phase,c.left);
-      c.group.visible=Math.hypot(car.x-rx[c.i],car.z-rz[c.i])<315;
+      c.group.visible=!ctl.closed && Math.hypot(car.x-rx[c.i],car.z-rz[c.i])<315;
       pedestrian(c);
     }
     for(const t of traffic){
@@ -3179,10 +3292,11 @@ const trafficCtl = (() => {
           traffic.some(o=>o!==t && t.kind===o.kind && o.dir===t.dir && Math.abs(metres(t.s,o.s))<11));
         t.speed=0;t.shift=0;pose(t);
       }
-      t.obj.root.visible=Math.hypot(t.x-car.x,t.z-car.z)<310;
+      t.obj.root.visible=!ctl.closed && Math.hypot(t.x-car.x,t.z-car.z)<310;
     }
   }
   function horn(){
+    if(ctl.closed)return '';
     const q=roadQuery(car.x,car.z);
     if(q.i<0 || q.d>14) return '';
     const sense=Math.sign(tx[q.i]*Math.sin(car.heading)+tz[q.i]*Math.cos(car.heading));
@@ -3347,7 +3461,7 @@ const trafficCtl = (() => {
     }
   }
   function tick(dt){
-    if(state!=='drive' || !dt)return;
+    if(state!=='drive' || !dt || ctl.closed)return;
     ctl.notice='';
     const q=roadQuery(car.x,car.z);
     for(const c of crossings)updateCrossing(c,q,dt);
@@ -3492,7 +3606,6 @@ function applyTime(i) {
   skyTop.value.set(['#6387cb','#2869bb','#5763a8','#121935'][i]);
   skyLow.value.set(['#ffbb79','#bee7fa','#ff9563','#314581'][i]);
   skyTint.value.set(T.sun).multiplyScalar([1.33,.92,1.27,0][i]);
-  headSpot.intensity = T.head; tailGlow.intensity = T.head ? 3 : 0;
   starMat.opacity = T.stars; smokeLum = T.smoke;
   for (const c of clouds) c.material.color.set(T.cloud);
   for (const m of farMats) m.color.set(T.far);
@@ -3778,7 +3891,7 @@ const audio = {
     const power=this.cut>0?0:clamp(thr,0,1);
     const rpmBase=clamp(rpm,660,9500);
     const flutter=1+.008*Math.sin(t*21)+.004*Math.sin(t*42.76);
-    this.engine.src.frequency.setTargetAtTime(rpmBase*flutter/120,t,.034);
+    this.engine.src.frequency.setTargetAtTime(rpmBase*flutter*chassis.timbre/120,t,.034);
     this.engine.hz.setTargetAtTime(340+power*1340+rpmBase*.135,t,.04);
     this.engine.gain.setTargetAtTime((.146+power*.254)*driverPrefs.engine/100,t,.034);
     this.intake.hz.setTargetAtTime(158+rpmBase*.104,t,.06);
@@ -3848,6 +3961,7 @@ addEventListener('keydown', e=>{
     if(k==='KeyG') roadside.toss();
     if(k==='KeyM') audio.setOn(!audio.on);
     if(k==='KeyL') cycleLimit();
+    if(k==='KeyI'||k==='KeyV')roadLamps.change(k);
     if(k==='Enter') tutorial.next();
   }
 });
@@ -3905,6 +4019,8 @@ function readInput() {
       else if(hit(15)) cycleLimit();
       else {
         if(hit(2)) roadside.horn();
+        if(hit(10))roadLamps.change('KeyI');
+        if(hit(11))roadLamps.change('KeyV');
         if(hit(3)) cycleCam();
         if(hit(12)) resetCar();
         if(hit(13)) roadside.toss();
@@ -3977,10 +4093,10 @@ function updateCar(dt, inp) {
   // Limit lateral acceleration at speed. The extra rack travel is reserved
   // for a deliberate handbrake slide, never required for a normal bend.
   const slide = inp.hand && f > 7;
-  const lateral = (15 + Math.min(10,v*.17)) * grip;
+  const lateral = (15 + Math.min(10,v*.17)) * grip*chassis.corner;
   const lock = Math.min(.59, Math.atan(2.72*lateral/(v*v+38)));
   const smooth=driverPrefs.response==='smooth', sport=driverPrefs.response==='sport';
-  const response=smooth ? .71:sport?1.34:1;
+  const response=chassis.rack*(smooth ? .71:sport?1.34:1);
   const cap=driverPrefs.limit/3.6;
   const returning = !inp.steer || car.lock*inp.steer < 0 || Math.abs(inp.steer)<Math.abs(car.lock);
   car.lock = damp(car.lock, inp.steer, returning ? 19 : (inp.digital ? 6.8 : 13)*driverPrefs.steer/100*response, dt);
@@ -4005,12 +4121,12 @@ function updateCar(dt, inp) {
   const pedal = stopping ? 0 : car.reverse ? inp.brk : requested;
   car.thr = damp(car.thr, pedal, pedal>car.thr ? (smooth?4.7:sport?21:13) : 22, dt);
   if (car.grounded) {
-    if (stopping) f -= Math.sign(f)*Math.min(v,(24+Math.min(5,v*.09))*grip*stopping*dt);
+    if (stopping) f -= Math.sign(f)*Math.min(v,(24+Math.min(5,v*.09))*grip*stopping*dt*chassis.brake);
     else if (pedal) {
       const drive = car.reverse ? -8.4*Math.max(0,1-v/14) :
         (car.boosting ? 18.5 : 11.8)*(1-.52*Math.min(1,v/85))*(car.shift>0 ? 0.69:1);
       const pull=smooth && !car.boosting ? lerp(.51,1,clamp(v/24,0,1)) : 1;
-      f += drive*car.thr*grip*dt*pull;
+      f += drive*car.thr*grip*dt*pull*chassis.power;
     }
     const resistance = .64 + .00098*v*v + (car.onRoad ? 0 : 3.2 + v*.11) + (car.water ? 17 : 0);
     if (Math.abs(f)>.32 && !stopping) f -= 6.2*Math.sin(car.pitch)*dt;
@@ -4029,7 +4145,7 @@ function updateCar(dt, inp) {
     // remaining slip straightens the chassis instead of steering the car
     // across the other lane in a single abrupt grip change.
     car.slide=slide ? 1 : Math.max(0,car.slide-3.7*dt);
-    const rate=(slide ? 1.06 : lerp(13-recovery*6,2.7,car.slide))*grip;
+    const rate=(slide ? 1.06 : lerp(13-recovery*6,2.7,car.slide))*grip*chassis.settle;
     const before = Math.hypot(f,l);
     l *= Math.exp(-(rate + Math.max(0,5-v)*2)*dt);
     if (v>1 && !stopping) {
@@ -4136,6 +4252,7 @@ const nearby = (x,z) => obsGrid.get(gkey(Math.floor((x+GOFF)/OGC),Math.floor((z+
 function collide(){
   const walls=nearby(car.x,car.z);
   if(walls) for(const o of walls) contact(o.x,o.z,o.c,o.s,o.hw,o.hd,null);
+  if(trafficCtl.closed)return;
   for(const t of traffic) {
     if(Math.abs(car.x-t.x)>5.5 || Math.abs(car.z-t.z)>5.5 || Math.abs(car.y-t.y)>1.8) continue;
     contact(t.x,t.z,Math.cos(t.h),Math.sin(t.h),t.rad*.91,t.len+t.rad,t);
@@ -4287,7 +4404,7 @@ function drawMini() {
   c.translate(-(car.x + 1400) * MAPS, -(car.z + 1400) * MAPS);
   c.drawImage(mapBase, 0, 0);
   trip.mini(c);atlas.mini(c);
-  for (const t of traffic) { c.fillStyle = t.kind === 'scooter' ? '#ffffff' : '#ffd23f'; c.beginPath(); c.arc((t.x + 1400) * MAPS, (t.z + 1400) * MAPS, t.kind === 'scooter' ? 2.2 : 3.2, 0, 6.29); c.fill(); }
+  if(!trafficCtl.closed)for (const t of traffic) { c.fillStyle = t.kind === 'scooter' ? '#ffffff' : '#ffd23f'; c.beginPath(); c.arc((t.x + 1400) * MAPS, (t.z + 1400) * MAPS, t.kind === 'scooter' ? 2.2 : 3.2, 0, 6.29); c.fill(); }
   for (const z of zones) {
     const i = z.type === 'trap' ? z.i : z.a, x = (rx[i] + 1400) * MAPS, y = (rz[i] + 1400) * MAPS;
     c.fillStyle = z.type === 'trap' ? '#ff2e6a' : '#3fe0ff'; c.beginPath(); c.arc(x, y, 9, 0, 6.29); c.fill();
@@ -4421,7 +4538,7 @@ const cabin=(()=>{
       g.textAlign='center';g.fillStyle='#eefbff';g.font='italic 900 99px sans-serif';g.fillText(v,242,119);
       g.font='bold 20px sans-serif';g.fillStyle='#88cce0';g.fillText('KM / H',232,159);
       g.font='bold italic 50px sans-serif';g.fillStyle='#ffcc62';g.fillText(car.gear<0?'R':car.gear||'N',384,112);
-      g.fillStyle='#3ee3ff';g.font='bold italic 24px sans-serif';g.fillText('TW-9',66,103);
+      g.fillStyle='#3ee3ff';g.font='bold italic 24px sans-serif';g.fillText(chassis.short,66,103);
       tex.needsUpdate=true;
     }
     if(mirror.visible && (t>=next || cam.fresh)){
@@ -4479,7 +4596,7 @@ function updateCamera(dt,t) {
     camera.lookAt(car.x+Math.sin(aim)*4.7, car.y+1.15+car.pitch*4.4*sign-Math.max(0,1-camera.aspect)*2.28,car.z+Math.cos(aim)*4.7);
   } else if(mode===2 || mode===4){
     const q=player.root.quaternion, x=cockpit ? 0.38:0;
-    tmpEye.set(x,(cockpit?1.245:.81)+ride.heave*.56,cockpit ? 0.08:2.29).applyQuaternion(q).add(player.root.position);
+    tmpEye.set(x,(cockpit?1.245+chassis.cabin:.81)+ride.heave*.56,cockpit ? 0.08:2.29).applyQuaternion(q).add(player.root.position);
     camera.position.copy(tmpEye);
     tmpV.set(x+(cockpit?car.w*1.94:0),(cockpit ? .15:.72)-car.bPitch*9,30).applyQuaternion(q).add(player.root.position);
     camera.lookAt(tmpV); camera.rotateZ(clamp(car.roll+.17*car.bRoll,-.21,.21));
@@ -4610,8 +4727,8 @@ const paceGhost=(()=>{
   const units=25;
   // Extra scene samples live only until the next attempt.
   function sample(t){
-    return {t,x:car.x,spin:car.spin,lean:player.body.rotation.x,sway:player.body.rotation.z,
-      heave:player.body.position.y,rainTime:climate.clock.value,weather:climate.mode,phase:climate.phase,
+    return {t,x:car.x,gas:car.thr,turn:car.steer,spin:car.spin,lean:player.body.rotation.x,sway:player.body.rotation.z,
+      heave:player.body.position.y,lampBits:roadLamps.capture(),rainTime:climate.clock.value,weather:climate.mode,phase:climate.phase,
       boost:car.boosting,
       vehicles:traffic.map(t=>t.obj.root.visible?[t.x,t.y,t.z,t.obj.root.rotation.x,t.h,t.braking,t.spin]:null),
       lights:trafficCtl.crossings.map(c=>c.group.visible?[c.ped.root.position.x,c.ped.root.rotation.y,
@@ -4665,7 +4782,7 @@ const paceGhost=(()=>{
   // Build one body and four wheel batches with private buffers. The real
   // car can be replaced/disposed independently of the transparent replay.
   function makeModel(){
-    if(silhouette?.source===player)return;
+    if(silhouette?.source===chassis.id)return;
     if(silhouette){
       silhouette.root.removeFromParent();
       silhouette.root.traverse(m=>m.geometry?.dispose());silhouette.material.dispose();
@@ -4720,7 +4837,7 @@ const paceGhost=(()=>{
       mesh.position.copy(w.pivot.position);
       return {mesh,front:w.front};
     });
-    silhouette={root,material,body,wheels,source:player};scene.add(root);
+    silhouette={root,material,body,wheels,source:chassis.id};scene.add(root);
   }
   function hide(){
     visual=null;
@@ -4742,7 +4859,9 @@ const paceGhost=(()=>{
       if(w.front)w.mesh.rotation.y=-p.steer;
     }
   }
+  const modelKey=key=>chassis.id==='gt'?key:key+':'+chassis.id;
   function begin(key,title,via){
+    key=modelKey(key);
     hide();latest=null;replay.hidden=true;
     records=read();
     const record=records.find(r=>r.key===key), points=decode(record);
@@ -4815,6 +4934,7 @@ const paceGhost=(()=>{
     },
     enter(keep,hide,restore){
       hide(smokePts);hide(petals);
+      trip.rallyReplay(latest.key,keep);
       if(typeof ride!=='undefined')hide(ride.spray);
       if(typeof atlas!=='undefined')hide(atlas.pin);
       for(const f of flames)keep(f,'visible');
@@ -4919,10 +5039,11 @@ const paceGhost=(()=>{
     cancelAnimationFrame(raf);running=on;
     $('pacePlay').textContent=on?'暫停':'播放';
     if(!running)return;
-    if(timeline>=latest.time) timeline=0;
+    if(timeline>=latest.time) timeline=reel?.loop?.start||0;
     start=performance.now();
     const frame=now=>{
       timeline=Math.min(latest.time,timeline+Math.max(0,now-start)*.001*Number($('paceRate').value));start=now;
+      if(reel.loop&&timeline>=reel.loop.end)timeline=reel.loop.start;
       draw();if(timeline>=latest.time)play(false);else raf=requestAnimationFrame(frame);
     };
     raf=requestAnimationFrame(frame);
@@ -4934,11 +5055,15 @@ const paceGhost=(()=>{
     // Align the final marker with the slider's 10 ms step. Pressing play
     // after seeking to End should start a new pass, even on fractional times.
     slider.max=Math.max(.01,Math.round(latest.time*100)/100);timeline=0;
-    reel??=makeReplay();reel.open();
+    reel??=makeReplay();reel.open(latest);
     baseMap();draw();review.showModal();
     play(!driverPrefs.motion);
   };
-  slider.oninput=()=>{play(false);timeline=slider.value===slider.max?latest.time:Number(slider.value);draw();};
+  slider.oninput=()=>{
+    play(false);timeline=slider.value===slider.max?latest.time:Number(slider.value);
+    if(reel.loop&&(timeline<reel.loop.start-.01||timeline>=reel.loop.end))reel.clearLoop();
+    draw();
+  };
   $('pacePlay').onclick=()=>play(!running);
   function exitReplay(){
     play(false);reel?.reset();
@@ -4961,6 +5086,7 @@ const paceGhost=(()=>{
   document.addEventListener('visibilitychange',()=>{if(review.open&&document.hidden)play(false);});
   addEventListener('hashchange',()=>{if(review.open)exitReplay();},true);
   function badge(parent,key){
+    key=modelKey(key);
     const record=records.find(r=>r.key===key);
     if(!record)return;
     const tag=document.createElement('span');
@@ -4987,7 +5113,7 @@ const paceGhost=(()=>{
     get available(){return !!current();},get enabled(){return enabled;},get count(){return records.length;},
     get lastTime(){return current()?.time||0;},get active(){return !!visual;},get pose(){return visual;},
     get totalKm(){return records.reduce((n,r)=>n+(Number(r.metres)||0),0)/1000;},
-    has(id){return records.some(r=>r.key===id || r.key.startsWith(id+':'));}
+    has(id){return records.some(r=>r.key===modelKey(id));}
   };
 })();
 
@@ -5021,9 +5147,12 @@ const trip=(()=>{
       hint:'「山路容易暈車，慢慢開就好。」限速 75，過彎前先收油，急煞和急轉的扣分加倍。'}
   ];
   let fares=store.get('fares',{})||{};
-  let taxi=false, service=null;
-  const lines=()=>taxi?shifts:paths;
-  const scoresFor=r=>r.fare?fares[r.id]:best[r.id];
+  const rally=window.createRoadRally({THREE,scene,rx,rz,re,nx,nz,roadYaw,SEG,store,fmtTime});
+  let taxi=false, rallyTab=false, service=null;
+  const category=r=>r?.rally?'rally':!!r?.fare;
+  const listFor=mode=>mode==='rally'?rally.stages:mode?shifts:paths;
+  const lines=()=>rallyTab?rally.stages:taxi?shifts:paths;
+  const scoresFor=r=>r.rally?rally.record(r):r.fare?fares[r.id]:best[r.id];
   const points=()=>Math.max(0,100-Math.round(service.faults+service.rough+service.fast+service.photo+service.late));
   const dwell=()=>route.fare?(index===1&&route.via.length===3?3:2):1;
   const action=()=>!index?'上車':index===route.via.length-1?'下車':'拍照';
@@ -5187,8 +5316,8 @@ const trip=(()=>{
   }
   const active=()=>!!route;
   const current=()=>route.via[index];
-  const center=()=>route.fare?4.52:route.slalom?(index%2?4.78:1.79):route.stop?3.45:0;
-  const width=()=>route.fare?4.1:route.slalom?3.38:route.stop?6.5:14.65;
+  const center=()=>route.rally?route.lanes[index]:route.fare?4.52:route.slalom?(index%2?4.78:1.79):route.stop?3.45:0;
+  const width=()=>route.rally?(index===route.via.length-1?13.2:route.width):route.fare?4.1:route.slalom?3.38:route.stop?6.5:14.65;
   function mark(){
     const i=current(), offset=center(), w=width(), stop=!!route.stop;
     gate.visible=true; gate.position.set(rx[i]+nx[i]*offset,re[i]+.028,rz[i]+nz[i]*offset);
@@ -5196,7 +5325,7 @@ const trip=(()=>{
     if(station)station.group.visible=false;
     if(route.fare)markService(i);
     header.visible=line.visible=label.visible=true;
-    aqua.color.set(route.fare?'#54ffdf':stop?'#ffbf25':'#31edff');
+    aqua.color.set(route.rally?'#ff7239':route.fare?'#54ffdf':stop?'#ffbf25':'#31edff');
     goal.material.color.set(route.fare?'#49e6b4':'#ffd564');
     pad.material=route.fare?white:aqua;
     header.scale.x=line.scale.x=pad.scale.x=goal.scale.x=w;
@@ -5212,11 +5341,14 @@ const trip=(()=>{
     }
     const g=gLabel.image.getContext('2d');
     g.fillStyle='#102033';g.fillRect(0,0,768,128);
-    g.fillStyle=route.fare?'#80ffe0':stop?'#ffcf47':'#58f2ff';g.textAlign='center';g.textBaseline='middle';
+    g.fillStyle=route.rally?'#ffb258':route.fare?'#80ffe0':stop?'#ffcf47':'#58f2ff';g.textAlign='center';g.textBaseline='middle';
     g.font='italic 900 80px sans-serif';
     if(route.fare){
       g.font='900 78px '+ZH;
       g.fillText(route.names[index]+'　'+action(),384,64,730);
+    }else if(route.rally){
+      g.font='italic 900 78px sans-serif';
+      g.fillText(index===route.via.length-1?'FINISH':'SS 0'+(1+rally.stages.indexOf(route))+'   /   '+(index+1)+'-'+route.via.length,384,66);
     }else g.fillText((stop?'STOP':index===route.via.length-1?'FINISH':'GATE')+'   '+(index+1)+' / '+route.via.length,384,66);
     gLabel.needsUpdate=true;
   }
@@ -5227,7 +5359,7 @@ const trip=(()=>{
       const k=(from+j)%M,x=(rx[k]+1400)*MAPS,y=(rz[k]+1400)*MAPS;
       if(j===0)c.moveTo(x,y);else c.lineTo(x,y);
     }
-    c.strokeStyle=r.fare?'#61ffe6':r.stop?'#ffce43':'#33edff';c.lineWidth=thick;c.stroke();c.restore();
+    c.strokeStyle=r.rally?'#ff7437':r.fare?'#61ffe6':r.stop?'#ffce43':'#33edff';c.lineWidth=thick;c.stroke();c.restore();
   }
   function pin(c,i,fill,r){
     c.beginPath();c.arc((rx[i]+1400)*MAPS,(rz[i]+1400)*MAPS,r,0,2*Math.PI);
@@ -5240,10 +5372,14 @@ const trip=(()=>{
     }
     const p=paceGhost.pose;
     if(p){c.beginPath();c.arc((p.x+1400)*MAPS,(p.z+1400)*MAPS,5,0,Math.PI*2);c.fillStyle='#4ff6ff';c.strokeStyle='#11223a';c.lineWidth=2;c.fill();c.stroke();}
-    for(const light of trafficCtl.crossings) pin(c,light.i,({red:'#ff4964',green:'#6effaa',yellow:'#ffcd45'})[light.phase],5);
+    if(!trafficCtl.closed)for(const light of trafficCtl.crossings) pin(c,light.i,({red:'#ff4964',green:'#6effaa',yellow:'#ffcd45'})[light.phase],5);
   }
   function showMap(){
     const c=$('routeMap').getContext('2d'),r=lines()[tab];
+    const w=r.rally?1000:610,h=r.rally?440:585;
+    if(c.canvas.width!==w){c.canvas.width=w;c.canvas.height=h;}
+    c.canvas.setAttribute('aria-label',r.rally?'賽段路線、過門位置及高度變化':'全島路線圖');
+    if(r.rally)return rally.map(c,r);
     c.save();c.setTransform(.303,0,0,.303,-5,-21);
     c.drawImage(mapBase,0,0);
     c.lineWidth=1;c.strokeStyle='#eaf8ff10';
@@ -5270,18 +5406,24 @@ const trip=(()=>{
     paceGhost.badge($('routeName'),r.id);
     $('routeText').textContent=r.fare?r.guest+'　'+r.hint:r.hint;
     const length=((r.via.at(-1)-r.start+M)%M||M)*SEG;
-    $('routeInfo').textContent=(length/1000).toFixed(2)+' km  ／  '+r.via.length+' 站  ／  '+(pb?'最佳 '+fmtTime(pb.time):'尚未完成');
+    $('routeInfo').textContent=(length/1000).toFixed(2)+' km  ／  '+r.via.length+(r.rally?' 道門':' 站')+'  ／  '+(pb?'最佳 '+fmtTime(pb.time):'尚未完成');
     $('routeTimes').textContent=r.fare?'基本車資 $'+r.fare+'　★★★ 85 分　★★ 65 分':'★★★  '+fmtTime(r.targets[0])+'    ★★  '+fmtTime(r.targets[1])+'    ★  完成';
-    $('depart').textContent=r===route?'重新出發':route?'換線出發':r.fare?'接單出發':'出發';
+    $('depart').textContent=r===route?'重新出發':r.rally?'開始賽段':route?'換線出發':r.fare?'接單出發':'出發';
     showMap();
   }
-  function fillBoard(isTaxi,k){
-    taxi=isTaxi;
+  function fillBoard(mode,k){
+    rallyTab=mode==='rally';taxi=mode===true;
+    if(rallyTab)rally.refresh();
+    $('routeTitle').firstElementChild.textContent=rallyTab?'山海拉力':taxi?'載客勤務':'花蓮旅程';
+    $('routeTitle').lastElementChild.textContent=rallyTab?'RALLY STAGES':taxi?'TAXI':'ROAD TRIPS';
+    $('routes').classList.toggle('rally',rallyTab);
+    $('rallyTab').setAttribute('aria-pressed',rallyTab);
+    $('rallyNext').hidden=!rallyTab || !$('routes').classList.contains('rallyResult');
     const list=lines();
     $('routes').classList.toggle('taxi',taxi);
     $('fareTab').setAttribute('aria-pressed',taxi);
-    $('journeyTab').setAttribute('aria-pressed',!taxi);
-    $('daily').hidden=taxi;$('fareCash').hidden=!taxi;
+    $('journeyTab').setAttribute('aria-pressed',!taxi&&!rallyTab);
+    $('daily').hidden=taxi||rallyTab;$('fareCash').hidden=!taxi;
     $('fareCash').textContent='完成 '+fmt(fares.rides||0)+' 趟　累積車資 $'+fmt(fares.income||0);
     $('routeStars').textContent='★ '+list.reduce((n,r)=>n+(scoresFor(r)?.stars||0),0)+' / '+(3*list.length);
     const daily=morning(),today=paths[daily%paths.length];
@@ -5296,38 +5438,44 @@ const trip=(()=>{
     });
     select(k);
   }
-  function switchList(isTaxi){
-    if(taxi===isTaxi)return;
-    fillBoard(isTaxi,Math.max(0,(isTaxi?shifts:paths).indexOf(route)));
+  function switchList(mode){
+    if(lines()===listFor(mode))return;
+    fillBoard(mode,Math.max(0,listFor(mode).indexOf(route)));
   }
-  function open(result=false,isTaxi=route?!!route.fare:false,k=0){
+  function open(result=false,mode=category(route),k=0){
     if(!['title','drive','pause'].includes(state)) return;
     origin=state;
     freeze('board'); $('routes').hidden=false;
     $('title').inert=true; $('routes').scrollTop=0;
     $('routes').classList.toggle('finished',result);
+    $('routes').classList.toggle('rallyResult',result && mode==='rally');
     $('routeClose').textContent=origin==='title'?'回主畫面':result?'繼續兜風':'返回';
     $('free').hidden=!active();$('result').hidden=!result;
-    $('free').textContent=route?.fare?'結束勤務':'結束旅程';
-    const selected=route?(isTaxi?shifts:paths).indexOf(route):result?tab:k;
-    fillBoard(isTaxi,Math.max(0,selected));
+    $('free').textContent=route?.rally?'結束賽段':route?.fare?'結束勤務':'結束旅程';
+    const selected=route?listFor(mode).indexOf(route):result?tab:k;
+    fillBoard(mode,Math.max(0,selected));
     (result?$('depart'):$('paths').children[tab]).focus({preventScroll:true});
   }
   function close(){
     $('routes').hidden=true;
-    if(origin==='title'){ state='title'; $('title').inert=false; $(taxi?'titleTaxi':'titleRoutes').focus(); }
+    if(origin==='title'){ state='title'; $('title').inert=false; $(rallyTab?'titleRally':taxi?'titleTaxi':'titleRoutes').focus(); }
     else if(origin==='pause'){ freeze('pause');$('pTrips').focus(); }
     else showDrive();
   }
   function cancel(){
     paceGhost.cancel();
     if(station)station.group.visible=false;
-    service=null;$('leg').classList.remove('fare');$('fareLive').hidden=true;
+    rally.show(null);
+    if(trafficCtl.closed){trafficCtl.closed=false;trafficCtl.reset();}
+    service=null;$('leg').classList.remove('fare','race');$('fareLive').hidden=true;
     route=null; gate.visible=false; $('leg').hidden=true; $('hud').classList.remove('tour');
   }
   function launch(){
     clearRun(); roadside.clear(); tutorial.hide(); showDrive();
     route=lines()[tab]; index=time=charge=hold=style=misses=until=0;started=false;splits=[];
+    trafficCtl.closed=!!route.rally;
+    rally.show(route);
+    $('leg').classList.toggle('race',!!route.rally);
     $('leg').classList.toggle('fare',!!route.fare);$('fareLive').hidden=!route.fare;
     service=route.fare?{rough:0,fast:0,late:0,photo:0,faults:0,until:0,advice:''}:null;
     placeCarAt(route.start);trafficCtl.restart();car.boost=1; snapCam();
@@ -5349,6 +5497,19 @@ const trip=(()=>{
   function finish(){
     const score=time+charge, day=morning(), r=route;
     if(r.fare)return fareResult(r,score);
+    if(r.rally){
+      const {earned,points}=rally.finish(r,time,charge,splits,misses);
+      total+=points;store.set('total',total);
+      paceGhost.finish(time,charge===0);
+      club.record({id:r.id,label:r.name,seconds:score,stars:earned,penalty:charge,clean:charge===0,
+        metric:'過門 '+(r.via.length-misses)+' / '+r.via.length});
+      tab=rally.stages.indexOf(r);
+      const next=(tab+1)%rally.stages.length;
+      $('rallyNext').textContent='下一段　'+rally.stages[next].name+' →';
+      $('rallyNext').onclick=()=>{tab=next;launch();};
+      cancel();open(true,'rally');
+      return;
+    }
     const stars=1+Number(score<=r.targets[1] && (!r.style||style>=350))+Number(score<=r.targets[0] && (!r.style||style>=1200));
     Object.assign(best,store.get('trips',{}));
     const pb=best[r.id], record=!pb||score<pb.time;
@@ -5385,13 +5546,19 @@ const trip=(()=>{
       const stopped=service ? aligned(q) && Math.abs(d)<=6 && car.speed<.32 : Math.abs(d)<=8 && car.speed<.6;
       hold=inLane && stopped ? hold+dt : 0;
     }
-    else if(cross && !inLane){misses++;note('偏離門線，請退回補過');}
-    if(route.stop ? hold<dwell() : !(inLane && cross))return;
+    else if(cross && !inLane){
+      // A missed rally beam costs time. A driver far off course must still
+      // return to the timing line and cannot shortcut a loop by resetting.
+      if(route.rally && q.d<10){misses++;charge+=3;}
+      else{if(!route.rally)misses++;note('偏離門線，請退回補過');}
+    }
+    if(route.stop ? hold<dwell() : !(cross && (inLane || (route.rally && q.d<10))))return;
     if(service && action()==='拍照')service.photo=Math.max(0,Math.abs(d)-1.5)*4;
     splits.push(time+charge);
     const pb=scoresFor(route)?.splits?.[index];
     note(pb!=null?(pb>=time+charge?'領先 ':'落後 ')+Math.abs(time+charge-pb).toFixed(1)+' 秒':route.stop?'停靠完成':'通過檢查點');
     if(service)note(index?'取景完成':'乘客已上車');
+    if(route.rally && !inLane)note('漏門 ＋3 秒');
     hold=0;index++;
     if(index===route.via.length){finish();return;}
     prev=distanceLeft=distance(q.t,current());mark();
@@ -5403,6 +5570,19 @@ const trip=(()=>{
     if(!route) return;
     const d=distanceLeft, speed=car.speed*3.6, q=roadQuery(car.x,car.z);
     if(service)return serviceHud(q);
+    if(route.rally){
+      const last=index===route.via.length-1;
+      const side=last?'終點':center()<0?'靠左過門':'靠右過門';
+      const task=q.i<0||q.d>10?'回到賽道':d<0?'漏過計時線，請重置':time<until && feedback.includes('＋')?feedback:side;
+      $('legTitle').textContent='SS 0'+(rally.stages.indexOf(route)+1)+'　'+(index+1)+' / '+route.via.length;
+      $('legTime').textContent=fmtTime(time+charge);
+      $('legTask').textContent=task+' · '+Math.round(Math.abs(d))+' m';
+      $('legProgress').style.transform='scaleX('+(index/route.via.length)+')';
+      rally.cue(route,index,q,speed,climate.wet);
+      if(time<until && !feedback.includes('＋') && d>48 && !$('rallyCue').classList.contains('warn'))
+        $('rallyCue').textContent=feedback;
+      return;
+    }
     const reverse=d<-(route.stop?8:0);
     let task=route.stop?'靠右停穩 1 秒':route.slalom?(index%2?'靠右穿門':'靠中線穿門'):route.style?'甩尾 '+Math.floor(style)+' 分':'穿越拱門';
     if(route.stop && Math.abs(d)<=8) task=Math.abs(q.side-center())>width()/2?'靠右進入黃區':hold>0?'停靠 '+Math.floor(hold*100)+'%':'拉手煞車停穩';
@@ -5418,6 +5598,8 @@ const trip=(()=>{
     $('legProgress').style.transform='scaleX('+((index+hold)/route.via.length)+')';
   }
   $('fareTab').onclick=()=>switchList(true);
+  $('rallyTab').onclick=()=>switchList('rally');
+  $('titleRally').onclick=()=>open(false,'rally');
   $('journeyTab').onclick=()=>switchList(false);
   $('titleTaxi').onclick=()=>open(false,true);
   $('depart').onclick=launch; $('routeClose').onclick=close;
@@ -5425,7 +5607,8 @@ const trip=(()=>{
   $('daily').onclick=()=>select(morning()%paths.length);
   for(const k of ['pTrips','titleRoutes','roadTrips']) $(k).onclick=()=>open();
   return {open,close,step,hud,cancel,penalty,anchor,mini,
-    scores:()=>[...shifts,...paths].map(r=>({name:r.name,stars:scoresFor(r)?.stars||0,best:scoresFor(r)?.time})),
+    get rally(){return !!route?.rally;},rallyReplay:rally.replay,
+    scores:()=>[...rally.stages,...shifts,...paths].map(r=>({name:r.name,stars:scoresFor(r)?.stars||0,best:scoresFor(r)?.time})),
     get active(){return active();},get index(){return index;},get distance(){return distanceLeft;},
     get style(){return style;},get time(){return time;},get charge(){return charge;},get stop(){return !!route?.stop;},get lane(){return route?center():0;}};
 })();
@@ -5607,10 +5790,25 @@ $('pTitle').onclick=()=>{
 };
 $('pSoundV').textContent=audio.on?'On':'Off';
 $('go').onclick=startGame;
-let livery = store.get('livery', 0); if (!LIVERIES[livery]) livery = 0;
+const paintKey=()=>chassis.id==='gt'?'livery':'livery.'+chassis.id;
+function savedPaint(){
+  const i=store.get(paintKey(),chassis.paint);
+  return Number.isInteger(i)&&LIVERIES[i]?i:chassis.paint;
+}
+let livery=savedPaint();
+const fleet={
+  list:chassisList,
+  get selected(){return chassis;},
+  get enabled(){return state==='title';},
+  select(id){
+    if(!this.enabled||chassis.id===id)return;
+    atelier.detach();installModel(id);store.set('chassis',chassis.id);
+    setLivery(savedPaint());atelier.mount();snapCam();
+  }
+};
 function setLivery(i) {
-  livery = i; store.set('livery', i); player.paint.color.set(LIVERIES[i].hex);
-  $('carName').textContent = 'TW-9 Formosa GT'; const s = document.createElement('small'); s.textContent = LIVERIES[i].name; $('carName').append(s);
+  livery = i; store.set(paintKey(),i); player.paint.color.set(LIVERIES[i].hex);
+  $('carName').textContent = chassis.title; const s = document.createElement('small'); s.textContent = LIVERIES[i].name; $('carName').append(s);
   document.querySelectorAll('.sw').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 }
 LIVERIES.forEach((l, i) => { const b = document.createElement('button'); b.className = 'sw'; b.style.background = l.hex; b.setAttribute('aria-label', l.name); b.onclick = () => setLivery(i); $('swatches').append(b); });
@@ -5749,10 +5947,8 @@ const climate=(()=>{
     const inCabin=camMode===4 && !cam.back && state!=='title';
     const running=state==='drive',key=trip.active,period=114;
     const disabled='', nativeRain=false;
-    if(selected==='rain'||selected==='cycle'){
-      const q=roadQuery(replay?.x??car.x,replay?.z??car.z);
-      covered=q.i>=0 && q.d<ROAD_HALF+1 ? smooth((GALLERY_HALF+2-idxDist(q.t,galleryMid))/5) : 0;
-    }else covered=0;
+    const q=roadQuery(replay?.x??car.x,replay?.z??car.z);
+    covered=q.i>=0 && q.d<ROAD_HALF+1 ? smooth((GALLERY_HALF+2-idxDist(q.t,galleryMid))/5) : 0;
     if(!replay && key!==current){current=key;phase=0;}
     if(!photo && running)phase=(phase+dt)%period;
     if(!photo && !quiet) clock.value+=dt;
@@ -5770,7 +5966,7 @@ const climate=(()=>{
     if(cloud>0 || resetLight){
       resetLight=cloud>0;
       const T=TIMES[timeIdx],night=T.key==='night';
-      const near=240,far=2600,beamPower=T.head;
+      const near=240,far=2600;
       const fog=scene.fog, over=overcast.set(night ? '#485c78' : '#b0c0cb');
       darkCloud.set(night?'#1e2c43':'#747e8d');
       fog.near=lerp(near,12,cloud);
@@ -5781,7 +5977,6 @@ const climate=(()=>{
       hemi.color.set(T.hs).lerp(over,cloud*.81);
       hemi.groundColor.set(T.hg).lerp(darkCloud,cloud*.67);
       hemi.intensity=T.hI*(1+cloud*(night ? 0.15:.56));
-      headSpot.intensity=Math.max(beamPower,cloud*42);
       roadTint.value.copy(fog.color).multiplyScalar(night ? 0.22:.48);
       waterMat.uniforms.uWeatherFar.value=fog.far;
       skyTop.value.set(['#6387cb','#2869bb','#5763a8','#121935'][timeIdx]).lerp(darkCloud,cloud);
@@ -5795,6 +5990,8 @@ const climate=(()=>{
     rain.visible=!quiet && spray.value>.015;
     glass.visible=rain.visible && !photo && inCabin;
     fallCenter.value.copy(camera.position);
+    roadLamps.update(dt,player,'gt',TIMES[timeIdx].head>0,cloud,covered,
+      replay?.brake??car.braking,(replay?.v??car.fwd)<-.18,replay?.steer??car.steer,replay);
   }
   return {options,step,liquid,clock,roadTint,
     get mode(){return choice;},get phase(){return phase;},
@@ -5881,7 +6078,7 @@ const club=(()=>{
     try{
       const get=k=>JSON.parse(localStorage.getItem('park.'+k));
       if(get('journal')?.visits>0)return true;
-      return get('priorWins')??['stars2','daily','harbor','tour','district'].some(k=>
+      return get('priorWins')??['stars2','daily','harbor','tour','district','academy','trailer'].some(k=>
         Object.values(get(k)||{}).some(r=>Number(r?.stars??r)>0));
     }catch{return false;}
   };
@@ -5934,8 +6131,8 @@ const club=(()=>{
         fitView();
       }
     },
-    reserved:['KeyN','KeyL','KeyB','KeyT','KeyR','KeyP','KeyM','KeyJ','KeyO','KeyK'],
-    model:()=> 'TW-9 Formosa GT',
+    reserved:[...roadLamps.reserved,'KeyN','KeyL','KeyB','KeyT','KeyR','KeyP','KeyM','KeyJ','KeyO','KeyK'],
+    model:()=>chassis.title, fleet,
     place:()=>REGIONS[regionAt(car.x,car.z)].zh+'   /   '+TIMES[timeIdx].label,
     size:()=>7.05,eye:()=>.76,yaw:()=>car.heading,
     exam:()=>false,
@@ -5965,7 +6162,7 @@ const club=(()=>{
 if (location.hash === '#dev') {
   renderer.info.autoReset=false;
   window.dev = {
-  club,atelier,climate,ride,atlas,
+  club,atelier,climate,ride,roadLamps,atlas,fleet,
   paceGhost,
     car, M, landmarks: { taroko: tarokoIdx, gallery: galleryMid, temple: templeIdx, city: cityIdxs[Math.floor(cityIdxs.length * 0.5)], trap: trapIdx, drift: driftA },
     snap(i, dir = 1) { placeCarAt(i,dir); snapCam(); },
@@ -5977,11 +6174,13 @@ if (location.hash === '#dev') {
   };
 }
 state = 'title';
-function linkedFare(){
+function linkedRoute(){
+  const stage=['#rally-coast','#rally-gorge','#rally-ridge'].indexOf(location.hash);
+  if(state==='title' && (stage>=0 || location.hash==='#rally'))return trip.open(false,'rally',Math.max(0,stage));
   const i=['#taxi-city','#taxi-coast','#taxi-gorge'].indexOf(location.hash);
   if(state==='title' && (i>=0 || location.hash==='#taxi'))trip.open(false,true,Math.max(0,i));
 }
-linkedFare();addEventListener('hashchange',linkedFare);
+linkedRoute();addEventListener('hashchange',linkedRoute);
 $('loading').classList.add('hide');
 frame();
 </script>

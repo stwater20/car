@@ -523,6 +523,16 @@ kbd { font: 700 .9em/1.25 system-ui, sans-serif; padding: 2px 6px; background: #
 .solo-routes a:is(:hover,:focus-visible) { background:#1b2540 }
 .solo-routes .icon { color:var(--accent) }
 .solo-routes p { margin-top:3px; font-size:15px; color:#d1d9e6; line-height:1.6 }
+.features { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); margin-top:23px }
+.features a { --accent:var(--go); display:grid; grid-template-columns:1fr auto; align-items:center; background:#121a2e; position:relative; overflow:hidden }
+.features a+a { --accent:#ffac68 }
+.features img { grid-column:1/-1; width:100%; aspect-ratio:2.65; object-fit:cover; object-position:50% 58%; transition:filter .2s }
+.features a:is(:hover,:focus-visible) img { filter:brightness(1.16) }
+.features div { padding:14px 5%; border-left:4px solid var(--accent) }
+.features h3 { font-size:clamp(21px,1.74vw,30px); font-weight:900; transform:skewX(-7deg) }
+.features p { color:#d1d9e6; margin-top:3px; font-size:clamp(13px,1.1vw,16px) }
+.features .icon { color:var(--accent); margin-right:1.2em }
+@media(max-width:740px){ .features { grid-template-columns:1fr } .features img { aspect-ratio:2.2 } .features div { padding-block:10px } }
 @media(max-width:860px) {
   .duty-banner { grid-template-columns:1fr; gap:12px; padding:15px 5% 18px }
   .duty-links { grid-template-columns:1fr 1fr }

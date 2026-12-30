@@ -1,6 +1,7 @@
 // Complete a parking stop and a road trip using the same input helpers as
 // the main regression suites. Observe state and check the actual GL output.
 const assert = require('node:assert/strict');
+const path = require('node:path');
 const { chromium } = require('playwright-core');
 const parking = require('./test_parking.cjs');
 const drive = require('./test_drive.cjs');
@@ -33,6 +34,39 @@ async function review(p, driving) {
   assert.equal(await dialog.getAttribute('data-camera'), 'follow');
   assert(!await p.locator('#paceMap').isVisible());
   const start = await view();
+  await click('#paceInspect');
+  assert.equal(await dialog.getAttribute('data-camera'),'chart');
+  assert.match(await p.locator('#traceSummary').textContent(), /行進煞車/);
+  const plot=await p.locator('#tracePlot').boundingBox();
+  await p.mouse.click(plot.x+plot.width*.5,plot.y+plot.height*.6);
+  const mid=Number(await seek.inputValue()),total=Number(await seek.getAttribute('max'));
+  assert(Math.abs(mid-total/2)<.2);
+  await p.locator('#traceMarks button').first().click();
+  const fastest=Number(await seek.inputValue());
+  assert(fastest>0 && fastest<=total);
+  assert.match(await p.locator('#traceTip').textContent(),/最高/);
+  const shot=async size=>{
+    if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,(driving?'road-':'park-')+size+'.png')});
+  };
+  await shot('chart');
+  const original=p.viewportSize();
+  for(const [width,height] of [[320,568],[667,375],[390,844]]){
+    await p.setViewportSize({width,height});await drive.frames(p,3);
+    await shot('chart-'+width);
+    assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'chart horizontal overflow '+width);
+  }
+  await p.setViewportSize(original);
+  await p.locator('#paceRate').selectOption('8');
+  await click('#paceLoop');await camera('side');
+  await p.waitForTimeout(930);
+  const value=Number(await seek.inputValue());
+  const from=Math.max(0,Math.min(fastest-2,total-4));
+  assert(value>=from-.02&&value<=from+4.02);
+  assert.equal(await p.locator('#paceLoop').getAttribute('aria-pressed'),'true');
+  await click('#paceLoop');await camera('follow');
+  await seek.press('Home');
+  assert.equal(await p.locator('#paceLoop').getAttribute('aria-pressed'),'false');
+  console.log(driving?'Road':'Parking','trace scrubbing, marker and 4 second loop passed');
   await seek.press('End');
   const end = await view();
   assert.notDeepEqual(end, start, 'Scrubbing moves the camera and car');

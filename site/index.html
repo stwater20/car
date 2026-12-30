@@ -293,6 +293,18 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
   </div>
   <section id="modes" class="wrap block">
     <h2>遊戲模式 <small>GAME MODES</small></h2>
+    <div class="features">
+      <a href="play/#trailer">
+        <img loading="lazy" src="assets/stages/trailer.webp" alt="休旅車在湖畔拖著兩艘獨木舟" width="1102" height="604">
+        <div><h3>拖車挑戰</h3><p>倒艇入塢、載果過彎、運送燈會物資</p></div>
+        <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg>
+      </a>
+      <a href="drive/#rally">
+        <img loading="lazy" src="assets/stages/rally.webp" alt="TW-7R 競技跑車駛離七星潭起跑格" width="1102" height="604">
+        <div><h3>山海拉力</h3><p>從海岸到髮夾彎，挑戰三段計時賽</p></div>
+        <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
     <div class="duty-banner">
       <div><h3>巷弄勤務</h3><p>從清晨到散場，開三台車跑七個停靠點。</p></div>
       <div class="duty-pics">
@@ -445,7 +457,8 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
         <dt>煞車</dt><dd><kbd>空白鍵</kbd></dd>
         <dt>慢行</dt><dd>按住 <kbd>Shift</kbd>，標準時速 2 公里，精細時速 1 公里</dd>
         <dt>小地圖</dt><dd><kbd>N</kbd> 在停車時切換近距環景，在花蓮開啟導航</dd>
-        <dt>花蓮駕駛</dt><dd><kbd>J</kbd> 選旅程或載客，<kbd>L</kbd> 切換限速，<kbd>G</kbd> 丟東西</dd>
+        <dt>花蓮駕駛</dt><dd><kbd>J</kbd> 選旅程、載客或拉力，<kbd>L</kbd> 切換限速，<kbd>G</kbd> 丟東西</dd>
+        <dt>車燈</dt><dd><kbd>I</kbd> 循環切換自動、近光、遠光，<kbd>V</kbd> 開關雙黃燈</dd>
         <dt>鳴笛／丟東西</dt><dd><kbd>F</kbd> ／ <kbd>T</kbd>，場考時停用</dd>
         <dt>聲音開關</dt><dd><kbd>M</kbd></dd>
         <dt>切換視角／環顧</dt><dd><kbd>C</kbd> ／滑鼠拖曳</dd>
@@ -467,6 +480,7 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
         <dt>煞車</dt><dd>按住煞車踏板</dd>
         <dt>視角、提示、重來</dt><dd>點選畫面上的對應按鈕</dd>
         <dt>低速微調</dt><dd>點「慢行」開啟或關閉</dd>
+        <dt>車燈</dt><dd>點車燈圖示調整照明，點三角形開關雙黃燈</dd>
         <dt>鳴笛／丟東西</dt><dd>點同名按鈕，場考時停用</dd>
         <dt>場考動作</dt><dd>用上方按鈕繫安全帶、轉頭和打方向燈</dd>
         <dt>左手踩踏板</dt><dd>在暫停選單的「天候與設定」開啟</dd>
@@ -479,11 +493,13 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
         <dt>左右轉向</dt><dd>左搖桿</dd>
         <dt>煞車</dt><dd><kbd>A</kbd></dd>
         <dt>慢行</dt><dd>按住 <kbd>LB</kbd></dd>
+        <dt>車燈</dt><dd>按下左搖桿切換照明，按下右搖桿開關雙黃燈</dd>
+        <dt>行車回放</dt><dd><kbd>X</kbd> 看分析，<kbd>Y</kbd> 切視角，<kbd>Select</kbd> 循環播放片段</dd>
         <dt>鳴笛／丟東西</dt><dd><kbd>X</kbd> ／ <kbd>Y</kbd>，場考時停用</dd>
       </dl>
       <p>其他動作請搭配鍵盤或畫面上的按鈕。</p>
     </div>
-    <p class="note">兩款遊戲皆為單人模式。完賽後可從追車、路邊或環繞視角回放本趟路線。車手中心可看成就與個人紀錄，幽靈車只會重現自己在這個瀏覽器留下的最佳路線。亂丟垃圾每張罰單加計 5 秒，倒帶也不會撤單。</p>
+    <p class="note">兩款遊戲皆為單人模式。完賽後可在回放中點「分析」，選煞車點或最大轉角，再切換 3D 視角循環看前後四秒。車手中心可看成就與個人紀錄，幽靈車只會重現自己在這個瀏覽器留下的最佳路線。亂丟垃圾每張罰單加計 5 秒，倒帶也不會撤單。</p>
   </section>
   <dialog aria-labelledby="controls-title"></dialog>
   <section id="faq" class="wrap block">

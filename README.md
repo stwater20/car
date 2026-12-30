@@ -4,6 +4,7 @@
 
 瀏覽器就能玩的 3D 停車遊戲。12 個一般關卡結合倒車入庫、路邊停車、S 形前進與倒退、加油站、三點迴轉、夜市街道、山崖觀景台、B3 地下停車場與透天車庫。另有巷弄勤務、每日派車、環島集章、雨港夜班與駕照場考。
 
+- **[拖車挑戰](https://car.sectools.tw/play/#trailer)** 開休旅車挑戰湖畔倒艇、果園轉運和燈會補給。小地圖會預測車頭和拖斗的路徑。把拖斗停進綠框一秒，牽引折角達 62° 會失敗。三關共 9 星，進度存在 `park.trailer`，累計 6 星解鎖珊瑚橙
 - **[精準駕訓](https://car.sectools.tw/play/#academy)** 在屏東跑道三段煞停、南投茶園折返和基隆夜港倒庫。三關共八個量測點，結算顯示停車偏移與角度誤差。9 顆星獨立存在 `park.academy`，累計 6 星解鎖極光靛
 - **[巷弄勤務](https://car.sectools.tw/play/#dispatch)** 提供專用車。開胖卡在社區門前停穩鳴笛，開小車取冰等魚販過街，再開小黃到戲院接客、倒進旅店送客、回到排班站。各趟可單獨挑戰，9 顆星獨立存在 `park.district`，累計 6 星解鎖金桔橘
 - **[每日派車](https://car.sectools.tw/play/#daily)** 每天依台灣時間輪換一般關卡、指定車輛和額外目標。符合目標、沒有罰單且不用提示或倒帶就獲得當日獎章。每個日期只能取得一枚，累計 3 枚解鎖葡萄紅。成績存在 `park.daily`，不改變車庫選車或一般關卡進度
@@ -24,13 +25,15 @@
 
 ## 單人車手中心
 
-[停好停滿](https://car.sectools.tw/play/) 和 [花蓮自由駕駛](https://car.sectools.tw/drive/) 從標題的「改裝・成就・設定」或暫停選單進入。兩款都是單人遊戲。幽靈車是自己的最佳路線，不參與碰撞，成績和車牌只存在目前的瀏覽器。
+[停好停滿](https://car.sectools.tw/play/) 和 [花蓮自由駕駛](https://car.sectools.tw/drive/) 可從標題的「改裝・成就・設定」、「換車・改裝・設定」或暫停選單進入。兩款都是單人遊戲。幽靈車是自己的最佳路線，不參與碰撞，成績和車牌只存在目前的瀏覽器。
 
+- 按 `I` 或手把 L3 切換自動、近光、遠光，按 `V` 或 R3 開關雙黃燈。也可以直接點燈號。自動模式在夜間、隧道等環境開近光。場考維持原操作。
 - 按 `O` 選擇依場景、晴朗、陣雨、薄霧或晴雨交替。濕路的抓地力較低，煞車要提早。駕駛座可以看到雨刷。室內和場考維持原有條件。
 - 改裝能分車款保存彩繪、輪圈、車牌底色和英數車號。每款遊戲有 12 枚永久勳章，集滿 2、4、6 枚依序解鎖櫻花粉車牌、古銅色輪圈、拉力賽事塗裝。每週三個挑戰在台灣時間週一重計。
 - 按 `K` 暫停取景，拖曳旋轉，滾輪或雙指縮放。可改角度、色調、構圖格線與照片標註，下載無操作介面的 PNG。場考不開放拍照、改裝和幽靈車。
 - 停車正式挑戰不使用提示、倒帶且沒有罰單，或花蓮旅程零罰時完賽，就能留下最快的 3D 幽靈車。設定可隱藏或清除本機車影。
 - 在結算開啟「行車回放」，按 `C` 或手把 Y 切換地圖、3D 追車、路邊與環繞。可拖動時間軸、改倍速、暫停，環繞視角可拖曳旋轉、雙擊復位。回放依本趟軌跡重建，保留到下一趟開始。水花、丟物等瞬間效果不逐幀錄製。
+- 回放中開啟「分析」可拖曳速度、油門、煞車和轉向曲線，點選最高速或煞車點直接跳到該時刻，拖車另有最大折角。開啟「循環」會反覆播放選取處附近的四秒，可在播放中切換鏡頭。手把 X 開關分析，Select 開關循環。
 - 按 `O` 可選標準、精細（停車）或舒適（花蓮）、靈敏。手機按住油門往上滑可減輕力道，往下滑恢復。設定可關閉「滑動微調油門」。場考保留原操作。
 - 「紀錄」按挑戰列出最近 80 趟完賽裡最快的五筆，時間含罰時。兩款分別使用 `park.` 和 `formosa.` 前綴，沿用舊星等與最佳成績，新增的里程與行車紀錄從本版起累計。清除瀏覽器網站資料也會清除進度。
 - 可調整畫質、幀率顯示、總音量、引擎音量、鍵盤配置、轉向反應、手把死區、左右手踏板、對比與減少晃動。車手中心支援手把方向鍵、A 確定、B 返回與 Start 關閉。
@@ -56,8 +59,11 @@
 
 ## [花蓮自由駕駛 Formosa Drive](https://car.sectools.tw/drive/)
 
-開 TW-9 GT 自由兜風，或按「挑選旅程」挑戰七星潭追風、斷崖集章、花蓮夜市外送、山線穿針、太魯閣擺尾與 24 站花東環線。藍色拱門要依序通過，金色停靠區須靠右停穩一秒。成績、星等和最佳分段存於此瀏覽器的 `formosa.trips`。每日依台灣時間輪換一條路線，當日首次完成加 2,000 分。
+從「換車・改裝・設定」選擇 TW-9 GT、回穩較快的 TW-6 Coast 旅行車或反應直接的 TW-7R Sprint 競技跑車。每款車分開保存改裝與最佳路線車影，旅程星等共用。回到標題就能換車。
 
+自由兜風，或按「挑選旅程」挑戰七星潭追風、斷崖集章、花蓮夜市外送、山線穿針、太魯閣擺尾與 24 站花東環線。藍色拱門要依序通過，金色停靠區須靠右停穩一秒。成績、星等和最佳分段存於此瀏覽器的 `formosa.trips`。每日依台灣時間輪換一條路線，當日首次完成加 2,000 分。
+
+- **[山海拉力](https://car.sectools.tw/drive/#rally)** 在封閉路段挑戰七星潭變線、峽谷連彎和山脊髮夾。參考路書的彎向與建議時速，依序穿過橘門。漏門每次加 3 秒，三星需在時限內全數通過。成績存於 `formosa.rally`，累計 3、6、9 星分別獲得銅、銀、金盃和一次性風格分獎勵。
 - **[載客勤務](https://car.sectools.tw/drive/#taxi)** 有市區通勤、七星潭取景和峽谷專車。靠右停妥接送乘客，在海景台停滿三秒供拍照，山路注意急轉與急煞。服務分、收入與趟次存於 `formosa.fares`。
 - **環線導航** 在自由駕駛點小地圖，選擇五處景點之一或點選公路自訂目的地。沿金線前進，抵達金色標記後停穩就能取得景點章，存在 `formosa.stamps`。自訂地點不發章，進行旅程或載客時只能查看原路線。
 - **限速** 點時速表循環切換關閉、40、60、80 km/h。限速開啟時不能噴射，進彎、遇紅燈或靠站仍要自行煞車。
@@ -104,6 +110,10 @@ NODE_PATH="$testdir/node_modules" node tools/test_academy.cjs --built
 NODE_PATH="$testdir/node_modules" node tools/test_coast.cjs --built
 NODE_PATH="$testdir/node_modules" node tools/test_replay.cjs --built
 NODE_PATH="$testdir/node_modules" node tools/test_dynamics.cjs --built
+NODE_PATH="$testdir/node_modules" node tools/test_trailer.cjs --built
+NODE_PATH="$testdir/node_modules" node tools/test_rally.cjs --built
+NODE_PATH="$testdir/node_modules" node tools/test_fleet.cjs --built --trips
+NODE_PATH="$testdir/node_modules" node tools/test_lights.cjs --built
 ```
 
 `test_drive.cjs` 以隔離的 Chrome 測試自由駕駛的鍵盤、模擬手把、多點觸控、碰撞、鳴笛、罰單與暫停。加上 `--built` 會讀取已建置的 `_site/drive/`，加上 `--trips` 會透過手把輸入依序開完六條旅程，約需八分鐘。
@@ -112,13 +122,15 @@ NODE_PATH="$testdir/node_modules" node tools/test_dynamics.cjs --built
 
 `test_academy.cjs` 和 `test_coast.cjs` 用模擬手把分別開完三座駕訓場與三趟載客勤務。`test_replay.cjs` 檢查 3D 回放、鏡頭、時間軸與場景復原。`test_dynamics.cjs` 測試調校、濕地、環景、導航集章、限速和左右手踏板。
 
+`test_trailer.cjs` 和 `test_rally.cjs` 檢查六個單人關卡的完賽、失誤、重試和存檔。`test_fleet.cjs --trips` 驗證換車、操控和各車的最佳車影。`test_lights.cjs` 檢查車燈、雨夜畫面、場考和手機配置。
+
 ## English
 
 **停好停滿 Park Formosa** — a hard, original parking game in the browser. Twelve levels mixing the Taiwanese driving-test items (reverse bay, parallel parking, S-curve forward and in reverse) with a gas station, a three-point turn, a night-market street, a cliffside lookout, a B3 garage and a townhouse garage. Seven cars include a surf wagon, a city taxi and a food van, unlocked on the four-stop island tour. Other features include a route hint planned by hybrid A* on the game's own kinematics; a 3-second rewind after a crash. Touching a line or anything solid fails the level. Rear camera with guide lines, parking sensors, real wheel angles.
 
-- `index.html` — the parking game, plus a Taiwanese small-car driving-test simulation (小型車場考: start-off checks, crosswalk, signalised right turn, railway crossing, hill start, parallel parking, reverse bay, S-curve) scored with the Highway Bureau deduction sheet incl. the 2026-03-31 rules (Three.js from CDN, procedural car models and audio)
+- `index.html` — the parking game with three articulated trailer challenges, plus a Taiwanese small-car driving-test simulation (小型車場考: start-off checks, crosswalk, signalised right turn, railway crossing, hill start, parallel parking, reverse bay, S-curve) scored with the Highway Bureau deduction sheet incl. the 2026-03-31 rules (Three.js from CDN, procedural car models and audio)
 - `site/assets/driver-club.js` and `driver-club.css` handle customization, photo mode, achievements and preferences for both single-player games. Saved runs and ghosts stay in the browser.
-- `drive.html` — Formosa Drive, with an open Hualien road loop, cockpit view, two-way traffic, pedestrian crossings, six road trips and daily bonuses
+- `drive.html` — Formosa Drive, with an open Hualien road loop, cockpit view, two-way traffic, pedestrian crossings, three selectable cars, three rally stages, six road trips and daily bonuses
 - `site/` — the searchable intro page plus guide articles in `site/guide/` (generated by `tools/build_guides.py`, which also writes `sitemap.xml`); GitHub Pages serves it at `/`, the game at `/play/`, open world at `/drive/`
 
 Use `W`/`S` to drive and reverse, `A`/`D` to steer, `Space` to brake and `Shift` to creep at 2 km/h. Press `C` for the camera, `H` for a route hint, `R` to retry or `Esc` to pause. Drag to look around. On phones, tap 慢行 to toggle creep and 回正 to centre the wheel.

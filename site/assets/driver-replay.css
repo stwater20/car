@@ -54,3 +54,43 @@ body.viewingRun #paceReview #paceAction{display:block}
  #paceReview .paceCameras button{font-size:13px;padding:6px 3px}
  body.viewingRun #paceReview .paceTelemetry{font-size:17px}
 }
+
+#paceReview .paceTop nav{display:flex;flex:none;gap:6px}
+#paceReview .paceTop>div{min-width:0}
+#paceReview .paceTop h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#paceReview .paceTop [aria-pressed=true]{background:#80f6de;color:#081b27}
+#paceReview[data-camera=chart] :is(#paceMap,.paceLegend){display:none}
+#paceReview #paceChart{color:#d2e5f2;font:600 14px/1.5 var(--f-zh);font-variant-numeric:tabular-nums}
+#tracePlot{position:relative;cursor:crosshair;overflow:hidden;background:#0a1221;border-radius:6px;border:1px solid #bce5fa2b;touch-action:none}
+#traceLines{display:block;width:100%;height:clamp(115px,28dvh,232px)}
+#traceCursor,#traceWindow{position:absolute;top:0;bottom:0;pointer-events:none}
+#traceCursor{width:2px;background:white;box-shadow:0 0 5px #71dbff;transform:translateX(-1px)}
+#traceWindow{background:#86cde229;outline:1px solid #7ef9f9}
+#paceChart .traceKey,#traceMarks{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#paceChart .traceKey{padding:8px 3px}
+#traceSpeed{color:#65e8ff}
+#traceGas{color:#68ecac}
+#traceBrake{color:#ff809e}
+#traceTurn{color:#ffcd56}
+#traceSummary{margin:8px 0;color:#cfddf2}
+#paceReview #traceMarks button{flex:1;min-height:38px;font-size:14px;padding:5px}
+#traceTip{margin:8px 0 0;font-weight:500;color:#b7c7dc;min-height:3em}
+@media(max-width:590px){
+ #paceReview .paceTop nav{gap:4px}
+ #paceReview .paceTop nav button{font-size:13px;min-height:36px;padding:6px 9px}
+ #paceReview .paceTop b{display:none}
+ #paceReview .paceTop h2{font-size:15px}
+ #paceChart .traceKey,#traceMarks{gap:4px}
+ #paceReview #paceChart{font-size:12px}
+ #paceReview #traceMarks button{font-size:12px;line-height:1.5;white-space:normal;padding:4px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #paceReview #paceChart{font-size:12px}
+ #paceChart .traceKey{padding:3px 0}
+ #traceLines{height:clamp(68px,calc(100dvh - 272px),162px)}
+ #paceReview #traceMarks button{min-height:30px;padding:3px}
+ #traceSummary{margin:3px 0}
+ #traceTip{display:none}
+ #paceReview .paceTop nav button{min-height:32px;padding:4px 9px}
+ #paceReview[data-camera=chart] .paceTelemetry{line-height:1.2}
+}

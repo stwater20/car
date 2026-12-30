@@ -6,7 +6,7 @@
 #club::backdrop{background:transparent}
 #club *{box-sizing:border-box;letter-spacing:normal}
 body.clubOpen{touch-action:auto}
-body.clubOpen>:not(#gl):not(#club){visibility:hidden!important}
+body.clubOpen>:not(#gl):not(#club){visibility:hidden!important;transition:none!important}
 #clubOrbit{position:absolute;inset:0;cursor:grab;touch-action:none}
 #clubOrbit:active{cursor:grabbing}
 .tb.act[data-pressure]{position:relative}
@@ -127,3 +127,11 @@ body.clubCalm :is(.hud,.touch,.screen,.title,.hud *,.touch *,.screen *){animatio
  #club #clubTools button{font-size:13px;padding:6px 12px;min-height:36px}
  #club .clubMetrics b{font-size:17px}
 }
+#club .clubCars .clubChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#club .clubCars .clubChoices button{padding:7px 3px;font-size:13px}
+#club .clubCars strong{display:block;font:italic 800 24px/1.13 var(--f-display);color:var(--accent);margin-top:14px}
+#club .clubCars label{display:flex;align-items:center;gap:12px;color:#d8e3ef;font-size:13px;margin:3px 0}
+#club .clubCars meter{flex:1;height:12px;appearance:none;border:none;border-radius:4px;background:#33435a}
+#club .clubCars meter::-webkit-meter-bar{border:0;background:#33435a}
+#club .clubCars meter::-webkit-meter-optimum-value{background:var(--accent)}
+#club .clubCars meter::-moz-meter-bar{background:var(--accent)}

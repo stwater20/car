@@ -1,0 +1,43 @@
+/* Buttons live in the existing driving controls. Keep them out of exams. */
+#roadActions .auxLamp{color:#dfe8f5;white-space:nowrap}
+#roadActions .auxLamp svg{stroke:currentColor;display:block;width:20px;height:20px}
+#roadActions #beamMode[data-on="true"]{color:#89ffca;border-color:#56efaf99}
+#roadActions #beamMode[data-beam="high"]{background:#123f91ef;color:#fff;border-color:#79c9ff}
+#roadActions #hazards svg{stroke:#ff8f72}
+#roadActions #hazards[aria-pressed="true"]{color:#fff1c4;background:#ac3413ef;border-color:#ffcb69}
+#roadActions #hazards[aria-pressed="true"] svg{stroke:#ffe897}
+#roadActions .auxLamp:focus-visible{outline:2px solid white;outline-offset:1px}
+body.is-touch #roadActions .auxLamp{position:relative;min-width:40px;padding-inline:6px}
+body.is-touch #roadActions .auxLamp span{display:none}
+body.is-touch #beamMode[data-beam="auto"]::after{content:'A';position:absolute;right:3px;bottom:3px;font:800 10px/1 sans-serif}
+@media(orientation:portrait) and (max-width:520px){
+  body.is-touch #roadActions.parkLamps{gap:4px;left:10px}
+  body.is-touch.clubLeft #roadActions.parkLamps{right:10px;left:auto}
+  body.is-touch #roadActions.parkLamps button{font-size:14px;padding-inline:5px}
+  body.is-touch #roadActions.parkLamps :is(#horn,#toss) svg{display:none}
+}
+@media(max-width:380px) and (orientation:portrait){
+  body.is-touch #roadActions.parkLamps{gap:2px;left:6px}
+  body.is-touch.clubLeft #roadActions.parkLamps{right:6px;left:auto}
+  body.is-touch #roadActions.parkLamps button{padding-inline:2px;min-width:34px}
+  body.is-touch #roadActions.roadLamps{gap:3px}
+  body.is-touch #roadActions.roadLamps button{padding-inline:3px;min-width:36px;white-space:nowrap;font-size:13px}
+}
+@media(max-width:349px) and (orientation:portrait){
+  body.is-touch #hud #roadActions.roadLamps{left:calc(max(16px,env(safe-area-inset-left)) + 48px)}
+  body.is-touch #roadActions.roadLamps button{padding-inline:2px}
+}
+@media(orientation:landscape) and (max-height:590px),(orientation:landscape) and (max-aspect-ratio:17/10),(orientation:landscape) and (max-width:720px){
+  body.is-touch #hud:not(.exam) #roadActions.parkLamps{display:grid;grid-template-columns:auto auto;gap:5px}
+  body.is-touch #roadActions.parkLamps button{min-width:44px;font-size:14px;padding-inline:5px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  body.is-touch #roadActions.parkLamps .auxLamp{min-height:40px}
+}
+@media(max-width:1170px){
+  body:not(.is-touch) #roadActions.parkLamps .auxLamp span{display:none}
+}
+@media(max-width:780px){
+  body:not(.is-touch) #roadActions .auxLamp span{display:none}
+  body:not(.is-touch) #roadActions.parkLamps :is(#horn,#toss) svg{display:none}
+}

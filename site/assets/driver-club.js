@@ -249,8 +249,26 @@ window.createDriverClub = function createDriverClub(game) {
     render();content.scrollTop=y;
   }
   function stylePanel(){
-    const name=block(game.model());
-    text(name,'拖曳預覽轉動車身。外觀依車款自動保存。');
+    if(game.fleet?.enabled){
+      const fleet=game.fleet;
+      const group=choices('選擇座駕',fleet.list.map(c=>[c.id,c.label]),fleet.selected.id,id=>{
+        fleet.select(id);
+        rerender();
+        content.querySelector('[data-option="'+id+'"]')?.focus({preventScroll:true});
+      });
+      group.classList.add('clubCars');
+      text(group,game.model(),'strong');
+      text(group,fleet.selected.note);
+      const stats=text(group,'','div');
+      for(const [label,key] of [['加速','power'],['煞車','brake'],['轉向','rack']]){
+        const row=text(stats,'','label');text(row,label,'span');
+        const m=document.createElement('meter');m.min=.5;m.max=1.2;m.value=fleet.selected[key];row.append(m);
+      }
+      text(group,'拖曳看車。車色、改裝與最佳殘影分車款保存。');
+    }else{
+      const name=block(game.model());
+      text(name,drive?'回主畫面可換車。拖曳預覽轉動車身。':'拖曳預覽轉動車身。外觀依車款自動保存。');
+    }
     function sync(){if(atelier.modified){book.custom=true;achievements();save();}}
     for(const [id,label] of [['stripe','車身彩繪'],['wheel','輪圈表面'],['plate','車牌底色']]){
       choices(label,atelier.options[id],atelier.current[id],value=>{

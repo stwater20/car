@@ -243,14 +243,14 @@ async function roadside(p){
 
 // Follow a target on the road with a look-ahead steering controller. Brake
 // for curvature, lead cars, crossings and stop boxes. No writes to dev.
-const play=async ({speed,seconds})=>{
+const play=async ({speed,seconds,lane})=>{
  const {car:c,M,SEG,road,at,trip,traffic,trafficCtl}=dev;
  let start=performance.now(),dist=0,prev=at().t,log=[],last=0,offRoad=0,err=0,peak=0,impact=dev.motion.impacts;
  let zone=0;
  return new Promise(resolve=>{
   function tick(){
    let q=at(),i=q.i,t=(performance.now()-start)/1000, v=c.speed;
-   let ahead=Math.round(Math.max(5,v*.45)/SEG), f=road(i+ahead),side=trip.active && trip.lane ? trip.lane : 2.24;
+   let ahead=Math.round(Math.max(5,v*.45)/SEG), f=road(i+ahead),side=lane??(trip.active && trip.lane ? trip.lane : 2.24);
    let dx=f.x+f.nx*side-c.x, dz=f.z+f.nz*side-c.z;
    let diff=Math.atan2(Math.sin(c.heading-Math.atan2(dx,dz)),Math.cos(c.heading-Math.atan2(dx,dz)));
    const ay=Math.min(25,15+v*.17);
@@ -263,11 +263,11 @@ const play=async ({speed,seconds})=>{
     let radius=6*SEG/Math.max(.001,Math.hypot(a.tx-b.tx,a.tz-b.tz));
     goal=Math.min(goal, Math.sqrt(radius*12+Math.max(0,j*SEG-v*.4)*26));
    }
-   for(const a of traffic){
+   if(!trip.rally)for(const a of traffic){
      const d=(a.s-q.t+M)%M*SEG;
      if(d<72 && a.dir===1 && a.kind==='car')goal=Math.min(goal, Math.max(0,a.speed+(d-10)*.85));
    }
-   for(const a of trafficCtl.crossings){
+   if(!trip.rally)for(const a of trafficCtl.crossings){
     const d=(a.i-q.t+M)%M*SEG;
     if(a.phase!=='green'&& d<60 && d>3)goal=Math.min(goal,Math.max(0,(d-12)*.92));
    }
@@ -314,7 +314,11 @@ async function tours(p){
       await p.locator('#paceRate').selectOption('2');
       await p.locator('#paceSeek').press('End');
       assert.equal(await p.locator('#pacePlay').textContent(),'播放');
-      assert.equal(Number(await p.locator('#paceSeek').getAttribute('max')),saved.time);
+      // The range element advances in centiseconds. The stored split and ghost
+      // keep full physics precision, checked above.
+      const end=Math.round(saved.time*100)/100;
+      assert.equal(Number(await p.locator('#paceSeek').getAttribute('max')),end);
+      assert.equal(Number(await p.locator('#paceSeek').inputValue()),end);
       await p.locator('#paceClose').click();
     }
     log(ids[i],{time:saved.time,stars:saved.stars,metres:r.dist,offRoad:r.offRoad,impacts:r.impact});

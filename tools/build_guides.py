@@ -456,7 +456,8 @@ urls = ['', 'play/', 'drive/', 'harbor/', *extra_images, 'guide/'] + [f'guide/{s
 images = {
     **extra_images,
     '': ['tour.webp', 'harbor.webp', 'tw9.webp', 'kei.webp',
-         'stages/duty-bakery.webp', 'stages/duty-fish.webp', 'stages/duty-cinema.webp'],
+         'stages/duty-bakery.webp', 'stages/duty-fish.webp', 'stages/duty-cinema.webp',
+         'stages/trailer.webp', 'stages/rally.webp'],
     'harbor/': ['harbor.webp', 'stages/port-pier.webp', 'stages/port-crossing.webp', 'stages/port-berth.webp'],
     'guide/parking-missions/': [f'stages/{key}.webp' for key in contracts],
 }

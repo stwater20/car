@@ -98,6 +98,19 @@ def check():
     assert 'drive/#taxi' in pages[ORIGIN].links
     assert all("'#" + slug + "'" in drive for slug in ['taxi', *fares])
     drive_actions = pages[ORIGIN + 'drive/'].ids | {'taxi', *fares}
+    trailer = game.split('const TRAILER=[', 1)[1].split('].map(', 1)[0]
+    jobs = re.findall(r"id:\s*'([a-z]+)',\s*name:", trailer)
+    assert len(jobs) == len(set(jobs)) == 3, jobs
+    actions.add('trailer')
+    actions.update('trailer-' + slug for slug in jobs)
+    rally = (SITE / 'assets/driver-rally.js').read_text()
+    stages = re.findall(r"id:\s*'(rally-[a-z]+)',\s*name:", rally)
+    assert len(stages) == len(set(stages)) == 3, stages
+    assert all("'#" + slug + "'" in drive for slug in ['rally', *stages])
+    drive_actions.update(['rally', *stages])
+    for path, mode in [('play', 'trailer'), ('drive', 'rally')]:
+        assert f'{path}/#{mode}' in pages[ORIGIN].links
+        assert f'assets/stages/{mode}.webp' in pages[ORIGIN].links
     for slug in duties:
         action = 'duty-' + slug
         actions.add(action)
