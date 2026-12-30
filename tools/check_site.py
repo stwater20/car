@@ -6,7 +6,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
-from build_site import ORIGIN, SITE
+from build_site import ORIGIN, SITE, versioned_asset
 
 
 class Page(HTMLParser):
@@ -66,6 +66,7 @@ def check():
     pages = {ORIGIN + path.relative_to(SITE).as_posix()[:-len('index.html')]: Page(path.read_text())
              for path in SITE.rglob('index.html')}
     assert set(pages) == set(urls), set(pages) ^ set(urls)
+    assert versioned_asset('home.css') in pages[ORIGIN].links
     image_count = 0
     for entry, url in zip(entries, urls):
         images = [image.text for image in entry.findall('{*}image/{*}loc')]

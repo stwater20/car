@@ -29,6 +29,11 @@ GAMES = {
 }
 
 
+def versioned_asset(asset):
+    revision = sha256((ROOT / 'site' / asset).read_bytes()).hexdigest()[:12]
+    return f'{asset}?v={revision}'
+
+
 def game_page(slug, game):
     url = ORIGIN + slug + '/'
     image = ORIGIN + 'assets/' + game['image'] + '.jpg'
@@ -50,9 +55,7 @@ def game_page(slug, game):
     # Source pages run from the project root. Give the deployed adapters a
     # content-based URL so returning drivers don't reuse an older interface.
     def driver_url(match):
-        asset = match.group(1)
-        revision = sha256((ROOT / 'site' / asset).read_bytes()).hexdigest()[:12]
-        return f'"../{asset}?v={revision}"'
+        return f'"../{versioned_asset(match.group(1))}"'
 
     source = re.sub(r'"site/(assets/driver-[a-z-]+\.(?:css|js))"', driver_url, source)
     head, body = source.split('</title>', 1)[1].split('</style>', 1)
@@ -102,6 +105,11 @@ def game_page(slug, game):
 
 if __name__ == '__main__':
     shutil.copytree(ROOT / 'site', SITE, dirs_exist_ok=True)
+    # Keep the mode cards and their layout in sync for returning players.
+    home = SITE / 'index.html'
+    html = home.read_text(encoding='utf8')
+    html = html.replace('href="home.css"', 'href="' + versioned_asset('home.css') + '"')
+    home.write_text(html, encoding='utf8')
     for slug, game in GAMES.items():
         folder = SITE / slug
         folder.mkdir(exist_ok=True)
