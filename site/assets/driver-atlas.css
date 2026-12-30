@@ -1,0 +1,59 @@
+/* Free-drive atlas. All positions in the bitmap follow the road samples. */
+#navBtn{position:absolute;inset:0;border:0;border-radius:50%;padding:0;background:transparent;cursor:pointer;pointer-events:auto;color:#fff;touch-action:manipulation}
+#navBtn span{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 13px/1.6 var(--f-zh);color:#dffcff;background:#112236de;border-radius:5px;padding:0 8px}
+#navBtn:is(:hover,:focus-visible){outline:3px solid var(--sky)}
+#routeHint{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translateX(-50%);background:#0a132beb;border-left:4px solid #ffd85c;padding:9px 16px;color:#ffe582;font:800 16px/1.5 var(--f-zh);white-space:nowrap;border-radius:4px}
+.is-touch #navBtn span{font-size:11px;padding:0 5px}
+.is-touch #navBtn kbd{display:none}
+.is-touch #routeHint{top:calc(env(safe-area-inset-top) + 65px);left:var(--left,16px);transform:none;padding:5px 10px;font-size:13px}
+body:not(.is-touch) #hud:has(#routeHint:not([hidden])) .chain{visibility:hidden}
+body:not(.is-touch) #hud:has(#roadNotice:not([hidden]),#citation:not([hidden])) #routeHint{top:calc(var(--top) + 63px)}
+#roadGuide{width:min(960px,94vw);max-width:none;max-height:92dvh;overflow:auto;padding:0;margin:auto;border:1px solid #455a76;color:#f5f9ff;background:#0d1424;box-shadow:0 26px 100px #0009;border-radius:15px;font-family:var(--f-zh);touch-action:pan-y}
+#roadGuide::backdrop{background:#040916ca}
+#roadGuide .guideGrid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(315px,1fr);align-items:center}
+#roadGuide .guideGrid>div{padding:24px;display:grid;gap:12px;box-sizing:border-box}
+#roadGuide h2{font-size:25px;margin:0}
+#roadGuide .guideHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#roadGuide .guideHead small{font:italic 800 13px var(--f-display);color:#72f2de;letter-spacing:2px}
+#roadGuide #guideCount{font-size:15px;font-weight:bold;color:#ffda60}
+#roadGuide p{margin:0;font-size:14px;line-height:1.6;color:#cfdaef}
+#roadGuide #guideInfo{color:#9bfff0}
+#roadGuide button{background:#192942;border:1px solid #465778;font:700 15px/1.35 var(--f-zh);min-height:40px;border-radius:7px;padding:10px;text-align:center;cursor:pointer;color:white}
+#roadGuide button:is(:hover,:focus-visible){border-color:#63e9ff}
+#roadGuide button:focus{outline:2px solid white;outline-offset:1px}
+#roadGuide button:disabled{cursor:default;opacity:.8}
+#roadGuide #guideSet{color:#171720;background:#ffdc68;border:0}
+#roadGuide #guideBack{font-size:14px;min-width:54px}
+#guidePlaces{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+#guidePlaces button[aria-pressed=true]{color:#0c1a25;background:#78f6e0;border-color:#83fff1}
+#guidePlaces button{font-size:14px;padding:7px 2px}
+#fullMap{width:100%;aspect-ratio:1;display:block;cursor:crosshair}
+@media(max-width:700px) and (orientation:portrait){
+ #roadGuide .guideGrid{display:flex;flex-direction:column}
+ #fullMap{width:min(100%,42dvh)}
+ #roadGuide .guideGrid>div{width:100%;padding:10px 14px;gap:7px}
+ #roadGuide button{padding-block:6px}
+ #roadGuide h2{font-size:20px}
+ #roadGuide .guideHead small{display:none}
+}
+@media(orientation:landscape) and (max-height:595px){
+ #roadGuide .guideGrid{grid-template-columns:43% 57%}
+ #roadGuide .guideGrid>div{padding:10px;gap:5px}
+ #roadGuide button{font-size:13px;min-height:34px;padding:5px}
+ #roadGuide .guideHead small{display:none}
+ #roadGuide h2{font-size:18px}
+ #roadGuide p{font-size:12px}
+}
+@media(max-width:400px){.is-touch #routeHint{max-width:62vw;white-space:normal;font-size:12px;padding:3px 7px}}
+@media(orientation:portrait) and (max-height:650px){
+ #fullMap{width:36dvh}
+ #roadGuide .guideGrid>div{gap:5px}
+ #roadGuide:has(#guideClear:not([hidden])) #fullMap{width:31dvh}
+}
+.hud.off :is(#navBtn,#limitBtn){pointer-events:none}
+/* Keep the map and speed dial tappable above the landscape steering zone. */
+body.is-touch .hud:not(.off){z-index:5}
+@media(orientation:landscape) and (max-height:540px) {
+ body.is-touch.clubLeft #hud .mini{left:auto;right:max(18px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 130px)}
+ body.is-touch.clubLeft #hud .speedo,body.is-touch.clubLeft #hud .boost{right:max(120px,calc(env(safe-area-inset-right) + 104px))}
+}

@@ -8,7 +8,7 @@ const { chromium } = require('playwright-core');
 const root = path.resolve(__dirname, '..');
 const source = path.join(root, process.argv.includes('--built') ? '_site/drive/index.html' : 'drive.html');
 const three = path.resolve(path.dirname(require.resolve('three')), '..');
-const doc = fs.readFileSync(source, 'utf8').replaceAll('"site/assets/driver-club.', '"../assets/driver-club.');
+const doc = fs.readFileSync(source, 'utf8').replaceAll('"site/assets/driver-', '"../assets/driver-');
 const meta = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
 const errors = [];
 
@@ -351,5 +351,5 @@ async function main(){
   }
  }finally{await browser.close();}
 }
-module.exports={setup,errors};
+module.exports={setup,errors,padEmulator,play,frames};
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});

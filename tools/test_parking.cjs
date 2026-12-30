@@ -7,7 +7,7 @@ const { chromium } = require('playwright-core');
 const root = path.resolve(__dirname, '..');
 const site = process.argv.includes('--built') ? path.join(root, '_site') : path.join(root, 'site');
 const source = process.argv.includes('--built') ? path.join(site, 'play/index.html') : path.join(root, 'index.html');
-const html = fs.readFileSync(source, 'utf8').replaceAll('"site/assets/driver-club.', '"../assets/driver-club.');
+const html = fs.readFileSync(source, 'utf8').replaceAll('"site/assets/driver-', '"../assets/driver-');
 const three = path.resolve(path.dirname(require.resolve('three')), '..');
 const errors = [];
 
@@ -237,5 +237,5 @@ async function main() {
     await browser.close();
   }
 }
-module.exports = { open, errors };
+module.exports = { open, errors, parkAtPump };
 if (require.main === module) main().catch(e => { console.error(e); process.exitCode = 1; });

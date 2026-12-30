@@ -9,6 +9,8 @@ body.clubOpen{touch-action:auto}
 body.clubOpen>:not(#gl):not(#club){visibility:hidden!important}
 #clubOrbit{position:absolute;inset:0;cursor:grab;touch-action:none}
 #clubOrbit:active{cursor:grabbing}
+.tb.act[data-pressure]{position:relative}
+.tb.act[data-pressure]::after{content:attr(data-pressure);position:absolute;inset:0;display:grid;place-items:center;background:#061523f0;border-radius:inherit;pointer-events:none;font:bold 21px var(--f-display);color:#80f6e3}
 #club.grid #clubOrbit{left:var(--size);background:
  linear-gradient(to right,transparent 33.22%,#fff6 33.33%,transparent 33.44%,transparent 66.55%,#fff6 66.66%,transparent 66.77%),
  linear-gradient(to bottom,transparent 33.22%,#fff6 33.33%,transparent 33.44%,transparent 66.55%,#fff6 66.66%,transparent 66.77%)}

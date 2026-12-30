@@ -1,0 +1,56 @@
+/* Map and 3D cameras share the same native modal, clock and scrubber. */
+#paceReview .paceCameras{display:flex;gap:6px;align-items:center;margin:10px auto}
+#paceReview .paceCameras button{flex:1;line-height:1;padding:10px 7px;min-height:40px}
+#paceReview .paceCameras button[aria-pressed=true]{color:#081821;background:#8bf7ee;border-color:#8bf7ee}
+#paceReview button:focus-visible,#paceReview input:focus-visible,#paceReview select:focus-visible{outline:2px solid white;outline-offset:2px}
+#paceReview #paceAction,#paceReview #paceOrbit{display:none}
+#paceReview #paceAction{font:800 14px var(--f-zh);color:#93fff0;padding:3px 12px;border-radius:4px;background:#4a929044}
+#paceReview #paceAction.stopping{background:#b82246;color:white}
+body.viewingRun>:not(#gl):not(#paceReview){visibility:hidden!important}
+body.viewingRun #paceReview{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;border-radius:0;overflow:hidden;background:linear-gradient(#040d1daf,transparent 25%,transparent 72%,#040d1daf);box-shadow:none;touch-action:none}
+body.viewingRun #paceReview::backdrop{background:transparent;backdrop-filter:none}
+body.viewingRun #paceReview .paceLegend,body.viewingRun #paceMap{display:none}
+body.viewingRun #paceReview #paceOrbit{display:block;position:absolute;inset:0;touch-action:none}
+body.viewingRun #paceReview #paceOrbit span{display:none}
+body.viewingRun #paceReview[data-camera=orbit] #paceOrbit{cursor:grab}
+body.viewingRun #paceReview[data-camera=orbit] #paceOrbit:active{cursor:grabbing}
+body.viewingRun #paceReview[data-camera=orbit] #paceOrbit span{display:block;position:absolute;left:50%;top:calc(max(16px,env(safe-area-inset-top)) + 82px);transform:translateX(-50%);background:#071522bb;font-size:13px;border-radius:18px;padding:6px 14px;white-space:nowrap}
+body.viewingRun #paceReview .paceTop,body.viewingRun #paceReview .paceTransport{
+  position:absolute;left:50%;transform:translateX(-50%);box-sizing:border-box;
+  width:min(780px,calc(100% - 2 * max(14px, env(safe-area-inset-left), env(safe-area-inset-right))));
+  margin:0;padding:10px 16px;border-radius:13px;border:1px solid #c0e7ff46;background:#071423e6;
+  box-shadow:0 6px 20px #0004}
+body.viewingRun #paceReview .paceTop{top:max(16px,env(safe-area-inset-top))}
+body.viewingRun #paceReview .paceTop>div{display:flex;align-items:center;gap:18px;min-width:0}
+body.viewingRun #paceReview .paceTop b{white-space:nowrap}
+body.viewingRun #paceReview h2{font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.viewingRun #paceReview .paceTransport{bottom:max(16px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+body.viewingRun #paceReview .paceCameras{margin:0;grid-area:1/1}
+body.viewingRun #paceReview .paceTelemetry{grid-area:1/2;gap:8px}
+body.viewingRun #paceReview .paceRow{grid-column:1/-1}
+body.viewingRun #paceReview #paceAction{display:block}
+@media(max-width:720px) and (orientation:portrait){
+ body.viewingRun #paceReview .paceTransport{display:flex;flex-direction:column;gap:7px;padding:10px 12px}
+ body.viewingRun #paceReview .paceTop{padding:8px 12px}
+ body.viewingRun #paceReview .paceTop b{display:none}
+ body.viewingRun #paceReview h2{font-size:17px}
+ body.viewingRun #paceReview .paceTelemetry{font-size:19px;line-height:1.4}
+ body.viewingRun #paceReview #paceAction{font-size:12px;padding:3px 8px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #paceReview{padding:6px 12px}
+ #paceReview .paceCameras{margin:4px 0}
+ #paceReview .paceCameras button{min-height:34px;padding:5px}
+ #paceReview .paceLegend{display:none}
+ #paceReview #paceMap{height:calc(100dvh - 200px);min-height:85px}
+ body.viewingRun #paceReview .paceTransport{grid-template-columns:55% 1fr;bottom:max(5px,env(safe-area-inset-bottom));gap:2px 12px;padding:6px 12px}
+ body.viewingRun #paceReview .paceTop{top:max(5px,env(safe-area-inset-top));padding:0;border:none;background:none;box-shadow:none;text-shadow:0 1px 6px #000}
+ body.viewingRun #paceReview .paceTop b,body.viewingRun #paceReview #paceAction,body.viewingRun #paceReview[data-camera=orbit] #paceOrbit span{display:none}
+ body.viewingRun #paceReview .paceTelemetry{font-size:18px}
+ body.viewingRun #paceReview .paceTop h2{font-size:17px}
+ body.viewingRun #paceReview button,body.viewingRun #paceReview select{min-height:34px;font-size:14px;padding:5px 10px}
+}
+@media(max-width:345px){
+ #paceReview .paceCameras button{font-size:13px;padding:6px 3px}
+ body.viewingRun #paceReview .paceTelemetry{font-size:17px}
+}

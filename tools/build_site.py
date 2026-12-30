@@ -1,7 +1,9 @@
 """Build the same public files for local previews and GitHub Pages."""
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +14,7 @@ GAMES = {
         'source': 'index.html',
         'name': '停好停滿 Park Formosa',
         'title': '線上玩停好停滿｜3D 停車挑戰與汽車場考模擬',
-        'description': '台灣 3D 停車遊戲，環島集章開小黃接客、開胖卡倒車擺攤。挑戰巷弄勤務和每日派車，還有 12 關停車挑戰、3 趟雨港夜班、7 款車庫座駕與 8 項汽車場考模擬。',
+        'description': '台灣 3D 停車遊戲，精準駕訓挑戰跑道煞停、山城折返和夜港倒庫。另有巷弄勤務、每日派車、環島集章、12 關停車挑戰、3 趟雨港夜班、7 款座駕與 8 項汽車場考模擬。',
         'image': 'nightmarket', 'alt': '開著藍色 TW-9 GT 在夜市巷口找停車位',
         'id': ORIGIN + '#game',
     },
@@ -20,7 +22,7 @@ GAMES = {
         'source': 'drive.html',
         'name': '花蓮公路之旅 Formosa Drive',
         'title': '花蓮自由駕駛｜Formosa Drive 開放世界開車遊戲',
-        'description': '開著 TW-9 跑車，從花蓮市區沿七星潭前往清水斷崖與太魯閣。可切換駕駛座，在雙向車流中自由兜風，或挑戰六條旅程、今日路線與 24 站環線計時。',
+        'description': '開著 TW-9 跑車，從花蓮市區沿七星潭前往清水斷崖與太魯閣。在雙向車流中自選目的地、蒐集景點章，或挑戰三趟載客勤務、六條旅程與 24 站環線計時。',
         'image': 'coast', 'alt': '藍色跑車行駛在花蓮海岸公路，右側是太平洋',
         'id': ORIGIN + 'drive/#game',
     },
@@ -45,8 +47,14 @@ def game_page(slug, game):
         ],
     }
     source = (ROOT / game['source']).read_text(encoding='utf8')
-    # The two source games can also be opened from the project root.
-    source = source.replace('"site/assets/driver-club.', '"../assets/driver-club.')
+    # Source pages run from the project root. Give the deployed adapters a
+    # content-based URL so returning drivers don't reuse an older interface.
+    def driver_url(match):
+        asset = match.group(1)
+        revision = sha256((ROOT / 'site' / asset).read_bytes()).hexdigest()[:12]
+        return f'"../{asset}?v={revision}"'
+
+    source = re.sub(r'"site/(assets/driver-[a-z-]+\.(?:css|js))"', driver_url, source)
     head, body = source.split('</title>', 1)[1].split('</style>', 1)
     return f'''<!doctype html>
 <html lang="zh-Hant-TW">

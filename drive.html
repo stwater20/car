@@ -547,8 +547,100 @@ body.clubLeft .steer:not(:active) .steer-base{left:auto;right:18px}
 }
 
 
+#limitBtn{position:absolute;inset:0;cursor:pointer;pointer-events:auto;background:transparent;border:0;border-radius:50%;z-index:1;touch-action:manipulation}
+#limitBtn:focus-visible{outline:2px solid var(--sky)}
+#limitSignal{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:#ffe78a;color:#0d1729;font:900 clamp(10px,1.4vw,15px)/1.2 var(--f-display);letter-spacing:.03em;border-radius:3px;white-space:nowrap;padding:1px 4px}
+body.is-touch #limitSignal{top:5%}
+/* The route atlas contains two independent solo modes. */
+#title .departures #driverCentre{grid-column:2;padding:7px 12px}
+#titleTaxi{grid-column:1;background:#112e32e8;color:#91ffe2;border:1px solid #7adfc3;border-radius:8px;
+ font:800 16px var(--f-zh);padding:7px 12px;min-height:40px;cursor:pointer}
+#titleTaxi:hover,#titleTaxi:focus-visible{color:#08181b;background:#8efddb}
+#modeTabs{display:flex;gap:6px;margin-bottom:8px}
+#modeTabs button{flex:1;border-bottom:3px solid transparent;padding:6px}
+#modeTabs [aria-pressed=true]{color:var(--sky);background:#113548;border-color:currentColor}
+#modeTabs #fareTab[aria-pressed=true]{color:#8efbe1;background:#15403b}
+#fareCash{color:#a4f5e5;background:#112a30;padding:10px 12px;font-size:15px;margin-bottom:8px}
+.taxi #paths [aria-pressed=true]{background:linear-gradient(115deg,#185d5e,#123240);box-shadow:inset 4px 0 #87fbd5}
+.taxi #depart{color:#052627;background:linear-gradient(110deg,#a6ffce,#22e9dc)}
+.taxi #routeTimes{font-weight:700;color:#9affde}
+#fareBrief{margin-top:14px;color:#c3cfe6;font:500 15px/1.7 var(--f-zh)}
+#fareBrief b{color:#9cf6df}
+#routes:not(.taxi) #fareBrief{display:none}
+#leg.fare{border-color:#6efadc}
+#leg #fareLive{display:block;color:#80ffdc;font-size:14px}
+#leg.fare i{background:#6efadc}
+body:not(.is-touch) #hud:has(#leg.fare) .road-actions{top:calc(var(--top) + 108px)}
+body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
+@media(orientation:landscape) and (max-height:540px){
+ body.is-touch #hud:has(#leg.fare) .mini{top:calc(env(safe-area-inset-top) + 132px);width:min(17vh,78px)}
+ #title #titleTaxi{font-size:13px;padding:5px 7px}
+ #title .departures #driverCentre{padding:5px 7px}
+ #title .departures{max-width:380px}
+ #modeTabs button{min-height:34px;padding:3px}
+ #fareCash,#fareBrief{font-size:13px;margin:4px 0;padding:4px 6px}
+}
+@media(max-width:650px){
+ #routes.taxi #paths{grid-template-columns:1fr 1fr 1fr}
+ #routes.taxi #paths button{grid-template-columns:1fr;text-align:center}
+ #routes.taxi #paths b{text-align:center}
+ #fareCash,#fareBrief{font-size:13px;margin:6px 0;padding:3px 5px}
+ #modeTabs button{min-height:38px}
+ #title #titleTaxi{font-size:14px;padding:5px 8px}
+ #title .departures #driverCentre{font-size:14px;padding:5px 7px}
+ #title .departures #driverCentre:before{content:none}
+}
+@media(orientation:portrait){
+ body.is-touch #hud:has(#leg.fare) #roadNotice{top:calc(env(safe-area-inset-top) + 139px)}
+ body.is-touch #hud:has(#leg.fare) .chain{visibility:hidden}
+}
+@media(orientation:portrait) and (max-height:660px){
+ #title h1{font-size:min(14.5vw,66px)}
+ #title .sub{letter-spacing:.13em}
+ #title .left,#title .right{gap:8px}
+ #title .panel-label{display:none}
+ #title .tag span{padding:5px 8px;font-size:12px}
+ #title .swatches{width:100%;display:grid;grid-template-columns:repeat(7,1fr)}
+ #title .sw{width:100%;height:32px}
+ #title .carname small{display:none}
+ #routes.taxi{padding:9px 12px}
+ #routes.taxi #routeMap{height:80px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #title{grid-template-columns:1fr minmax(228px,1.14fr);align-items:center;align-content:center;gap:12px}
+ #title .tag span{font-size:clamp(10px,1.7vw,14px);letter-spacing:.06em;padding:5px 8px}
+ #title .left{gap:10px}
+ #title h1{font-size:min(9.4vw,21vh)}
+ #title .sub{letter-spacing:.08em;font-size:12px}
+ #title .right{align-items:stretch;gap:11px}
+ #title .panel-label{display:none}
+ #title .swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+ #title .sw{width:100%;height:32px}
+ #title .departures,#title .times{display:grid;grid-template-columns:auto auto;justify-content:stretch;gap:6px 10px;margin:0;max-width:none}
+ #title .chip{padding:5px 3px;min-height:35px;font-size:clamp(12px,1.7vw,15px);letter-spacing:0}
+ #title .chip:not([aria-pressed=true]){background:#0b1736d9}
+ #title .departures #driverCentre{justify-self:stretch;font-size:13px}
+ #title #driverCentre:before{content:none}
+ #title .departures #go,#title .departures #titleRoutes{font-size:16px;padding:7px 8px}
+ #title #driveLinks{text-align:right}
+}
+@media(orientation:landscape) and (max-width:650px){
+ #routes.taxi{padding:8px 12px}
+ #routes.taxi .atlas{grid-template-columns:1fr 1.13fr}
+ #routes.taxi #paths{grid-template-columns:1fr}
+ #routes.taxi #paths button{grid-template-columns:1fr auto;text-align:left;min-height:35px;padding:3px 8px}
+ #routes.taxi #routeMap{height:66px}
+ #routes.taxi .guide header{padding-bottom:6px;margin-bottom:6px}
+ #routes.taxi .guide header button{min-height:33px}
+ #routes.taxi #routeText,#routes.taxi #routeTimes,#routes.taxi #routeInfo{font-size:12px}
+ #routes.taxi #fareBrief{font-size:12px;line-height:1.4}
+ #routes.taxi .caption h3{font-size:17px}
+}
+
 </style>
 <link rel="stylesheet" href="site/assets/driver-club.css">
+<link rel="stylesheet" href="site/assets/driver-atlas.css">
+<link rel="stylesheet" href="site/assets/driver-replay.css">
 
 <canvas id="gl"></canvas>
 
@@ -594,7 +686,7 @@ body.clubLeft .steer:not(:active) .steer-base{left:auto;right:18px}
   </aside>
   <div id="leg" hidden>
     <div><strong id="legTitle"></strong><b id="legTime"></b></div>
-    <span id="legTask"></span><i id="legProgress"></i>
+    <span id="legTask"></span><span id="fareLive" hidden></span><i id="legProgress"></i>
   </div>
   <span id="roadNotice" hidden></span>
   <div class="region" id="region"><span class="eyebrow">Now entering</span><span class="name" id="regionName">Hualien City</span><span class="zh" id="regionZh">花蓮市區</span></div>
@@ -621,9 +713,13 @@ body.clubLeft .steer:not(:active) .steer-base{left:auto;right:18px}
     <div class="row"><button id="tutSkip">跳過教學</button><button class="primary" id="tutNext">下一步</button></div>
   </div>
 
-  <div class="mini"><canvas id="mini" width="420" height="420"></canvas><span class="n" id="miniN">N</span></div>
+  <div class="mini"><canvas id="mini" width="420" height="420"></canvas><span class="n" id="miniN">N</span>
+    <button id="navBtn" aria-label="開啟環線導航" title="環線導航 N"><span>導航 <kbd>N</kbd></span></button>
+  </div>
+  <span id="routeHint" hidden></span>
 
   <div class="speedo">
+    <button id="limitBtn" title="切換限速 L" aria-label="切換限速"><span id="limitSignal" hidden></span></button>
     <svg viewBox="0 0 220 220" aria-hidden="true">
       <defs>
         <linearGradient id="rpmGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3fe0ff"/><stop offset=".7" stop-color="#fff8f2"/><stop offset="1" stop-color="#ff2e6a"/></linearGradient>
@@ -664,7 +760,7 @@ body.clubLeft .steer:not(:active) .steer-base{left:auto;right:18px}
       <kbd>J · F · G</kbd><span>旅程 · 鳴笛 · 丟東西</span>
       <kbd>C · T · R</kbd><span>視角 · 時段 · 重置</span>
     </div>
-    <div class="departures"><button class="clubLaunch" id="driverCentre" data-club="look">改裝・成就・設定</button><button id="titleRoutes">挑選旅程</button><button class="go" id="go"><span>開始駕駛</span></button></div>
+    <div class="departures"><button id="titleTaxi">載客勤務</button><button class="clubLaunch" id="driverCentre" data-club="look">改裝・成就・設定</button><button id="titleRoutes">挑選旅程</button><button class="go" id="go"><span>開始駕駛</span></button></div>
     <nav id="driveLinks" aria-label="其他玩法"><a href="../">遊戲首頁</a>　<a href="../play/">3D 停車挑戰</a></nav>
     <a href="https://sectools.tw/tools" target="_blank" rel="noopener author" style="color:var(--mute);font-size:14px;text-decoration:none">由 <b style="color:var(--sky)">sectools.tw</b> 製作與維護</a>
   </div>
@@ -706,8 +802,11 @@ body.clubLeft .steer:not(:active) .steer-base{left:auto;right:18px}
     <div id="paceReplay" hidden><button type="button" id="paceOpen">▶ 行車回放</button><span id="paceNote"></span></div></div>
     <div class="atlas">
       <div>
+        <nav id="modeTabs" aria-label="玩法"><button id="journeyTab">六條旅程</button><button id="fareTab">載客勤務</button></nav>
         <button id="daily"></button>
+        <div id="fareCash" hidden></div>
         <div id="paths"></div>
+        <div id="fareBrief"><b>右側綠框內停穩 2 秒</b>，按住手煞車等乘客上下車。載客後平順起步和轉彎，超速、碰撞或違規會扣服務分。評分越高，車資越多。</div>
       </div>
       <div class="routeView">
         <canvas id="routeMap" width="610" height="585" aria-label="全島路線圖"></canvas>
@@ -721,17 +820,41 @@ body.clubLeft .steer:not(:active) .steer-base{left:auto;right:18px}
 </section>
 
 <dialog id="paceReview" aria-labelledby="paceName">
+  <div id="paceOrbit"><span>拖曳環繞 · 點兩下重置角度</span></div>
   <div class="paceTop"><div><b>行車回放</b><h2 id="paceName"></h2></div><button type="button" id="paceClose">返回</button></div>
-  <div class="paceTelemetry"><span id="paceTime"></span><span id="paceSpeed"></span></div>
   <canvas id="paceMap" width="1100" height="600" aria-label="本趟及個人最佳軌跡"></canvas>
   <div class="paceLegend"><span>● 本趟路線</span><span>● 煞車</span><span id="paceBest"></span></div>
-  <div class="paceRow"><button type="button" id="pacePlay">播放</button>
-    <input id="paceSeek" type="range" min="0" value="0" step=".01" aria-label="回放時間">
-    <select id="paceRate" aria-label="回放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+  <div class="paceTransport">
+    <div class="paceCameras" role="group" aria-label="回放視角" title="C 或手把 Y 切換視角">
+      <button data-camera="map" aria-pressed="true">地圖</button><button data-camera="follow" aria-pressed="false">3D 追車</button>
+      <button data-camera="side" aria-pressed="false">路邊</button><button data-camera="orbit" aria-pressed="false">環繞</button>
+    </div>
+    <div class="paceTelemetry"><span id="paceTime"></span><span id="paceAction"></span><span id="paceSpeed"></span></div>
+    <div class="paceRow"><button type="button" id="pacePlay">播放</button>
+      <input id="paceSeek" type="range" min="0" value="0" step=".01" aria-label="回放時間">
+      <select id="paceRate" aria-label="回放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+    </div>
   </div>
 </dialog>
 
 <script src="site/assets/driver-club.js"></script>
+<script src="site/assets/driver-replay.js"></script>
+<dialog id="roadGuide" aria-labelledby="guideTitle">
+  <div class="guideGrid">
+    <canvas id="fullMap" width="960" height="960" aria-label="花蓮環線地圖，點公路可自選目的地"></canvas>
+    <div>
+      <div class="guideHead"><div><small>HUALIEN　/　EXPLORE</small><h2 id="guideTitle">環線導航</h2></div>
+        <button id="guideBack">返回</button></div>
+      <span id="guideCount"></span>
+      <div id="guidePlaces"></div>
+      <p id="guideInfo"></p>
+      <button id="guideSet">開始導航</button><button id="guideClear">取消導航</button>
+      <p id="guideHelp">選一個景點，跟著小地圖金線前進。抵達金色標記後減速停穩，收集景點章。也可以點地圖自選公路上的位置。</p>
+    </div>
+  </div>
+</dialog>
+<script src="site/assets/driver-atlas.js"></script>
+<script src="site/assets/driver-ride.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -3002,7 +3125,7 @@ const trafficCtl = (() => {
     for(let k=0;k<8;k++)vehicle(false,k,8,dir);
     for(let k=0;k<10;k++)vehicle(true,k,10,dir);
   }
-  const ctl={crossings,notice:'',yields:0,reset,restart,horn,tick};
+  const ctl={walker,crossings,notice:'',yields:0,reset,restart,horn,tick};
   const initialCars=traffic.map(({s,speed})=>({s,speed}));
   const initialLights=crossings.map(c=>c.left);
   function restart(){
@@ -3705,7 +3828,8 @@ addEventListener('pagehide',suspendDrive);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) suspendDrive(); });
 addEventListener('keydown', e=>{
   if(e.ctrlKey || e.metaKey || e.altKey) return;
-  if(club.active || e.defaultPrevented || paceGhost.reviewing)return;
+  if(club.active || atlas.active || e.defaultPrevented || paceGhost.reviewing)return;
+  if(e.code==='KeyN' && !e.repeat){atlas.open();return;}
   const k=club.resolve(e.code);
   if(state==='drive' && ['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter'].includes(k)) e.preventDefault();
   if(e.repeat) return;
@@ -3723,6 +3847,7 @@ addEventListener('keydown', e=>{
     if(k==='KeyF') roadside.horn();
     if(k==='KeyG') roadside.toss();
     if(k==='KeyM') audio.setOn(!audio.on);
+    if(k==='KeyL') cycleLimit();
     if(k==='Enter') tutorial.next();
   }
 });
@@ -3771,10 +3896,13 @@ function readInput() {
     const press=i=>p.buttons[i]?.pressed, value=i=>clamp(((p.buttons[i]?.value||0)-.035)/.965,0,1);
     const bits=p.buttons.reduce((a,b,i)=>b.pressed?a|(1<<i):a,0);
     const edges=bits&~padBits; padBits=bits; const hit=i=>!!(edges&(1<<i));
+    if(atlas.active){atlas.pad(hit);return inp;}
     if(state==='drive'){
       if(!press(0)&&!press(1)&&!press(5)&&!value(6)&&!value(7)) padLock=false;
       if(hit(9)) togglePause();
       else if(hit(8)) trip.open();
+      else if(hit(14)) atlas.open();
+      else if(hit(15)) cycleLimit();
       else {
         if(hit(2)) roadside.horn();
         if(hit(3)) cycleCam();
@@ -3810,10 +3938,12 @@ function readInput() {
    ========================================================= */
 const car = { x: 0, y: 0, z: 0, vy: 0, heading: 0, vx: 0, vz: 0, w: 0, steer: 0, grounded: true, airTime: 0, onRoad: true, water: 0, slip: 0, fwd: 0, speed: 0, pitch: 0, roll: 0, bPitch: 0, bRoll: 0, rpm: 900, gear: 1, boost: 1, boosting: false, spin: 0, shake: 0, lastAcc: 0, thr: 0 };
 // Distances in metres. Forward is +Z and positive driver input turns right.
+const ride=window.createRide(THREE,scene,driverPrefs,true);
 const GEARS = [15, 27, 40, 54, 70, 90];
 const spawn = cityIdxs[Math.floor(cityIdxs.length * .3)] ?? 0;
 const motion = { impacts: 0, cooldown: 0, lastSafe: spawn };
 function placeCarAt(i, dirSign = 1) {
+  ride.reset();
   const lane = dirSign * 3.4;
   Object.assign(car, {
     x:rx[i] + nx[i]*lane, y:re[i], z:rz[i] + nz[i]*lane,
@@ -3849,11 +3979,14 @@ function updateCar(dt, inp) {
   const slide = inp.hand && f > 7;
   const lateral = (15 + Math.min(10,v*.17)) * grip;
   const lock = Math.min(.59, Math.atan(2.72*lateral/(v*v+38)));
+  const smooth=driverPrefs.response==='smooth', sport=driverPrefs.response==='sport';
+  const response=smooth ? .71:sport?1.34:1;
+  const cap=driverPrefs.limit/3.6;
   const returning = !inp.steer || car.lock*inp.steer < 0 || Math.abs(inp.steer)<Math.abs(car.lock);
-  car.lock = damp(car.lock, inp.steer, returning ? 19 : (inp.digital ? 6.8 : 13)*driverPrefs.steer/100, dt);
+  car.lock = damp(car.lock, inp.steer, returning ? 19 : (inp.digital ? 6.8 : 13)*driverPrefs.steer/100*response, dt);
   car.steer = lock*car.lock;
   if (car.boost >= .22 || !inp.boost) car.rearm = false;
-  car.boosting = !car.rearm && !!inp.boost && car.boost > .001 && inp.thr > .2 && !inp.brk && f >= 0 && !car.water;
+  car.boosting = !cap && !car.rearm && !!inp.boost && car.boost > .001 && inp.thr > .2 && !inp.brk && f >= 0 && !car.water;
   if (car.boosting) car.boost = Math.max(0, car.boost - dt*.205);
   else car.boost = Math.min(1, car.boost + dt*(.032 + (Math.abs(slip)>.23 && v>9 ? .12 : 0)));
   if (car.boost <= .001) car.rearm = true;
@@ -3866,18 +3999,26 @@ function updateCar(dt, inp) {
   else if (car.hold>.38 || f<-.45 && inp.brk) car.reverse = true;
   const stopping = !car.reverse && inp.brk || f < -.05 && inp.thr;
   car.braking = !!(stopping || inp.hand);
-  const pedal = stopping ? 0 : car.reverse ? inp.brk : inp.thr;
-  car.thr = damp(car.thr, pedal, pedal>car.thr ? 13 : 22, dt);
+  // Reduce the throttle ahead of the set speed. Overspeed (for example
+  // on a descent) calls for limited braking, never a velocity snap.
+  const requested=cap ? inp.thr*clamp((cap-f)*1.9,0,1) : inp.thr;
+  const pedal = stopping ? 0 : car.reverse ? inp.brk : requested;
+  car.thr = damp(car.thr, pedal, pedal>car.thr ? (smooth?4.7:sport?21:13) : 22, dt);
   if (car.grounded) {
     if (stopping) f -= Math.sign(f)*Math.min(v,(24+Math.min(5,v*.09))*grip*stopping*dt);
     else if (pedal) {
       const drive = car.reverse ? -8.4*Math.max(0,1-v/14) :
         (car.boosting ? 18.5 : 11.8)*(1-.52*Math.min(1,v/85))*(car.shift>0 ? 0.69:1);
-      f += drive*car.thr*grip*dt;
+      const pull=smooth && !car.boosting ? lerp(.51,1,clamp(v/24,0,1)) : 1;
+      f += drive*car.thr*grip*dt*pull;
     }
     const resistance = .64 + .00098*v*v + (car.onRoad ? 0 : 3.2 + v*.11) + (car.water ? 17 : 0);
     if (Math.abs(f)>.32 && !stopping) f -= 6.2*Math.sin(car.pitch)*dt;
     f -= Math.sign(f)*Math.min(Math.abs(f), (resistance + (inp.hand ? 8.8 : 0))*dt);
+    if(cap && f>cap && !stopping){
+      car.braking ||= f>cap+.35;
+      f-=Math.min(f-cap,5.4*grip*dt);
+    }
     if (f>96) f=damp(f,96,4,dt);
     if (stopping && v < .08 || !pedal && Math.abs(f)<.035) f=0;
 
@@ -3936,8 +4077,8 @@ function updateCar(dt, inp) {
     car.pitch=damp(car.pitch,clamp(Math.atan2(hf-hb,2.84),-.62,.62),20,dt);
     car.roll=damp(car.roll,clamp(Math.atan2(hr-hl,1.7),-.48,.48),18,dt);
   } else car.pitch=damp(car.pitch,-.12,1.2,dt);
-  car.bRoll=damp(car.bRoll,clamp(-car.w*f*.003,-.072,.072),8,dt);
-  car.bPitch=damp(car.bPitch,clamp(-car.lastAcc*.0025,-.04,.052),9,dt);
+  ride.update(dt,car.lastAcc,-car.w*f,car.vy,car.grounded);
+  car.bRoll=ride.roll;car.bPitch=ride.pitch;
   const av=Math.abs(car.fwd);
   let gi=Math.max(0,car.gear-1);
   while(gi<5 && av>GEARS[gi]*.97) gi++;
@@ -4145,7 +4286,7 @@ function drawMini() {
   c.translate(W / 2, W / 2 + 40); c.rotate(car.heading + Math.PI); c.scale(s * 2.4, s * 2.4);
   c.translate(-(car.x + 1400) * MAPS, -(car.z + 1400) * MAPS);
   c.drawImage(mapBase, 0, 0);
-  trip.mini(c);
+  trip.mini(c);atlas.mini(c);
   for (const t of traffic) { c.fillStyle = t.kind === 'scooter' ? '#ffffff' : '#ffd23f'; c.beginPath(); c.arc((t.x + 1400) * MAPS, (t.z + 1400) * MAPS, t.kind === 'scooter' ? 2.2 : 3.2, 0, 6.29); c.fill(); }
   for (const z of zones) {
     const i = z.type === 'trap' ? z.i : z.a, x = (rx[i] + 1400) * MAPS, y = (rz[i] + 1400) * MAPS;
@@ -4167,6 +4308,12 @@ function showRegion(r) {
 }
 let toastTO = 0;
 function toast(text, sub) { const t = $('toast'); t.textContent = text; if (sub) { const s = document.createElement('small'); s.textContent = sub; t.append(s); } t.classList.add('show'); clearTimeout(toastTO); toastTO = setTimeout(() => t.classList.remove('show'), 1400); }
+function cycleLimit(){
+  if(state!=='drive' || club.active)return;
+  const limit=club.cycleLimit();
+  toast(limit?'限速 '+limit+' km/h':'已解除限速',isTouch?'點時速表切換':'按 L 切換');
+}
+$('limitBtn').onclick=cycleLimit;
 function updateHud() {
   $('kmh').textContent = Math.round(car.speed * 3.6);
   $('gear').textContent = car.gear === -1 ? 'R' : car.gear === 0 ? 'N' : car.gear;
@@ -4332,9 +4479,9 @@ function updateCamera(dt,t) {
     camera.lookAt(car.x+Math.sin(aim)*4.7, car.y+1.15+car.pitch*4.4*sign-Math.max(0,1-camera.aspect)*2.28,car.z+Math.cos(aim)*4.7);
   } else if(mode===2 || mode===4){
     const q=player.root.quaternion, x=cockpit ? 0.38:0;
-    tmpEye.set(x,cockpit?1.245:.81,cockpit ? 0.08:2.29).applyQuaternion(q).add(player.root.position);
+    tmpEye.set(x,(cockpit?1.245:.81)+ride.heave*.56,cockpit ? 0.08:2.29).applyQuaternion(q).add(player.root.position);
     camera.position.copy(tmpEye);
-    tmpV.set(x+(cockpit?car.w*1.94:0),cockpit ? 0.15:.72,30).applyQuaternion(q).add(player.root.position);
+    tmpV.set(x+(cockpit?car.w*1.94:0),(cockpit ? .15:.72)-car.bPitch*9,30).applyQuaternion(q).add(player.root.position);
     camera.lookAt(tmpV); camera.rotateZ(clamp(car.roll+.17*car.bRoll,-.21,.21));
     fov=cockpit?66+Math.min(spd*.07,4):fov+5;
   } else {
@@ -4366,7 +4513,7 @@ function syncCar(dt) {
   r.position.set(car.x, car.y, car.z);
   eul.set(-car.pitch, car.heading, -car.roll); r.quaternion.setFromEuler(eul);
   player.body.rotation.set(car.bPitch, 0, car.bRoll);
-  player.body.position.y = car.grounded ? 0 : 0.05;
+  player.body.position.y=ride.heave;
   car.spin += car.fwd / 0.34 * dt;
   for (const w of player.wheels) { w.spin.rotation.x = car.spin; if (w.front) w.pivot.rotation.y = -car.steer; }
   const braking = car.braking;
@@ -4461,8 +4608,15 @@ const paceGhost=(()=>{
     return Math.floor(n/600)+':'+(n%600/10).toFixed(1).padStart(4,'0');
   };
   const units=25;
+  // Extra scene samples live only until the next attempt.
   function sample(t){
-    return {t,x:car.x,y:car.y,z:car.z,h:car.heading,pitch:car.pitch,roll:car.roll,
+    return {t,x:car.x,spin:car.spin,lean:player.body.rotation.x,sway:player.body.rotation.z,
+      heave:player.body.position.y,rainTime:climate.clock.value,weather:climate.mode,phase:climate.phase,
+      boost:car.boosting,
+      vehicles:traffic.map(t=>t.obj.root.visible?[t.x,t.y,t.z,t.obj.root.rotation.x,t.h,t.braking,t.spin]:null),
+      lights:trafficCtl.crossings.map(c=>c.group.visible?[c.ped.root.position.x,c.ped.root.rotation.y,
+        ...c.lights.map(m=>m.material),...c.walkers.map(m=>m.material)]:null),
+      y:car.y,z:car.z,h:car.heading,pitch:car.pitch,roll:car.roll,
       steer:car.steer,v:car.fwd<-.1?-car.speed:car.speed,brake:!!car.braking};
   }
   // 16 bytes / pose including brake, speed and steering. Time is relative
@@ -4505,7 +4659,7 @@ const paceGhost=(()=>{
     while(a+1<b){const m=(a+b)>>1;if(pts[m].t<=t)a=m;else b=m;}
     const x=pts[a],y=pts[b];if(y.cut)return x;
     const u=(t-x.t)/Math.max(.000001,y.t-x.t), mix=k=>lerp(x[k],y[k],u);
-    return {t,x:mix('x'),y:mix('y'),z:mix('z'),v:mix('v'),h:x.h+wrapAngle(y.h-x.h)*u,
+    return {t,from:x,to:y,frac:u,x:mix('x'),y:mix('y'),z:mix('z'),v:mix('v'),h:x.h+wrapAngle(y.h-x.h)*u,
       pitch:mix('pitch'),roll:mix('roll'),steer:mix('steer'),brake:x.brake};
   }
   // Build one body and four wheel batches with private buffers. The real
@@ -4632,8 +4786,72 @@ const paceGhost=(()=>{
     }else if(valid)note=t-old<.005?'追平最佳時間':'比最佳慢 '+(t-old).toFixed(2)+' 秒';
     $('paceNote').textContent=note;replay.hidden=false;
   }
-  // Review is drawn on an independent map. Seeking never moves the car,
-  // traffic, pedestrians, checkpoints or clocks in the active scene.
+  // Both replay views read a frozen run. They never advance physics,
+  // the driving clock or the score. Restore the live scene on exit.
+  let reel;
+  const makeReplay=()=>window.createDriverReplay({
+    drive:true,camera,sun,sunDirection:sunDir,sky,composer,climate,review,pointAt,
+    render:draw,player:()=>player,calm:()=>driverPrefs.motion,
+    releasePad(bits){padBits=bits;},
+    scale:()=>1,
+    steer:(_,value)=>-value,
+    clearance(p,x,y,z){
+      const length=Math.hypot(x-p.x,z-p.z);
+      for(let d=2.35;d<length;d+=.48){
+        const k=d/length, a=lerp(p.x,x,k), b=lerp(p.z,z,k);
+        const walls=nearby(a,b);
+        if(walls)for(const o of walls){
+          const dx=a-o.x,dz=b-o.z;
+          if(Math.abs(dx*o.c-dz*o.s)<o.hw+.31 && Math.abs(dx*o.s+dz*o.c)<o.hd+.31)
+            return Math.max(.05,(d-.64)/length);
+        }
+      }
+      return 1;
+    },
+    elevation(p,x,y,z){
+      const q=roadQuery(x,z);
+      if(q.i>=0 && idxDist(q.t,galleryMid)<=GALLERY_HALF+2)y=Math.min(y,q.e+3.68);
+      return Math.max(ground(x,z).h+.68,y);
+    },
+    enter(keep,hide,restore){
+      hide(smokePts);hide(petals);
+      if(typeof ride!=='undefined')hide(ride.spray);
+      if(typeof atlas!=='undefined')hide(atlas.pin);
+      for(const f of flames)keep(f,'visible');
+      for(const k of ['uBoost','uSpeed','uTime'])keep(gradePass.uniforms[k],'value');
+      for(const t of traffic){
+        keep(t.obj.root,'visible','position','quaternion');
+        if(t.obj.tailMat)keep(t.obj.tailMat,'color');
+        for(const w of t.obj.wheels)keep(w.spin,'quaternion');
+      }
+      for(const c of trafficCtl.crossings){
+        keep(c.group,'visible');keep(c.ped.root,'position','quaternion');
+        for(const bulb of [...c.lights,...c.walkers])keep(bulb,'material');
+      }
+      restore(()=>player.lights(car.braking,car.fwd<-.18));
+    },
+    pose(p,a,b,u){
+      player.lights(p.brake,p.v<-.18);
+      for(const f of flames)f.visible=a.boost;
+      gradePass.uniforms.uSpeed.value=gradePass.uniforms.uBoost.value=0;
+      gradePass.uniforms.uTime.value=p.t%100;
+      traffic.forEach(({obj},i)=>{
+        const v=a.vehicles[i],w=b.vehicles[i]||v;
+        obj.root.visible=!!v;if(!v)return;
+        obj.root.position.set(lerp(v[0],w[0],u),lerp(v[1],w[1],u),lerp(v[2],w[2],u));
+        obj.root.rotation.set(v[3],v[4]+wrapAngle(w[4]-v[4])*u,0,'YXZ');
+        if(obj.tailMat)obj.tailMat.color.setRGB(v[5]?5:1.18,v[5] ? .107:.027,.019);
+        for(const wheel of obj.wheels)wheel.spin.rotation.x=lerp(v[6],w[6],u);
+      });
+      trafficCtl.crossings.forEach((c,i)=>{
+        const v=a.lights[i],w=b.lights[i]||v;
+        c.group.visible=!!v;if(!v)return;
+        c.ped.root.position.x=lerp(v[0],w[0],u);c.ped.root.rotation.y=v[1];
+        [...c.lights,...c.walkers].forEach((bulb,j)=>bulb.material=v[j+2]);
+      });
+    },
+    restore(){resolution.repaint=true;}
+  });
   const canvas=$('paceMap'), ctx=canvas.getContext('2d'), slider=$('paceSeek');
   let timeline=0,start=0,running=false,raf=0,scale=1,ox=0,oz=0;
   const X=x=>x*scale+ox, Z=z=>z*scale+oz;
@@ -4686,14 +4904,16 @@ const paceGhost=(()=>{
   }
   function draw(){
     const p=pointAt(latest.points,timeline);
+    slider.value=timeline;
+    $('paceTime').textContent=stamp(timeline)+' / '+stamp(latest.time);
+    const in3D=document.body.classList.contains('viewingRun');
+    $('paceSpeed').textContent=(in3D?'':p.brake?'煞車  ':p.v<-.03?'倒車  ':'')+Math.round(Math.abs(p.v)*3.6)+' km/h';
+    if(reel?.draw(latest,p,timeline))return;
     ctx.drawImage(backdrop,0,0);
     ctx.strokeStyle='#ffd164';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=7;
     line(ctx,latest.points,{...p,t:timeline});
     if(latest.rival)marker(pointAt(latest.rival.points,timeline),'#2deaf7',17);
     marker(p,p.brake?'#ff7183':'#ffd164',21);
-    slider.value=timeline;
-    $('paceTime').textContent=stamp(timeline)+' / '+stamp(latest.time);
-    $('paceSpeed').textContent=(p.brake?'煞車  ':p.v<-.03?'倒車  ':'')+Math.round(Math.abs(p.v)*3.6)+' km/h';
   }
   function play(on){
     cancelAnimationFrame(raf);running=on;
@@ -4711,17 +4931,35 @@ const paceGhost=(()=>{
     if(!latest)return;
     $('paceName').textContent=latest.title;
     $('paceBest').textContent=latest.rival?'● 上一筆最佳 '+stamp(latest.rival.time):'';
-    slider.max=latest.time;timeline=0;
+    // Align the final marker with the slider's 10 ms step. Pressing play
+    // after seeking to End should start a new pass, even on fractional times.
+    slider.max=Math.max(.01,Math.round(latest.time*100)/100);timeline=0;
+    reel??=makeReplay();reel.open();
     baseMap();draw();review.showModal();
     play(!driverPrefs.motion);
   };
-  slider.oninput=()=>{play(false);timeline=Number(slider.value);draw();};
+  slider.oninput=()=>{play(false);timeline=slider.value===slider.max?latest.time:Number(slider.value);draw();};
   $('pacePlay').onclick=()=>play(!running);
-  $('paceClose').onclick=()=>review.close();
-  review.onclose=()=>play(false);
-  review.addEventListener('keydown',e=>e.stopPropagation());
+  function exitReplay(){
+    play(false);reel?.reset();
+    review.close();
+  }
+  $('paceClose').onclick=exitReplay;
+  review.oncancel=e=>{e.preventDefault();exitReplay();};
+  review.onclose=()=>{if(!review.open){play(false);reel?.reset();}};
+  review.addEventListener('keydown',e=>{
+    e.stopPropagation();
+    if(e.target.tagName==='SELECT'||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(e.code==='KeyC'&&!e.repeat){
+      e.preventDefault();
+      reel.cycle();
+    }
+    if(e.code==='Space' && e.target.tagName!=='BUTTON'){
+      e.preventDefault();if(!e.repeat)play(!running);
+    }
+  });
   document.addEventListener('visibilitychange',()=>{if(review.open&&document.hidden)play(false);});
-  addEventListener('hashchange',()=>{if(review.open)review.close();});
+  addEventListener('hashchange',()=>{if(review.open)exitReplay();},true);
   function badge(parent,key){
     const record=records.find(r=>r.key===key);
     if(!record)return;
@@ -4744,6 +4982,7 @@ const paceGhost=(()=>{
     },
     setEnabled(value){enabled=!!value;store.set('paceEnabled',enabled);if(!enabled)hide();},
     setPhoto(value){photo=!!value;if(photo)hide();},
+    pad(){reel?.pad();},
     get reviewing(){return review.open;},
     get available(){return !!current();},get enabled(){return enabled;},get count(){return records.length;},
     get lastTime(){return current()?.time||0;},get active(){return !!visual;},get pose(){return visual;},
@@ -4768,6 +5007,160 @@ const trip=(()=>{
   const distance=(a,b)=>((b-a+M*1.5)%M-M*.5)*SEG;
   const morning=()=>Math.floor((Date.now()+8*3600000)/86400000);
   const best=store.get('trips',{})||{};
+  // Passenger jobs share the driving simulation, map, and ghost replay,
+  // but have their own accounts and service targets, independent of the daily.
+  const shifts=[
+    {id:'taxi-city',name:'市區通勤',type:'準時接送',start:74,via:[128,275],stop:true,
+      names:['市區站','商圈'],fare:180,cap:65,deadline:49,guest:'上班族 小茜',
+      hint:'「我快趕不上早班了，麻煩送我到商圈！」限速 65，含罰時 49 秒內抵達可保住準時分。'},
+    {id:'taxi-coast',name:'七星潭取景',type:'觀景包車',start:398,via:[438,568,708],stop:true,
+      names:['海岸入口','海景台','沙灘'],fare:260,cap:85,guest:'攝影師 阿凱',
+      hint:'「我想拍海浪，之後再去沙灘。」限速 85，海景台停穩 3 秒讓乘客拍照。停在中央白線附近可得滿分。'},
+    {id:'taxi-gorge',name:'峽谷專車',type:'舒適優先',start:1253,via:[1292,1514],stop:true,
+      names:['峽谷口','步道口'],fare:320,cap:75,gentle:true,guest:'旅人 小葉',
+      hint:'「山路容易暈車，慢慢開就好。」限速 75，過彎前先收油，急煞和急轉的扣分加倍。'}
+  ];
+  let fares=store.get('fares',{})||{};
+  let taxi=false, service=null;
+  const lines=()=>taxi?shifts:paths;
+  const scoresFor=r=>r.fare?fares[r.id]:best[r.id];
+  const points=()=>Math.max(0,100-Math.round(service.faults+service.rough+service.fast+service.photo+service.late));
+  const dwell=()=>route.fare?(index===1&&route.via.length===3?3:2):1;
+  const action=()=>!index?'上車':index===route.via.length-1?'下車':'拍照';
+  let station=null;
+  function passengerStop(){
+    const group=new THREE.Group();
+    const passenger=trafficCtl.walker(group,'#ff8458');
+    const teal=paint('#68ffe4');
+    const poleX=-7.26;
+    box(.13,2.9,.13,ink,poleX,1.46,2.7,group);
+    box(.20,.78,.2,teal,poleX,.51,2.7,group);
+    box(1.44,1.10,.13,ink,poleX,2.59,2.7,group);
+    box(1.5,.064,.19,teal,poleX,3.19,2.7,group);
+    const logo=new THREE.Mesh(new THREE.PlaneGeometry(1.33,1.01),
+      new THREE.MeshBasicMaterial({map:canvasTex(256,192,g=>{
+        g.fillStyle='#0d3040';g.fillRect(0,0,256,192);
+        g.font='italic 900 84px sans-serif';g.textAlign='center';
+        g.fillStyle='#8bffdc';g.fillText('TAXI',128,85);
+        g.font='900 52px '+ZH;g.fillStyle='white';g.fillText('乘車處',128,161);
+      }),toneMapped:false}));
+    logo.rotation.y=Math.PI;logo.position.set(poleX,2.59,2.624);group.add(logo);
+    box(.6,.075,4.9,ink,poleX-.03,.015,.56,group);
+    for(let j=0;j<9;j++)box(.11,.076,.29,j%2?ink:teal,poleX+.23,.017,j*.5-1.5,group);
+    const sight=new THREE.Group();group.add(sight);
+    box(.25,.16,.18,ink,0,1.52,0,sight);
+    box(.105,.103,.095,teal,0,1.52,.126,sight);
+    const lamp=box(.075,.05,.056,white,-.067,1.62,.018,sight);
+    for(let i=0;i<3;i++){
+      const foot=new THREE.Group();
+      foot.rotation.y=i*Math.PI*2/3;sight.add(foot);
+      box(.032,1.5,.032,ink,.12,.76,0,foot).rotation.z=.17;
+    }
+    sight.position.set(-7.01,0,-.93);
+    scene.add(group);
+    return {group,passenger,sight,lamp};
+  }
+  function markService(i){
+    station??=passengerStop();
+    const {group,passenger,sight}=station;
+    group.visible=true;group.position.set(rx[i],re[i]+.053,rz[i]);group.rotation.copy(gate.rotation);
+    sight.visible=action()==='拍照';
+    passenger.root.visible=!index;
+    passenger.root.position.set(-7.05,.05,.3);
+    passenger.root.rotation.y=Math.PI*.73;
+  }
+  function serve(dt){
+    if(index){
+      // Integrate sustained acceleration and lateral load in physical time.
+      // Ignore the last bit of handbrake travel used to hold a stop.
+      const load=Math.abs(car.w)*car.speed;
+      const braking=car.speed>1?Math.max(0,-car.lastAcc-12):0;
+      const yaw=Math.max(0,load-6);
+      const hard=Math.max(0,car.lastAcc-11.2);
+      service.rough+=(braking*.76+yaw*1.7+hard+Math.max(0,Math.abs(car.slip)-.19)*24)*dt*(route.gentle?2:1);
+      if(braking>2 || yaw>1 || hard>1){
+        service.advice=braking>2?'煞車放輕':yaw>1?'轉彎慢一點':'起步放輕';
+        service.until=time+.72;
+      }
+    }
+    const over=car.speed*3.6-route.cap;
+    if(over>1)service.fast+=Math.min(10,1.5+over*.17)*dt;
+    if(route.deadline)service.late=Math.min(42,Math.max(0,time+charge-route.deadline)*1.8);
+  }
+  function riderPose(q){
+    const {group,passenger:p,sight}=station;
+    // Keep the rider and curb unobstructed when the car pulls in.
+    header.visible=line.visible=label.visible=distanceLeft>10;
+    group.visible=Math.abs(distanceLeft)<190;
+    if(!group.visible)return;
+    const board=!index;
+    if(sight.visible){
+      // The rider steps out to the tripod, waits, then gets back in.
+      const step=clamp(Math.min(hold,3-hold)/1.17,0,1);
+      sight.rotation.y=Math.PI*1.5;
+      station.lamp.visible=!driverPrefs.motion && hold>1.4 && hold<1.62;
+      p.root.visible=hold>.05 && hold<2.95;
+      if(!p.root.visible)return;
+      const x=-Math.min(6.5,q.side+1.08), z=-distanceLeft;
+      const dx=-6.65-x,dz=-.93-z;
+      p.root.position.set(x+dx*step,.05,z+dz*step);
+      p.root.rotation.y=step===1?-Math.PI/2:Math.atan2(dx,dz)+(hold>1.5?Math.PI:0);
+      p.wave=0;p.walk(step<1,Math.hypot(dx,dz)*step);
+      return;
+    }
+    p.root.visible=board||hold>.07;
+    if(!p.root.visible)return;
+    const progress=clamp((hold-.12)/1.74,0,1);
+    const steps=board?progress:1-progress;
+    const dx=7.05-Math.min(6.93,q.side+1.22),dz=-distanceLeft-.3;
+    p.root.position.set(-7.05+dx*steps,.05,.3+dz*steps);
+    p.root.rotation.y=hold>.12?Math.atan2(dx,dz)+(board?0:Math.PI):Math.PI*.73;
+    p.wave=board && hold===0 && !driverPrefs.motion && distanceLeft<36 ? .8+.3*Math.sin(time*3):0;
+    p.walk(progress>0 && progress<1,Math.hypot(dx,dz)*steps);
+  }
+  function fareResult(r,score){
+    const rating=points();
+    const stars=1+Number(rating>=65)+Number(rating>=85);
+    const income=Math.round(r.fare*(.5+.007*rating));
+    const saved=store.get('fares',{})||{}, prior=saved[r.id];
+    const pb=!prior||score<prior.time;
+    saved[r.id]={stars:Math.max(stars,prior?.stars||0),time:pb?score:prior.time,
+      splits:pb?splits:prior.splits,points:Math.max(rating,prior?.points||0)};
+    saved.income=(saved.income||0)+income;saved.rides=(saved.rides||0)+1;
+    store.set('fares',saved);fares=saved;
+    const costs=[['違規與碰撞',service.faults],['超速',service.fast],['不平穩',service.rough],['遲到',service.late],['取景偏移',service.photo]];
+    const reasons=costs.filter(([,n])=>n>=.5).map(([k,n])=>k+' −'+Math.round(n));
+    $('summary').textContent=r.name+'　'+'★'.repeat(stars)+'　服務 '+rating+' 分　＋$'+fmt(income);
+    $('breakdown').textContent=r.guest+'　'+(reasons.join(' · ')||'「謝謝，坐得很舒服！」')+
+      '　'+fmtTime(score)+(charge?'（含罰時 '+charge+' 秒）':'')+'　累積 $'+fmt(saved.income);
+    paceGhost.finish(time,charge===0);
+    club.record({id:r.id,label:r.name,seconds:score,stars,penalty:charge,clean:charge===0,
+      metric:'服務 '+rating+' 分　車資 $'+income});
+    tab=shifts.indexOf(r);cancel();open(true,true);
+  }
+  function serviceHud(q){
+    riderPose(q);
+    const d=distanceLeft, speed=car.speed*3.6, limit=route.cap;
+    const local=Math.abs(d)<=6;
+    const inLane=Math.abs(q.side-center())<=width()/2;
+    const atStop=local && inLane;
+    const near=d<Math.max(22,car.speed*car.speed/24+8);
+    let task=near?'提早煞車':index?'前往下一站':'前往接客';
+    if(near && !inLane)task=q.side<center()?'往右靠站':'向左修正';
+    if(atStop)task=hold?'停靠 '+Math.floor(hold/dwell()*100)+'%':'停穩拉手煞';
+    if(d< -6)task='已過站，倒車';
+    if(q.d>10 || q.i<0)task='請回到道路';
+    if(time<until && !atStop)task=feedback;
+    if(atStop && !aligned(q))task='順向對正車身';
+    const status=speed>limit+1?'超速 '+limit:time<service.until?service.advice:
+      action()==='拍照'&&local?'對準白線':route.deadline?'限速 '+limit+' · '+route.deadline+' 秒':'限速 '+limit;
+    $('legTitle').textContent=route.names[index]+' · '+action();
+    $('legTime').textContent=fmtTime(time+charge);
+    $('legTask').textContent=task+' · '+Math.abs(Math.round(d))+' m';
+    $('fareLive').textContent='服務 '+points()+'　'+status;
+    $('legProgress').style.transform='scaleX('+((index+hold/dwell())/route.via.length)+')';
+  }
+
   let route=null, index=0, distanceLeft=0, time=0, charge=0, hold=0, style=0, splits=[], started=false;
   let tab=0, origin='title', prev=0, feedback='', until=0, misses=0;
   const gate=new THREE.Group();scene.add(gate);gate.visible=false;
@@ -4794,25 +5187,37 @@ const trip=(()=>{
   }
   const active=()=>!!route;
   const current=()=>route.via[index];
-  const center=()=>route.slalom?(index%2?4.78:1.79):route.stop?3.45:0;
-  const width=()=>route.slalom?3.38:route.stop?6.5:14.65;
+  const center=()=>route.fare?4.52:route.slalom?(index%2?4.78:1.79):route.stop?3.45:0;
+  const width=()=>route.fare?4.1:route.slalom?3.38:route.stop?6.5:14.65;
   function mark(){
     const i=current(), offset=center(), w=width(), stop=!!route.stop;
     gate.visible=true; gate.position.set(rx[i]+nx[i]*offset,re[i]+.028,rz[i]+nz[i]*offset);
     gate.rotation.set(-Math.atan2(re[(i+1)%M]-re[(i+M-1)%M],2*SEG),roadYaw(i),0,'YXZ');
-    aqua.color.set(stop?'#ffbf25':'#31edff');
+    if(station)station.group.visible=false;
+    if(route.fare)markService(i);
+    header.visible=line.visible=label.visible=true;
+    aqua.color.set(route.fare?'#54ffdf':stop?'#ffbf25':'#31edff');
+    goal.material.color.set(route.fare?'#49e6b4':'#ffd564');
+    pad.material=route.fare?white:aqua;
     header.scale.x=line.scale.x=pad.scale.x=goal.scale.x=w;
-    pad.scale.z=stop ? 0.12:.53;goal.scale.z=16;goal.visible=stop;
+    const length=route.fare?12:16;
+    pad.scale.z=stop ? 0.12:.53;goal.scale.z=length;goal.visible=stop;
     label.scale.setScalar(Math.min(1,w/5.8));
     for(const {side,pole,casing,flag,curb,end} of parts){
+      pole.visible=casing.visible=flag.visible=!route.fare;
+      curb.scale.z=length/16;
+      end.position.z=side*length/2;
       for(const b of [pole,casing,flag,curb]) b.position.x=side*w/2;
       curb.visible=end.visible=stop;end.scale.x=w;
     }
     const g=gLabel.image.getContext('2d');
     g.fillStyle='#102033';g.fillRect(0,0,768,128);
-    g.fillStyle=stop?'#ffcf47':'#58f2ff';g.textAlign='center';g.textBaseline='middle';
+    g.fillStyle=route.fare?'#80ffe0':stop?'#ffcf47':'#58f2ff';g.textAlign='center';g.textBaseline='middle';
     g.font='italic 900 80px sans-serif';
-    g.fillText((stop?'STOP':index===route.via.length-1?'FINISH':'GATE')+'   '+(index+1)+' / '+route.via.length,384,66);
+    if(route.fare){
+      g.font='900 78px '+ZH;
+      g.fillText(route.names[index]+'　'+action(),384,64,730);
+    }else g.fillText((stop?'STOP':index===route.via.length-1?'FINISH':'GATE')+'   '+(index+1)+' / '+route.via.length,384,66);
     gLabel.needsUpdate=true;
   }
   function drawRoute(c,r,from,count,thick){
@@ -4822,7 +5227,7 @@ const trip=(()=>{
       const k=(from+j)%M,x=(rx[k]+1400)*MAPS,y=(rz[k]+1400)*MAPS;
       if(j===0)c.moveTo(x,y);else c.lineTo(x,y);
     }
-    c.strokeStyle=r.stop?'#ffce43':'#33edff';c.lineWidth=thick;c.stroke();c.restore();
+    c.strokeStyle=r.fare?'#61ffe6':r.stop?'#ffce43':'#33edff';c.lineWidth=thick;c.stroke();c.restore();
   }
   function pin(c,i,fill,r){
     c.beginPath();c.arc((rx[i]+1400)*MAPS,(rz[i]+1400)*MAPS,r,0,2*Math.PI);
@@ -4831,14 +5236,14 @@ const trip=(()=>{
   function mini(c){
     if(route){
       drawRoute(c,route,index?route.via[index-1]:route.start,index+1,7);
-      pin(c,current(),'#ffce43',9);
+      pin(c,current(),route.fare?'#61ffe6':'#ffce43',9);
     }
     const p=paceGhost.pose;
     if(p){c.beginPath();c.arc((p.x+1400)*MAPS,(p.z+1400)*MAPS,5,0,Math.PI*2);c.fillStyle='#4ff6ff';c.strokeStyle='#11223a';c.lineWidth=2;c.fill();c.stroke();}
     for(const light of trafficCtl.crossings) pin(c,light.i,({red:'#ff4964',green:'#6effaa',yellow:'#ffcd45'})[light.phase],5);
   }
   function showMap(){
-    const c=$('routeMap').getContext('2d'),r=paths[tab];
+    const c=$('routeMap').getContext('2d'),r=lines()[tab];
     c.save();c.setTransform(.303,0,0,.303,-5,-21);
     c.drawImage(mapBase,0,0);
     c.lineWidth=1;c.strokeStyle='#eaf8ff10';
@@ -4859,18 +5264,43 @@ const trip=(()=>{
   }
   function select(k){
     tab=k;
-    const r=paths[k], pb=best[r.id];
+    const r=lines()[k], pb=scoresFor(r);
     for(const [i,b] of Array.from($('paths').children).entries()) b.setAttribute('aria-pressed',i===k);
     $('routeName').textContent=r.name;
     paceGhost.badge($('routeName'),r.id);
-    $('routeText').textContent=r.hint;
+    $('routeText').textContent=r.fare?r.guest+'　'+r.hint:r.hint;
     const length=((r.via.at(-1)-r.start+M)%M||M)*SEG;
     $('routeInfo').textContent=(length/1000).toFixed(2)+' km  ／  '+r.via.length+' 站  ／  '+(pb?'最佳 '+fmtTime(pb.time):'尚未完成');
-    $('routeTimes').textContent='★★★  '+fmtTime(r.targets[0])+'    ★★  '+fmtTime(r.targets[1])+'    ★  完成';
-    $('depart').textContent=r===route?'重新出發':route?'換線出發':'出發';
+    $('routeTimes').textContent=r.fare?'基本車資 $'+r.fare+'　★★★ 85 分　★★ 65 分':'★★★  '+fmtTime(r.targets[0])+'    ★★  '+fmtTime(r.targets[1])+'    ★  完成';
+    $('depart').textContent=r===route?'重新出發':route?'換線出發':r.fare?'接單出發':'出發';
     showMap();
   }
-  function open(result=false){
+  function fillBoard(isTaxi,k){
+    taxi=isTaxi;
+    const list=lines();
+    $('routes').classList.toggle('taxi',taxi);
+    $('fareTab').setAttribute('aria-pressed',taxi);
+    $('journeyTab').setAttribute('aria-pressed',!taxi);
+    $('daily').hidden=taxi;$('fareCash').hidden=!taxi;
+    $('fareCash').textContent='完成 '+fmt(fares.rides||0)+' 趟　累積車資 $'+fmt(fares.income||0);
+    $('routeStars').textContent='★ '+list.reduce((n,r)=>n+(scoresFor(r)?.stars||0),0)+' / '+(3*list.length);
+    const daily=morning(),today=paths[daily%paths.length];
+    const done=store.get('tripDay',-1)===daily;
+    $('daily').textContent='今日路線　'+today.name+(done?'　✓ 已領取':'　＋2,000 分');
+    $('paths').replaceChildren();
+    list.forEach((r,i)=>{
+      const b=document.createElement('button'),n=scoresFor(r)?.stars||0;
+      b.innerHTML='<i>0'+(i+1)+'</i><strong>'+r.name+'</strong><small>'+r.type+'</small><b>'+'★'.repeat(n)+'<em>'+'★'.repeat(3-n)+'</em></b>';
+      if(paceGhost.has(r.id))b.dataset.pace='';
+      b.onclick=()=>select(i);$('paths').append(b);
+    });
+    select(k);
+  }
+  function switchList(isTaxi){
+    if(taxi===isTaxi)return;
+    fillBoard(isTaxi,Math.max(0,(isTaxi?shifts:paths).indexOf(route)));
+  }
+  function open(result=false,isTaxi=route?!!route.fare:false,k=0){
     if(!['title','drive','pause'].includes(state)) return;
     origin=state;
     freeze('board'); $('routes').hidden=false;
@@ -4878,33 +5308,28 @@ const trip=(()=>{
     $('routes').classList.toggle('finished',result);
     $('routeClose').textContent=origin==='title'?'回主畫面':result?'繼續兜風':'返回';
     $('free').hidden=!active();$('result').hidden=!result;
-    const daily=morning(),today=paths[daily%paths.length];
-    const done=store.get('tripDay',-1)===daily;
-    $('routeStars').textContent='★ '+paths.reduce((n,r)=>n+(best[r.id]?.stars||0),0)+' / '+(3*paths.length);
-    $('daily').textContent='今日路線　'+today.name+(done?'　✓ 已領取':'　＋2,000 分');
-    $('paths').replaceChildren();
-    paths.forEach((r,i)=>{
-      const b=document.createElement('button'),n=best[r.id]?.stars||0;
-      b.innerHTML='<i>0'+(i+1)+'</i><strong>'+r.name+'</strong><small>'+r.type+'</small><b>'+'★'.repeat(n)+'<em>'+'★'.repeat(3-n)+'</em></b>';
-      if(paceGhost.has(r.id))b.dataset.pace='';
-      b.onclick=()=>select(i);$('paths').append(b);
-    });
-    select(tab);
+    $('free').textContent=route?.fare?'結束勤務':'結束旅程';
+    const selected=route?(isTaxi?shifts:paths).indexOf(route):result?tab:k;
+    fillBoard(isTaxi,Math.max(0,selected));
     (result?$('depart'):$('paths').children[tab]).focus({preventScroll:true});
   }
   function close(){
     $('routes').hidden=true;
-    if(origin==='title'){ state='title'; $('title').inert=false; $('titleRoutes').focus(); }
+    if(origin==='title'){ state='title'; $('title').inert=false; $(taxi?'titleTaxi':'titleRoutes').focus(); }
     else if(origin==='pause'){ freeze('pause');$('pTrips').focus(); }
     else showDrive();
   }
   function cancel(){
     paceGhost.cancel();
+    if(station)station.group.visible=false;
+    service=null;$('leg').classList.remove('fare');$('fareLive').hidden=true;
     route=null; gate.visible=false; $('leg').hidden=true; $('hud').classList.remove('tour');
   }
   function launch(){
     clearRun(); roadside.clear(); tutorial.hide(); showDrive();
-    route=paths[tab]; index=time=charge=hold=style=misses=until=0;started=false;splits=[];
+    route=lines()[tab]; index=time=charge=hold=style=misses=until=0;started=false;splits=[];
+    $('leg').classList.toggle('fare',!!route.fare);$('fareLive').hidden=!route.fare;
+    service=route.fare?{rough:0,fast:0,late:0,photo:0,faults:0,until:0,advice:''}:null;
     placeCarAt(route.start);trafficCtl.restart();car.boost=1; snapCam();
     prev=distanceLeft=distance(route.start,current());
     $('leg').hidden=false; $('hud').classList.add('tour'); $('hint').classList.add('fade');
@@ -4916,13 +5341,16 @@ const trip=(()=>{
   }
   function penalty(amount,reason){
     if(!route) return;
+    if(service)service.faults+=amount*4;
     charge+=amount; note(reason+' ＋'+amount+' 秒');
     if(reason==='重置')paceGhost.markCut();
     if(reason==='重置'){hold=0;prev=distanceLeft=distance(anchor(),current());}
   }
   function finish(){
     const score=time+charge, day=morning(), r=route;
+    if(r.fare)return fareResult(r,score);
     const stars=1+Number(score<=r.targets[1] && (!r.style||style>=350))+Number(score<=r.targets[0] && (!r.style||style>=1200));
+    Object.assign(best,store.get('trips',{}));
     const pb=best[r.id], record=!pb||score<pb.time;
     const bonus=paths[day%paths.length]===r && store.get('tripDay',-1)!==day;
     if(bonus) store.set('tripDay',day);
@@ -4938,10 +5366,14 @@ const trip=(()=>{
     tab=paths.indexOf(r); cancel(); open(true);
   }
   function anchor(){return index ? route.via[index-1] : route.start;}
+  function aligned(q){
+    return q.i>=0 && Math.sin(car.heading)*tx[q.i]+Math.cos(car.heading)*tz[q.i]>.87;
+  }
   function step(dt){
     if(!started && car.speed<.05 && !car.thr && !car.braking)return;
     started=true;time+=dt;
     const q=roadQuery(car.x,car.z);
+    if(service)serve(dt);
     if(route.limit && car.speed*3.6>route.limit+.5) charge+=dt;
     if(q.i<0){hold=0;prev=Infinity;return;}
     const d=distanceLeft=distance(q.t,current());
@@ -4949,12 +5381,17 @@ const trip=(()=>{
     if(route.style && q.d<7.38) style+=driftPoints(dt);
     const cross=prev>0 && d<=0 && prev-d<2 && tx[q.i]*car.vx+tz[q.i]*car.vz>0;
     prev=d;
-    if(route.stop) hold=inLane && Math.abs(d)<=8 && car.speed<.6 ? hold+dt : 0;
+    if(route.stop){
+      const stopped=service ? aligned(q) && Math.abs(d)<=6 && car.speed<.32 : Math.abs(d)<=8 && car.speed<.6;
+      hold=inLane && stopped ? hold+dt : 0;
+    }
     else if(cross && !inLane){misses++;note('偏離門線，請退回補過');}
-    if(route.stop ? hold<1 : !(inLane && cross))return;
+    if(route.stop ? hold<dwell() : !(inLane && cross))return;
+    if(service && action()==='拍照')service.photo=Math.max(0,Math.abs(d)-1.5)*4;
     splits.push(time+charge);
-    const pb=best[route.id]?.splits?.[index];
+    const pb=scoresFor(route)?.splits?.[index];
     note(pb!=null?(pb>=time+charge?'領先 ':'落後 ')+Math.abs(time+charge-pb).toFixed(1)+' 秒':route.stop?'停靠完成':'通過檢查點');
+    if(service)note(index?'取景完成':'乘客已上車');
     hold=0;index++;
     if(index===route.via.length){finish();return;}
     prev=distanceLeft=distance(q.t,current());mark();
@@ -4965,6 +5402,7 @@ const trip=(()=>{
     notice.hidden=!text;notice.textContent=text;
     if(!route) return;
     const d=distanceLeft, speed=car.speed*3.6, q=roadQuery(car.x,car.z);
+    if(service)return serviceHud(q);
     const reverse=d<-(route.stop?8:0);
     let task=route.stop?'靠右停穩 1 秒':route.slalom?(index%2?'靠右穿門':'靠中線穿門'):route.style?'甩尾 '+Math.floor(style)+' 分':'穿越拱門';
     if(route.stop && Math.abs(d)<=8) task=Math.abs(q.side-center())>width()/2?'靠右進入黃區':hold>0?'停靠 '+Math.floor(hold*100)+'%':'拉手煞車停穩';
@@ -4979,12 +5417,15 @@ const trip=(()=>{
     $('legTask').textContent=info+' · '+Math.abs(Math.round(d))+' m';
     $('legProgress').style.transform='scaleX('+((index+hold)/route.via.length)+')';
   }
+  $('fareTab').onclick=()=>switchList(true);
+  $('journeyTab').onclick=()=>switchList(false);
+  $('titleTaxi').onclick=()=>open(false,true);
   $('depart').onclick=launch; $('routeClose').onclick=close;
   $('free').onclick=()=>{cancel();showDrive();};
   $('daily').onclick=()=>select(morning()%paths.length);
   for(const k of ['pTrips','titleRoutes','roadTrips']) $(k).onclick=()=>open();
   return {open,close,step,hud,cancel,penalty,anchor,mini,
-    scores:()=>paths.map(r=>({name:r.name,stars:best[r.id]?.stars||0,best:best[r.id]?.time})),
+    scores:()=>[...shifts,...paths].map(r=>({name:r.name,stars:scoresFor(r)?.stars||0,best:scoresFor(r)?.time})),
     get active(){return active();},get index(){return index;},get distance(){return distanceLeft;},
     get style(){return style;},get time(){return time;},get charge(){return charge;},get stop(){return !!route?.stop;},get lane(){return route?center():0;}};
 })();
@@ -5159,7 +5600,7 @@ $('pCam').onclick=cycleCam;
 $('pSound').onclick=()=>audio.setOn(!audio.on);
 $('pReset').onclick=()=>{ togglePause(); resetCar(); };
 $('pTitle').onclick=()=>{
-  clearInput(); trip.cancel(); clearRun(); tutorial.hide(); roadside.clear();
+  atlas.clear();clearInput(); trip.cancel(); clearRun(); tutorial.hide(); roadside.clear();
   $('pause').hidden=true; state='title';
   $('title').classList.remove('hide'); $('title').inert=false;
   car.boost=1; placeCarAt(spawn); snapCam();
@@ -5302,24 +5743,25 @@ const climate=(()=>{
   glass.position.set(0,.065,-1.07);glass.scale.set(1.95,.944,1);
   camera.add(glass);
 
-  function step(dt=0){
+  function step(dt=0,replay){
+    const selected=replay?.weather??choice;
     const quiet=reduce || muted.matches;
     const inCabin=camMode===4 && !cam.back && state!=='title';
     const running=state==='drive',key=trip.active,period=114;
     const disabled='', nativeRain=false;
-    if(choice==='rain'||choice==='cycle'){
-      const q=roadQuery(car.x,car.z);
+    if(selected==='rain'||selected==='cycle'){
+      const q=roadQuery(replay?.x??car.x,replay?.z??car.z);
       covered=q.i>=0 && q.d<ROAD_HALF+1 ? smooth((GALLERY_HALF+2-idxDist(q.t,galleryMid))/5) : 0;
     }else covered=0;
-    if(key!==current){current=key;phase=0;}
+    if(!replay && key!==current){current=key;phase=0;}
     if(!photo && running)phase=(phase+dt)%period;
     if(!photo && !quiet) clock.value+=dt;
-    const dynamic=choice==='cycle', timer=phase/period;
+    const dynamic=selected==='cycle', timer=(replay?.phase??phase)/period;
     const shower=smooth((timer-.12)/.13)*(1-smooth((timer-.52)/.17));
     const mist=smooth((timer-.49)/.17)*(1-smooth((timer-.84)/.15));
     const moisture=smooth((timer-.14)/.17)*(1-smooth((timer-.62)/.36));
-    const intensity=disabled ? 0 : dynamic ? shower : choice==='rain' || choice==='auto' && nativeRain ? 1 : 0;
-    const haze=disabled ? 0 : dynamic ? mist : choice==='fog' ? 1 : 0;
+    const intensity=disabled ? 0 : dynamic ? shower : selected==='rain' || selected==='auto' && nativeRain ? 1 : 0;
+    const haze=disabled ? 0 : dynamic ? mist : selected==='fog' ? 1 : 0;
     const cloud=clamp(intensity*.89+haze*.73,0,1);
     liquid.value=disabled ? 0 : dynamic ? moisture : intensity;
     const label=intensity>.18 ? '陣雨' : haze>.18 ? '薄霧' : liquid.value>.1 ? '雨後' : '晴朗';
@@ -5355,7 +5797,7 @@ const climate=(()=>{
     fallCenter.value.copy(camera.position);
   }
   return {options,step,liquid,clock,roadTint,
-    get mode(){return choice;},
+    get mode(){return choice;},get phase(){return phase;},
     get status(){return description;},
     get wet(){return liquid.value;},
     get rain(){return spray.value;},
@@ -5372,12 +5814,30 @@ const climate=(()=>{
 
 addEventListener('resize',fitView); fitView();
 const clock=new THREE.Clock(); let elapsed=0;
+const atlas=window.createRoadGuide({
+  THREE,scene,car,trip,rx,rz,re,tx,tz,roadQuery,mapBase,store,SEG,toast,temple:templeIdx,gorge:tarokoIdx,
+  available:()=>!tutorial.on && (state==='drive'||state==='pause'),
+  pause(){
+    const before=state;
+    if(state==='drive')freeze('guide');else clearInput();
+    return before;
+  },
+  resume(before){
+    clearInput();
+    if(before==='drive' && state==='guide'){
+      if(document.hidden)freeze('pause');else showDrive();
+    }
+    clock.getDelta();
+  },
+  reduced:()=>driverPrefs.motion
+});
 function frame(){
   requestAnimationFrame(frame);
   const raw=clock.getDelta(), dt=Math.min(raw,.1);
   if(club.active){club.renderFrame();return;}
   club.frameTime(raw);
-  if(paceGhost.reviewing)return;
+  if(paceGhost.reviewing){paceGhost.pad();return;}
+  if(atlas.active){readInput();return;}
   const previous=state, inp=readInput();
   if(club.active || state!==previous) return;
   if(state==='pause' || state==='board'){
@@ -5397,12 +5857,13 @@ function frame(){
       if(trip.active) trip.step(step);
       if(state!=='drive') return;
     }
-    updateSkills(dt); roadside.step(dt); updateHud(); tutorial.update(dt,inp);
+    updateSkills(dt); roadside.step(dt); atlas.update(elapsed); updateHud(); tutorial.update(dt,inp);
     if(trip.active)paceGhost.capture(trip.time);
     trip.hud();
   } else updateTraffic(dt,elapsed);
   animateScenery(elapsed);
   syncCar(dt); updateSmoke(dt);
+  ride.trail(dt,player,car.fwd,state==='drive' && car.grounded && car.onRoad ? climate.wet : 0,canvas.height);
   updateCamera(dt,elapsed);
   climate.step(dt);
   if(trip.active)paceGhost.tick(trip.time);
@@ -5437,6 +5898,7 @@ const club=(()=>{
       camera.layers.enable(1);
       root.position.set(car.x,car.y,car.z);
       root.rotation.set(-car.pitch,car.heading,-car.roll,'YXZ');
+      snapshot.pin=atlas.pin.visible;atlas.pin.visible=false;
       snapshot.boost=gradePass.uniforms.uBoost.value;snapshot.blur=gradePass.uniforms.uSpeed.value;
       gradePass.uniforms.uBoost.value=gradePass.uniforms.uSpeed.value=0;
     }else{
@@ -5448,11 +5910,12 @@ const club=(()=>{
       sky.position.copy(snapshot.sky);
       gradePass.uniforms.uBoost.value=snapshot.boost;gradePass.uniforms.uSpeed.value=snapshot.blur;
       climate.step(0);
+      atlas.pin.visible=snapshot.pin;
       snapshot=null;
     }
   }
   return window.createDriverClub({
-    drive:true,store,pace:paceGhost,atelier,climate,pref:driverPrefs,canvas:$('gl'),camera,
+    drive:true,store,pace:paceGhost,atelier,climate,pref:driverPrefs,canvas:$('gl'),camera,pedals:touch,
     studio,
     draw(){
       sky.position.copy(camera.position);
@@ -5471,7 +5934,7 @@ const club=(()=>{
         fitView();
       }
     },
-    reserved:['KeyB','KeyT','KeyR','KeyP','KeyM','KeyJ','KeyO','KeyK'],
+    reserved:['KeyN','KeyL','KeyB','KeyT','KeyR','KeyP','KeyM','KeyJ','KeyO','KeyK'],
     model:()=> 'TW-9 Formosa GT',
     place:()=>REGIONS[regionAt(car.x,car.z)].zh+'   /   '+TIMES[timeIdx].label,
     size:()=>7.05,eye:()=>.76,yaw:()=>car.heading,
@@ -5502,7 +5965,7 @@ const club=(()=>{
 if (location.hash === '#dev') {
   renderer.info.autoReset=false;
   window.dev = {
-  club,atelier,climate,
+  club,atelier,climate,ride,atlas,
   paceGhost,
     car, M, landmarks: { taroko: tarokoIdx, gallery: galleryMid, temple: templeIdx, city: cityIdxs[Math.floor(cityIdxs.length * 0.5)], trap: trapIdx, drift: driftA },
     snap(i, dir = 1) { placeCarAt(i,dir); snapCam(); },
@@ -5514,6 +5977,11 @@ if (location.hash === '#dev') {
   };
 }
 state = 'title';
+function linkedFare(){
+  const i=['#taxi-city','#taxi-coast','#taxi-gorge'].indexOf(location.hash);
+  if(state==='title' && (i>=0 || location.hash==='#taxi'))trip.open(false,true,Math.max(0,i));
+}
+linkedFare();addEventListener('hashchange',linkedFare);
 $('loading').classList.add('hide');
 frame();
 </script>

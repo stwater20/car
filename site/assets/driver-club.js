@@ -5,19 +5,29 @@ window.createDriverClub = function createDriverClub(game) {
   const {drive, store, pace, atelier, climate, canvas} = game;
   const $ = id => document.getElementById(id);
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
-  const defaultPrefs = {quality:'auto', steer:100, dead:10, volume:100, engine:100, left:false,
-    motion:matchMedia('(prefers-reduced-motion:reduce)').matches, contrast:false, fps:false, keys:{}};
+  const defaultPrefs = {quality:'auto', response:'normal', limit:0, steer:100, dead:10, volume:100, engine:100, left:false,
+    motion:matchMedia('(prefers-reduced-motion:reduce)').matches, feather:true, contrast:false, fps:false, keys:{}};
   const pref = game.pref;
   const stored=store.get('clubOptions',{}) || {};
   Object.assign(pref,defaultPrefs,{keys:{}});
-  for(const k of ['left','motion','contrast','fps']){
+  for(const k of ['left','motion','contrast','fps','feather']){
     if(typeof stored[k]==='boolean')pref[k]=stored[k];
   }
   for(const [k,a,b] of [['steer',60,150],['dead',4,26],['volume',0,100],['engine',0,100]]){
     if(Number.isFinite(stored[k]))pref[k]=clamp(stored[k],a,b);
   }
   if(['low','high','auto'].includes(stored.quality))pref.quality=stored.quality;
+  if(['normal','smooth','sport'].includes(stored.response))pref.response=stored.response;
+  const limits=[0,40,60,80];
   const persist = () => store.set('clubOptions',pref);
+  if(drive && limits.includes(stored.limit))pref.limit=stored.limit;
+  function setLimit(value) {
+    if(pref.limit!==value){pref.limit=value;persist();}
+    const signal=$('limitSignal');
+    signal.hidden=!value;
+    signal.textContent=value?'LIM '+value:'';
+  }
+  if(drive && $('limitSignal'))setLimit(pref.limit);
   const fmt = n => Math.round(n).toLocaleString('zh-TW');
   const time = n => {
     const t=Math.round(n*100);
@@ -346,6 +356,14 @@ window.createDriverClub = function createDriverClub(game) {
     toggle(ghost,'顯示幽靈車',pace.enabled,on=>pace.setEnabled(on)).id='clubGhost';
     text(ghost,exam?'考照不顯示幽靈車。':(pace.lastTime?'目前最佳 '+time(pace.lastTime)+'。':'')+
       (drive?'零罰時完成旅程':'無輔助、無罰單完成關卡')+'，下次就能跟自己的最佳紀錄比賽。');
+    const response=choices('駕駛調校',[['normal','標準'],['smooth',drive?'舒適':'精細'],['sport','靈敏']],pref.response,
+      v=>{pref.response=v;persist();});
+    text(response,drive?'舒適讓起步與轉向更平順，適合載客。靈敏讓油門和方向盤更快回應。':
+      '精細限制低速挪車的速度，慢行時約 1 km/h。靈敏加快起步和打方向盤的反應。場考維持標準調校。');
+    if(drive){
+      const cap=choices('限速輔助',limits.map(v=>[String(v),v?v+' km/h':'關閉']),String(pref.limit),v=>setLimit(+v));
+      text(cap,'按 L 或點時速表循環切換。接近設定速度會收油，超速時會逐漸減速。啟用時無法噴射。');
+    }
     choices('畫面品質',[['auto','自動'],['low','流暢'],['high','精緻']],pref.quality,v=>{pref.quality=v;apply('quality');});
     const display=block('顯示輔助');
     for(const [field,title] of [['contrast','強化儀表與提示對比'],['motion','減少晃動與閃光'],['fps','顯示畫面更新率']]){
@@ -361,7 +379,9 @@ window.createDriverClub = function createDriverClub(game) {
     slider(control,'轉向反應',pref.steer,60,150,n=>{pref.steer=n;apply('steer');}).dataset.pref='steer';
     slider(control,'搖桿死區',pref.dead,4,26,n=>{pref.dead=n;apply('dead');}).dataset.pref='dead';
     toggle(control,'左手踩踏板',pref.left,n=>{pref.left=n;apply('left');}).dataset.pref='left';
-    text(control,drive?'手把 RT 油門、LT 煞車、A 甩尾、B 加速、X 鳴笛、Y 視角。':'手把 RT 前進、LT 倒車、A 煞車、LB 慢行、X 鳴笛、Y 丟東西。');
+    toggle(control,'滑動微調油門',pref.feather,n=>{pref.feather=n;persist();}).dataset.pref='feather';
+    text(control,'按住油門向上滑可減輕力道，往下滑恢復。'+(drive?'煞車踏板也能微調。':'倒車也能微調，場考維持原操作。'));
+    text(control,drive?'手把 RT 油門、LT 煞車、A 甩尾、B 加速、X 鳴笛、Y 視角。十字左開導航、右切換限速。':'手把 RT 前進、LT 倒車、A 煞車、LB 慢行、X 鳴笛、Y 丟東西。');
     const binding=block('自訂鍵盤');
     text(binding,'點選功能後按英數鍵，Esc 取消。方向鍵也能隨時駕駛。');
     const btns=text(binding,'','div');btns.className='clubKeys';
@@ -378,6 +398,7 @@ window.createDriverClub = function createDriverClub(game) {
     const storage=block('管理設定');
     button(storage,'恢復預設設定',()=>{
       Object.assign(pref,defaultPrefs,{keys:{}});
+      if(drive)setLimit(0);
       climate.setMode('auto');pace.setEnabled(true);game.sound(true);apply('quality');rerender();
     });
     text(storage,'不影響車庫、成就或最佳成績。紀錄存放於此瀏覽器。');
@@ -605,8 +626,32 @@ window.createDriverClub = function createDriverClub(game) {
     }
     camera.setViewOffset(w,h,-offsetX,offsetY,w,h);game.draw();
   }
+  // A tap always gives the original full pedal. Dragging a captured touch
+  // upward feathers that pedal without affecting the other finger's turn.
+  for(const name of drive?['gas','brake']:['fwd','rev']){
+    const btn=document.querySelector('.tb[data-k="'+name+'"]');
+    let id=null, y=0;
+    btn.addEventListener('pointerdown',e=>{
+      delete btn.dataset.pressure;
+      id=e.pointerId;y=e.clientY;
+    });
+    btn.addEventListener('pointermove',e=>{
+      if(!pref.feather || game.exam() || e.pointerId!==id || !btn.classList.contains('act'))return;
+      const value=1-clamp((y-e.clientY-9)/clamp(innerHeight*.15,65,112),0,.88);
+      game.pedals[name]=value;
+      if(value<.999)btn.dataset.pressure=Math.round(value*100)+'%';
+      else delete btn.dataset.pressure;
+    });
+    btn.addEventListener('lostpointercapture',e=>{
+      if(id===e.pointerId){delete btn.dataset.pressure;id=null;}
+    });
+  }
   apply('init');
   return {open,close,tick,record,resolve,label,updateLabels,frameTime,renderFrame,
+    cycleLimit(){
+      setLimit(limits[(limits.indexOf(pref.limit)+1)%limits.length]);
+      return pref.limit;
+    },
     yielded(){book.respond++;},
     get active(){return active;}, get pref(){return pref;}};
 };

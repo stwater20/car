@@ -86,6 +86,18 @@ def check():
     duties = re.findall(r"id:\s*'([a-z]+)',\s*name:", district)
     assert len(duties) == len(set(duties)) == 3, duties
     actions.update({'dispatch', 'daily'})
+    academy = game.split('const ACADEMY=[', 1)[1].split('];', 1)[0]
+    lessons = re.findall(r"id:\s*'([a-z]+)',\s*name:", academy)
+    assert len(lessons) == len(set(lessons)) == 3, lessons
+    assert 'play/#academy' in pages[ORIGIN].links
+    actions.add('academy')
+    actions.update('academy-' + slug for slug in lessons)
+    drive = (SITE / 'drive/index.html').read_text()
+    fares = re.findall(r"id:\s*'(taxi-[a-z]+)',\s*name:", drive)
+    assert len(fares) == len(set(fares)) == 3, fares
+    assert 'drive/#taxi' in pages[ORIGIN].links
+    assert all("'#" + slug + "'" in drive for slug in ['taxi', *fares])
+    drive_actions = pages[ORIGIN + 'drive/'].ids | {'taxi', *fares}
     for slug in duties:
         action = 'duty-' + slug
         actions.add(action)
@@ -137,7 +149,7 @@ def check():
             target = ORIGIN + u.path.lstrip('/')
             if target in pages:
                 if u.fragment:
-                    options = actions if target == ORIGIN + 'play/' else pages[target].ids
+                    options = {ORIGIN + 'play/': actions, ORIGIN + 'drive/': drive_actions}.get(target, pages[target].ids)
                     assert u.fragment in options, (url, link)
             else:
                 assert (SITE / u.path.lstrip('/')).is_file(), (url, link)

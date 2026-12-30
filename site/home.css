@@ -517,6 +517,12 @@ kbd { font: 700 .9em/1.25 system-ui, sans-serif; padding: 2px 6px; background: #
 .duty-links { display:grid; gap:10px }
 .duty-links .primary { color:#09140f }
 .duty-links .button { width:100%; min-height:44px; padding:10px 15px; white-space:nowrap }
+.solo-routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr)); gap:var(--gap); margin-top:var(--gap) }
+.solo-routes a { --accent:var(--go); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 5%; border-left:4px solid var(--accent); background:#11182b }
+.solo-routes a + a { --accent:#6feaf4 }
+.solo-routes a:is(:hover,:focus-visible) { background:#1b2540 }
+.solo-routes .icon { color:var(--accent) }
+.solo-routes p { margin-top:3px; font-size:15px; color:#d1d9e6; line-height:1.6 }
 @media(max-width:860px) {
   .duty-banner { grid-template-columns:1fr; gap:12px; padding:15px 5% 18px }
   .duty-links { grid-template-columns:1fr 1fr }
