@@ -70,7 +70,7 @@ window.createRide = function createRide(THREE, scene, prefs, highway) {
     cursor=fractional=alive=0; spray.visible=false;
   }
   const forward=new THREE.Vector3();
-  function trail(dt, model, speed, wet, pixels) {
+  function trail(dt, model, speed, wet, pixels, pool=0) {
     if(prefs.motion || prefs.quality==='low' || !wet){
       clear();return;
     }
@@ -79,7 +79,7 @@ window.createRide = function createRide(THREE, scene, prefs, highway) {
     const {root,wheels}=model;
     forward.set(0,0,1).applyQuaternion(root.quaternion);
     const s=forward.x,c=forward.z;
-    fractional+=strength*dt*(highway?740:260);
+    fractional+=strength*dt*(highway?740:260)*(1+1.65*pool);
     const n=Math.floor(fractional);
     fractional-=n;
     const random=Math.random;
@@ -93,14 +93,14 @@ window.createRide = function createRide(THREE, scene, prefs, highway) {
       positions[j]=root.position.x+s*z+c*x;
       positions[j+1]=root.position.y+.048+forward.y*z;
       positions[j+2]=root.position.z+c*z-s*x;
-      const kick=outward*(.27+random()*(highway?2:.82))*strength;
+      const kick=outward*(.27+random()*(highway?2:.82))*strength*(1+1.35*pool);
       const wake=-direction*random()*Math.min(3,Math.abs(speed)*.26);
       velocity[j]=s*wake+c*kick;
-      velocity[j+1]=(.62+random()*(highway?1.65:.83))*(.5+.5*strength);
+      velocity[j+1]=(.62+random()*(highway?1.65:.83))*(.5+.5*strength)*(1+1.24*pool);
       velocity[j+2]=c*wake-s*kick;
       life[k]=.12+random()*(highway ? .32:.17);
       age[k]=strength*(k%3===0 ? .44:.19);
-      radius[k]=(k%3===0 ? .023:.082)*(.65+random());
+      radius[k]=(k%3===0 ? .023:.082)*(.65+random())*(1+.62*pool);
     }
     alive=0;
     for(let k=0;k<count;k++){

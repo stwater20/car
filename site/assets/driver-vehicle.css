@@ -1,0 +1,14 @@
+/* In a straight-ahead cockpit view the working binnacle replaces the HUD
+   speed display. Keep pedals, high-contrast instruments and touch layouts. */
+@media (min-aspect-ratio: 7/5) and (min-width: 930px) and (min-height: 540px) {
+  body:not(.is-touch):not(.clubContrast) #hud.cockpit .speedo,
+  body:not(.is-touch):not(.clubContrast) #hud.driverSeat .dash {
+    opacity: 0;
+    pointer-events: none;
+  }
+  body:not(.is-touch):not(.clubContrast) #hud.cockpit .boost {
+    bottom: calc(env(safe-area-inset-bottom) + 4px);
+    max-width: 140px;
+  }
+  body:not(.is-touch) #hud.driverSeat .keys {display:none}
+}

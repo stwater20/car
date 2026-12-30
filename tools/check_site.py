@@ -109,7 +109,16 @@ def check():
     assert len(stages) == len(set(stages)) == 3, stages
     assert all("'#" + slug + "'" in drive for slug in ['rally', *stages])
     drive_actions.update(['rally', *stages])
-    for path, mode in [('play', 'trailer'), ('drive', 'rally')]:
+    worksites = (SITE / 'assets/driver-parking.js').read_text().split('const stages=')[1].split('].map')[0]
+    challenges = re.findall(r"\['([a-z]+)','", worksites)
+    assert len(set(challenges)) == 9 and 'yard' in challenges
+    actions.update({'parking', 'career'})
+    actions.update('parking-' + slug for slug in challenges)
+    drive_actions.update({'explore', 'career'})
+    for slug in ('drive', 'play'):
+        assert f'{slug}/#career' in pages[ORIGIN].links
+        assert 'careerOpen' in pages[ORIGIN + slug + '/'].ids
+    for path, mode in [('play', 'trailer'), ('drive', 'rally'), ('play', 'parking'), ('drive', 'explore')]:
         assert f'{path}/#{mode}' in pages[ORIGIN].links
         assert f'assets/stages/{mode}.webp' in pages[ORIGIN].links
     for slug in duties:

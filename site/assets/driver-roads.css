@@ -1,0 +1,54 @@
+#title .departures #driverCentre{grid-column:auto;justify-self:stretch}
+#title .departures #careerOpen{grid-column:1/-1}
+#explore{background:#063c42;color:#8bffea;border:1px solid #40baae;border-radius:8px;font:800 16px var(--f-zh);padding:7px 11px;min-height:40px;cursor:pointer}
+#explore:is(:hover,:focus-visible){background:#72ffe6;color:#092733}
+#district{color:#f6f7fc;background:#0c1424;border:1px solid #39465d;border-top:4px solid #6dfdd8;border-radius:11px;width:min(1020px,94vw);max-width:96vw;max-height:94dvh;overflow:auto;padding:clamp(14px,3vw,28px);touch-action:pan-y}
+#district::backdrop{background:#020817dc;backdrop-filter:blur(7px)}
+#district :is(header,nav,footer){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#district header{justify-content:space-between}
+#district h2{font:900 clamp(21px,3vw,31px) var(--f-zh);margin:0}
+#district i{color:#6dfdd8;font:italic 800 17px var(--f-display);letter-spacing:.09em}
+#district nav{margin-block:16px}
+#district footer{justify-content:flex-end;margin-top:15px}
+#district label{margin-left:auto;font:700 15px var(--f-zh);display:flex;gap:8px;align-items:center;cursor:pointer}
+#districtClock{accent-color:#4bf2db;width:19px;height:19px}
+#district button{border:1px solid #364863;background:#192940;color:#f5f7ff;font:750 16px var(--f-zh);cursor:pointer;border-radius:6px;min-height:44px;padding:7px 13px}
+#district button:focus-visible{outline:3px solid #ffbe67;outline-offset:2px}
+#district button:hover,#district button[aria-pressed=true]{color:#91ffe3;border-color:#6dfdd8;background:#12363b}
+#district #districtStart{color:#102033;background:#70f7da}
+#districtResult{font:800 18px var(--f-zh);background:#423320;color:#ffdfab;border-left:4px solid #ffac4c;padding:12px;margin-top:12px}
+#districtHint{color:#cbdbef;font:500 15px/1.6 var(--f-zh);margin:6px 0}
+.districtGrid{display:grid;grid-template-columns:1.38fr 1fr;gap:18px}
+#districtMap{width:100%;height:auto;display:block;border-radius:6px;cursor:pointer}
+#districtPlaces{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-content:start}
+#districtPlaces small{display:block;font-size:14px;color:#ffce8f;margin-top:4px}
+#districtPlaces:has(small){grid-template-columns:1fr}
+#districtHUD{position:absolute;top:var(--top);left:var(--left);cursor:pointer;pointer-events:auto;min-width:188px;max-width:36vw;text-align:left;color:white;background:#071127e6;border:0;border-left:4px solid #80ffda;border-radius:3px;padding:7px 12px;font:700 16px/1.5 var(--f-zh)}
+#districtCue{display:block;color:#8bf7dd;font-size:14px}
+#hud:has(#districtHUD:not([hidden])) :is(.region,.clock){visibility:hidden}
+body:not(.is-touch) #hud:has(#districtHUD:not([hidden])) .road-actions{top:calc(var(--top) + 74px)}
+body.is-touch #districtHUD{top:calc(env(safe-area-inset-top) + 63px);font-size:14px;padding:4px 8px;min-width:156px;max-width:min(58vw,240px)}
+body.is-touch #districtCue{font-size:12px}
+@media(max-width:780px){
+ #district i{display:none}
+ #district button{font-size:14px;min-height:37px;padding:5px}
+ #district label,#districtHint{font-size:13px}
+ #district nav{gap:6px}
+ #explore{min-height:34px;font-size:14px;padding:5px 7px}
+}
+@media(max-width:680px) and (orientation:portrait){
+ .districtGrid{display:flex;flex-direction:column;gap:6px}
+ #districtPlaces{grid-template-columns:repeat(3,1fr);gap:5px}
+ #districtPlaces small{display:inline;margin-left:7px;font-size:12px}
+ #district footer{position:sticky;bottom:-14px;padding-block:7px;background:#0c1424}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #district :is(footer,nav){margin-block:7px}
+ #districtPlaces{grid-template-columns:repeat(3,1fr);gap:5px}
+ #districtPlaces:has(small){grid-template-columns:1fr}
+ #districtPlaces small{display:inline;margin-left:6px;font-size:11px}
+ #districtPlaces button{font-size:13px}
+ .districtGrid{grid-template-columns:1fr 1fr}
+ #districtMap{max-height:43dvh}
+ #districtHint{font-size:12px}
+}

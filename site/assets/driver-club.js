@@ -105,11 +105,12 @@ window.createDriverClub = function createDriverClub(game) {
     book.runs.length=Math.min(book.runs.length,80);
     const {newly}=achievements();
     save();
+    const earned=window.driverCareer?.reward({id,label,stars,clean})||'';
     const summary=$('clubMedal');
     if(summary){
       summary.hidden=false;
       summary.textContent=(newly.length?'獲得勳章　'+newly.join(' · '):'本週完成 '+(book.visits-book.monday.visits)+' 趟')+
-        (clean?'　✓ '+(drive?'零罰時':'無輔助完賽'):'')+'　›';
+        (clean?'　✓ '+(drive?'零罰時':'無輔助完賽'):'')+earned+'　›';
     }
   }
   function tick(dt,speed){

@@ -4,6 +4,7 @@
 
 瀏覽器就能玩的 3D 停車遊戲。12 個一般關卡結合倒車入庫、路邊停車、S 形前進與倒退、加油站、三點迴轉、夜市街道、山崖觀景台、B3 地下停車場與透天車庫。另有巷弄勤務、每日派車、環島集章、雨港夜班與駕照場考。
 
+- **[進階停車](https://car.sectools.tw/play/#parking)** 挑戰天空車庫、夜歸下坡、機械車塔、星光代泊、末班進站、冷鏈交貨、聯結車倒庫與搶停市集。八關共 24 星，另有不計星的自由練習場，可以放置車輛、路錐和停車格，自動保留配置。「真實駕駛」會鎖定駕駛座並關閉地圖、雷達與輔助線，暫停時也能切換。
 - **[拖車挑戰](https://car.sectools.tw/play/#trailer)** 開休旅車挑戰湖畔倒艇、果園轉運和燈會補給。小地圖會預測車頭和拖斗的路徑。把拖斗停進綠框一秒，牽引折角達 62° 會失敗。三關共 9 星，進度存在 `park.trailer`，累計 6 星解鎖珊瑚橙
 - **[精準駕訓](https://car.sectools.tw/play/#academy)** 在屏東跑道三段煞停、南投茶園折返和基隆夜港倒庫。三關共八個量測點，結算顯示停車偏移與角度誤差。9 顆星獨立存在 `park.academy`，累計 6 星解鎖極光靛
 - **[巷弄勤務](https://car.sectools.tw/play/#dispatch)** 提供專用車。開胖卡在社區門前停穩鳴笛，開小車取冰等魚販過街，再開小黃到戲院接客、倒進旅店送客、回到排班站。各趟可單獨挑戰，9 顆星獨立存在 `park.district`，累計 6 星解鎖金桔橘
@@ -22,6 +23,14 @@
 - **停車輔助**提供鏡像倒車顯影、隨前輪轉向的距離線、車頭、車尾與兩側雷達。雷達數字是車身離最近障礙的距離，進格提示則顯示超出車格幾公分。撞到後可倒轉 3 秒
 - 另有開放世界模式（花蓮海岸）
 - 手機可直向或橫向操作，左邊方向盤、右邊油門煞車
+
+## [共用單人生涯](https://car.sectools.tw/drive/#career)
+
+兩款遊戲會讀取同一個網站、同一個瀏覽器使用者的 `formosa.career`。初始資金 $12,000，完成挑戰可取得獎金和經驗值。每日、每週任務完成後到「駕照任務」領獎。升上 B 級、A 級分別開放購買 TW-6X Trail 和 TW-RS Apex。
+
+- 在「車市」買新車或中古車，回到主畫面的「收藏車庫」選車。GT 兩款共用，KEI-02 可在停好停滿使用，另四款可在花蓮使用。原本可開的旅行車與競技跑車仍可借用。
+- 「性能工坊」提供引擎、變速箱、輪胎、懸吊和煞車各三級升級。行駛會消耗燃油、累計磨損和髒汙，碰撞可能造成車損。可直接在工坊保養，也能開到南城的服務站。
+- 「帳本與存檔」可將兩款遊戲的進度與設定匯出成 JSON。換裝置前請先匯出，匯入時關閉其他遊戲分頁，先備份目的裝置的資料。按下確認後會取代兩款的本機進度並重新載入，沒有雲端同步。
 
 ## 單人車手中心
 
@@ -63,6 +72,9 @@
 
 自由兜風，或按「挑選旅程」挑戰七星潭追風、斷崖集章、花蓮夜市外送、山線穿針、太魯閣擺尾與 24 站花東環線。藍色拱門要依序通過，金色停靠區須靠右停穩一秒。成績、星等和最佳分段存於此瀏覽器的 `formosa.trips`。每日依台灣時間輪換一條路線，當日首次完成加 2,000 分。
 
+- **[花蓮南城](https://car.sectools.tw/drive/#explore)** 是花蓮主題的虛構縮比例路網。從地圖選擇九個景點或服務站，可直接前往或沿路導航。點左上路名重開地圖，可開關日夜循環，或在「單人挑戰」參加三場比賽。
+- **下車步行** 在自由駕駛時停穩，按 `E` 或點「下車」。用 WASD、方向鍵或螢幕按鈕在車旁移動，拖曳環顧。按 `Q` 開關駕駛座車門、`T` 開關後艙。在服務區停妥後下車可加油、洗車或維修。靠近車子按 `E` 上車，按 `Esc` 可直接返回。
+- **交通執法** 自由駕駛有定點與區間測速、巡邏、逆向、紅燈和違停檢查。收到攔查提示後請停穩兩秒。在禁止停車處下車，10 秒後開單，25 秒後開始拖吊。金額、時限和規則皆為遊戲設定。
 - **[山海拉力](https://car.sectools.tw/drive/#rally)** 在封閉路段挑戰七星潭變線、峽谷連彎和山脊髮夾。參考路書的彎向與建議時速，依序穿過橘門。漏門每次加 3 秒，三星需在時限內全數通過。成績存於 `formosa.rally`，累計 3、6、9 星分別獲得銅、銀、金盃和一次性風格分獎勵。
 - **[載客勤務](https://car.sectools.tw/drive/#taxi)** 有市區通勤、七星潭取景和峽谷專車。靠右停妥接送乘客，在海景台停滿三秒供拍照，山路注意急轉與急煞。服務分、收入與趟次存於 `formosa.fares`。
 - **環線導航** 在自由駕駛點小地圖，選擇五處景點之一或點選公路自訂目的地。沿金線前進，抵達金色標記後停穩就能取得景點章，存在 `formosa.stamps`。自訂地點不發章，進行旅程或載客時只能查看原路線。
@@ -114,7 +126,14 @@ NODE_PATH="$testdir/node_modules" node tools/test_trailer.cjs --built
 NODE_PATH="$testdir/node_modules" node tools/test_rally.cjs --built
 NODE_PATH="$testdir/node_modules" node tools/test_fleet.cjs --built --trips
 NODE_PATH="$testdir/node_modules" node tools/test_lights.cjs --built
+NODE_PATH="$testdir/node_modules" node tools/test_vehicle.cjs --built
+NODE_PATH="$testdir/node_modules" node tools/test_advanced.cjs --built
+NODE_PATH="$testdir/node_modules" node tools/test_roads.cjs --built
+NODE_PATH="$testdir/node_modules" node tools/test_career.cjs --built
+NODE_PATH="$testdir/node_modules" node tools/test_street.cjs --built --tow
 ```
+
+`test_vehicle.cjs` 檢查減速丘、四輪接地、雨天抓地力與曝光變化。`test_advanced.cjs` 與 `test_roads.cjs` 實駕進階停車和南城競速。`test_career.cjs` 驗證購車、改裝、存檔往返與特別版選車，高等級測試使用獨立的模擬進度。`test_street.cjs --tow` 測試下車、車門、三種服務、測速與拖吊。
 
 `test_drive.cjs` 以隔離的 Chrome 測試自由駕駛的鍵盤、模擬手把、多點觸控、碰撞、鳴笛、罰單與暫停。加上 `--built` 會讀取已建置的 `_site/drive/`，加上 `--trips` 會透過手把輸入依序開完六條旅程，約需八分鐘。
 

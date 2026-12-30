@@ -639,8 +639,12 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
 
 </style>
 <link rel="stylesheet" href="site/assets/driver-club.css">
+<link rel="stylesheet" href="site/assets/driver-career.css">
+<link rel="stylesheet" href="site/assets/driver-street.css">
 <link rel="stylesheet" href="site/assets/driver-lights.css">
+<link rel="stylesheet" href="site/assets/driver-vehicle.css">
 <link rel="stylesheet" href="site/assets/driver-rally.css">
+<link rel="stylesheet" href="site/assets/driver-roads.css">
 <link rel="stylesheet" href="site/assets/driver-atlas.css">
 <link rel="stylesheet" href="site/assets/driver-replay.css">
 
@@ -686,6 +690,7 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
     </svg>
     <div><strong>警察開單 <b id="ticketFine"></b></strong><span id="reason"></span></div>
   </aside>
+  <button id="districtHUD" hidden><strong id="districtNow"></strong><span id="districtCue"></span></button>
   <div id="leg" hidden>
     <div><strong id="legTitle"></strong><b id="legTime"></b></div>
     <span id="legTask"></span><span id="fareLive" hidden></span><span id="rallyCue"></span><i id="legProgress"></i>
@@ -762,7 +767,7 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
       <kbd>J · F · G</kbd><span>旅程 · 鳴笛 · 丟東西</span>
       <kbd>C · T · R</kbd><span>視角 · 時段 · 重置</span>
     </div>
-    <div class="departures"><button id="titleTaxi">載客勤務</button><button id="titleRally">山海拉力</button><button id="titleRoutes">挑選旅程</button><button class="go" id="go"><span>開始駕駛</span></button><button class="clubLaunch" id="driverCentre" data-club="look">換車・改裝・設定</button></div>
+    <div class="departures"><button id="titleTaxi">載客勤務</button><button id="titleRally">山海拉力</button><button id="titleRoutes">挑選旅程</button><button class="go" id="go"><span>開始駕駛</span></button><button id="explore">南城探索</button><button class="clubLaunch" id="driverCentre" data-club="look">換車・改裝・設定</button><button id="careerOpen">單人生涯 <span id="careerBalance"></span></button></div>
     <nav id="driveLinks" aria-label="其他玩法"><a href="../">遊戲首頁</a>　<a href="../play/">3D 停車挑戰</a></nav>
     <a href="https://sectools.tw/tools" target="_blank" rel="noopener author" style="color:var(--mute);font-size:14px;text-decoration:none">由 <b style="color:var(--sky)">sectools.tw</b> 製作與維護</a>
   </div>
@@ -771,9 +776,12 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
 <div class="pause" id="pause" hidden>
   <h2><small>暫停</small>PAUSED</h2>
   <button id="pResume">繼續駕駛 <em>ESC</em></button>
+    <button id="pWalk" hidden>下車步行 <em>E</em></button>
+    <button id="pCareer" class="btn"><span>單人生涯</span></button>
     <button id="pStudio" data-club="photo">拍照與改裝 <em>K</em></button>
   <button id="pTune" data-club="tune">天候與設定 <em>O</em></button>
 <button id="pTrips">挑選旅程 <em>J</em></button>
+  <button id="cityGuide">南城探索與競速</button>
   <button id="pTime">切換時段 <em id="pTimeV">Sunset</em></button>
   <button id="pCam">切換視角 <em id="pCamV">Chase</em></button>
   <button id="pSound">音效 <em id="pSoundV">On</em></button>
@@ -797,6 +805,18 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
 </div>
 <div class="rotate" id="rotate">橫放手機會更好開 · Rotate for landscape</div>
 
+<dialog id="district" aria-labelledby="districtTitle">
+  <header><h2 id="districtTitle">花蓮南城 <i>OPEN ROADS</i></h2><button id="districtClose">返回</button></header>
+  <div id="districtResult" role="status" hidden></div>
+  <nav><button id="districtCity">探索與服務</button><button id="districtRaces">單人挑戰</button>
+    <label><input type="checkbox" id="districtClock">日夜循環</label>
+  </nav>
+  <div class="districtGrid">
+    <div><canvas id="districtMap" width="1280" height="640" aria-label="花蓮南城道路與景點"></canvas><p id="districtHint"></p></div>
+    <div id="districtPlaces"></div>
+  </div>
+  <footer><button id="districtExit" hidden></button><button id="districtNavigate">沿路導航</button><button id="districtStart">前往</button></footer>
+</dialog>
 <section hidden id="routes" role="dialog" aria-modal="true" aria-labelledby="routeTitle">
   <div class="guide">
     <header><h2 id="routeTitle"><span>花蓮旅程</span> <i>ROAD TRIPS</i></h2><span id="routeStars"></span><button id="routeClose">返回</button></header>
@@ -842,6 +862,8 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
 </dialog>
 
 <script src="site/assets/driver-club.js"></script>
+<script src="site/assets/driver-career.js"></script>
+<script src="site/assets/driver-street.js"></script>
 <script src="site/assets/driver-replay.js"></script>
 <dialog id="roadGuide" aria-labelledby="guideTitle">
   <div class="guideGrid">
@@ -859,7 +881,9 @@ body.is-touch #leg #fareLive{font-size:12px;line-height:1.25}
 </dialog>
 <script src="site/assets/driver-atlas.js"></script>
 <script src="site/assets/driver-rally.js"></script>
+<script src="site/assets/driver-roads.js"></script>
 <script src="site/assets/driver-ride.js"></script>
+<script src="site/assets/driver-vehicle.js"></script>
 <script src="site/assets/driver-lights.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -996,6 +1020,7 @@ function roadQuery(x, z) {
   Q.side = (x - rx[best]) * nx[best] + (z - rz[best]) * nz[best];
   return Q;
 }
+const roads=window.hualienRoads=window.createHualienRoads({THREE,rx,rz,re,mulberry32,clamp,smoothstep,lerp,store});
 function terrainHeight(x, z) {
   const b = baseHeight(x, z), q = roadQuery(x, z);
   if (q.d > 70) return b;
@@ -1005,6 +1030,8 @@ const G = { h: 0, onRoad: false, water: false };
 function ground(x, z) {
   const q = roadQuery(x,z);
   if (q.d < ROAD_HALF + 1.2) { G.h = q.e - (q.d > ROAD_HALF ? (q.d - ROAD_HALF) * 0.15 : 0); G.onRoad = true; G.water = false; return G; }
+  const branch=roads.query(x,z);
+  if(branch){G.onRoad=true;G.h=branch.h;G.water=false;return G;}
   G.onRoad = false;
   G.h = surfaceY(x,z);
   if(inCity(x,z) && q.d<=12.24) G.h=q.e-.043;
@@ -1171,6 +1198,7 @@ function coastOffset(x,z) {
 function landscape(x,z) {
   const h=terrainHeight(x,z),q=roadQuery(x,z);
   if (q.d<=16) return h;
+  if(z>520)return roads.terrain(x,z,h);
   const cliff=smoothstep(-794,-719,z)*smoothstep(-202,-390,z);
   const headland=Math.hypot(x-572,z+658)-142;
   const beyond=smoothstep(-620,-675,z)*smoothstep(515,606,x)*smoothstep(3,16,headland);
@@ -1272,8 +1300,9 @@ function animateScenery(t) {
   coastalTime.value=t;
   if(lastSceneryEye.distanceToSquared(camera.position)<144)return;
   lastSceneryEye.copy(camera.position);
+  const range=driverPrefs.quality==='low'||resolution.scale<.8?.61:1;
   for(const {mesh,limit} of sceneryRange)
-    mesh.visible=camera.position.distanceToSquared(mesh.boundingSphere.center)<limit;
+    mesh.visible=camera.position.distanceToSquared(mesh.boundingSphere.center)<limit*range;
 }
 // Height of the coast is encoded in a small texture; animated crests break at
 // the shore itself, including at the base of the cliffs.
@@ -1385,7 +1414,7 @@ ocean.rotation.x=-Math.PI/2;ocean.position.y=SEA;scene.add(ocean);
     `);
     roadLamps.shade(sh);
   };
-  road.receiveShadow = true; scene.add(road);
+  road.receiveShadow = true; scene.add(road);roads.surface(scene,road.material);
 }
 
 /* =========================================================
@@ -1399,7 +1428,7 @@ function addObstacle(x, z, hw, hd, rot) {
     for (let gz = Math.floor((z - r + GOFF) / OGC); gz <= Math.floor((z + r + GOFF) / OGC); gz++) { const k = gkey(gx, gz); let a = obsGrid.get(k); if (!a) obsGrid.set(k, a = []); a.push(o); }
 }
 const reserved = []; // footprints that trees and houses must avoid
-const isReserved = (x, z, pad = 0) => reserved.some(r => Math.hypot(r.x - x, r.z - z) < r.r + pad);
+const isReserved = (x, z, pad = 0) => roads.reserved(x,z,pad) || reserved.some(r => Math.hypot(r.x - x, r.z - z) < r.r + pad);
 const roadYaw = i => Math.atan2(tx[i], tz[i]);
 function placeOnRoad(group, i, lateral = 0) {
   group.position.set(rx[i] + nx[i] * lateral, re[i], rz[i] + nz[i] * lateral);
@@ -2001,6 +2030,7 @@ const winUniform = { value: 0.4 };
     }
   }
   for(const side of [-1,1])for(const i of cityIdxs){
+    if(side===1&&roads.reserved(rx[i]+nx[i]*10,rz[i]+nz[i]*10,1))continue;
     const rise=re[(i+1)%M]-re[(i+M-1)%M],slope=-Math.atan2(rise,SEG*2);
     byRoad(i,side*10.2,-.434,4.15,.78,SEG+.11,'#918b86',false,slope);
     byRoad(i,side*8.27,-.05,.23,.102,SEG+.09,'#cf4533',false,slope);
@@ -2021,7 +2051,7 @@ const winUniform = { value: 0.4 };
    ========================================================= */
 {
   const spots = [];
-  for (let i = 0, k = 0; i < M; i += 26, k++) { if (inGallery(i)) continue; spots.push({ i, side: k % 2 ? 1 : -1 }); }
+  for (let i = 0, k = 0; i < M; i += 26, k++) { if (inGallery(i) || k%2 && roads.reserved(rx[i]+nx[i]*9,rz[i]+nz[i]*9)) continue; spots.push({ i, side: k % 2 ? 1 : -1 }); }
   const poleGeo = new THREE.CylinderGeometry(0.1, 0.14, 8.4, 6); poleGeo.translate(0, 4.2, 0);
   const armGeo = new THREE.BoxGeometry(0.12, 0.12, 2.6); armGeo.translate(0, 8.3, 1.2);
   const pg = mergeGeometries([poleGeo.toNonIndexed(), armGeo.toNonIndexed()]);
@@ -2680,7 +2710,7 @@ function buildCar(hex,opts={}) {
     wheels.push({pivot,spin,front});
   }
   function lights(braking,backing) {
-    const dark=TIMES[timeIdx].head>0;
+    const dark=(districtTime||TIMES[timeIdx]).head>0;
     running.color.setRGB(dark?2.9:.91,dark?3.1:1,dark?3.7:1.12);
     highStop.color.setRGB(braking?4.3:.24,.009,.018);
     reverse.color.setRGB(backing?2.3:.11,backing?2.5:.13,backing?2.8:.16);
@@ -2775,19 +2805,33 @@ const chassisList=[
     power:1.12,brake:1.08,rack:1.19,corner:1.055,settle:.9,timbre:1.12,cabin:0,
     note:'加速快，煞車強，轉向直接。連續彎前先收油，以免車尾滑出。'}
 ];
+const editions=[
+  {...chassisList[1],id:'trail',title:'TW-6X Trail',short:'TW-6X',label:'探險旅行車',paint:2,power:1.04,settle:1.29,corner:1.06,note:'探險套件與穩定底盤，出彎後車身回穩快。'},
+  {...chassisList[2],id:'apex',title:'TW-RS Apex',short:'TW-RS',label:'山道競技',paint:5,power:1.17,brake:1.15,corner:1.105,timbre:1.23,note:'輕量化套件與加強煞車，適合連續急彎。'}
+];
+function updateEditions(owned=store.get('career',null)?.garage){
+  chassisList.splice(3,Infinity,...editions.filter(v=>owned?.[v.id]));
+}
+updateEditions();
 let chassis=chassisList[0];
 const player = buildCar(LIVERIES[0].hex, { wing: true, caliper: 0xffc21a });
 const shells=new Map([['gt',player.body.children.slice()]]);
 function installModel(id){
   const next=chassisList.find(c=>c.id===id);
   if(!next||chassis===next)return;
-  if(!shells.has(id))shells.set(id,buildCar(null,{shape:id,kit:player.kit}));
+  if(!shells.has(id))shells.set(id,editionParts(id,player));
   // Replace rigid shell meshes only. Springs, wheels, lights and nitrous stay mounted.
   player.body.remove(...shells.get(chassis.id));
   const panels=shells.get(id);
   for(const m of panels)m.layers.set(1);
   player.body.add(...panels);
   chassis=next;
+}
+function editionParts(id,model){
+  const shape=id==='trail'?'coast':id==='apex'?'rs':id;
+  const panels=buildCar(null,{shape,kit:model.kit}),extras=new THREE.Group();
+  window.careerEdition(THREE,id,extras);
+  return panels.concat(extras.children.slice());
 }
 installModel(store.get('chassis','gt'));
 scene.add(player.root);
@@ -2807,7 +2851,7 @@ const atelier=(()=>{
     stock:['#f2f0e2','#15202d','#606a79'],pacific:['#0b3e75','#f6fcff','#59d9ff'],
     night:['#101624','#ffc85b','#ff9a18'],jade:['#035451','#e6fff6','#5cf8bf'],pink:['#ffb6d6','#5b133d','#fff4fb']
   };
-  const defaults={coast:'TW-6',rs:'TW-7R',kei:'KEI-02',gt:'TW-9',suv:'PF-72',truck:'PF-78',van:'TN-66',wagon:'PF-09',taxi:'TAX-88'};
+  const defaults={trail:'TW-6X',apex:'TW-RS',coast:'TW-6',rs:'TW-7R',kei:'KEI-02',gt:'TW-9',suv:'PF-72',truck:'PF-78',van:'TN-66',wagon:'PF-09',taxi:'TAX-88'};
   const validPlate=/^[A-Z0-9]+(?:-[A-Z0-9]+)?$/;
   const valid=(k,v)=>Object.hasOwn(options,k) && options[k].some(([id])=>id===v);
   const fresh=()=>({stripe:'stock',wheel:'stock',plate:'stock',registration:''});
@@ -2864,7 +2908,7 @@ const atelier=(()=>{
       // Roof racks, taxi signs, cab-over windshields and the GT wing all
       // need different artwork clearances. Place badges on flat panels only.
       const badges={
-        coast:[[176,68]],rs:[[176,68]],gt:[[176,68],[539,82]],truck:[[192,92]],van:[[345,109],[716,109]],
+        trail:[[176,68]],apex:[[176,68]],coast:[[176,68]],rs:[[176,68]],gt:[[176,68],[539,82]],truck:[[192,92]],van:[[345,109],[716,109]],
         kei:[[163,60],[637,102]],suv:[[163,60],[637,105]],
         wagon:[[163,60]],taxi:[[176,72],[901,50]]
       }[id];
@@ -3358,6 +3402,7 @@ const trafficCtl = (() => {
       for(const t of traffic)t.near=false;
       breakChain();
       trip.penalty(5,'闖紅燈');
+      cityLife?.issue('闖紅燈',680,true);
       toast('闖紅燈','行人優先，停在白線前');
     }
     if(c.walking && inRoad && gap<-1.5 && c.prev!==null && c.prev>=-1.5) {
@@ -3552,16 +3597,16 @@ composer.addPass(new OutputPass());
 const fxaa=new ShaderPass(FXAAShader);
 composer.addPass(fxaa);
 const gradePass = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uSpeed: { value: 0 }, uTime: { value: 0 }, uBoost: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, uAdapt: {value:1}, uSpeed: { value: 0 }, uTime: { value: 0 }, uBoost: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uSpeed; uniform float uTime; uniform float uBoost; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uSpeed; uniform float uTime; uniform float uBoost; uniform float uAdapt; varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5453); }
     void main(){
       vec2 c = vUv - 0.5; float r = length(c);
       float blur = (uSpeed * 0.009 + uBoost * 0.012) * smoothstep(0.12, 0.75, r);
       vec3 col = vec3(0.0);
       for (int i = 0; i < 3; i++) { float t = float(i) / 2.0; col += texture2D(tDiffuse, vUv - c * blur * t).rgb; }
-      col /= 3.0;
+      col *= uAdapt / 3.0;
       float ca = (0.00014 + uSpeed * 0.001) * r;
       col.r = mix(col.r, texture2D(tDiffuse, vUv + c * ca * 2.0).r, 0.5);
       col.b = mix(col.b, texture2D(tDiffuse, vUv - c * ca * 2.0).b, 0.5);
@@ -3585,8 +3630,11 @@ const TIMES = [
 ];
 let timeIdx = store.get('time', 2); if (!TIMES[timeIdx]) timeIdx = 2;
 const sunDir = new THREE.Vector3(); let smokeLum = 0.95;
-function applyTime(i) {
-  timeIdx = i; const T = TIMES[i]; store.set('time', i);
+let districtTime=null;
+function applyTime(i,blend=null) {
+  districtTime=blend;
+  if(!blend){timeIdx=i;roads.syncClock(i);store.set('time',i);}
+  const T=blend||TIMES[i];
   const u = sky.material.uniforms;
   u.turbidity.value = T.turb; u.rayleigh.value = T.ray; u.mieCoefficient.value = T.mie; u.mieDirectionalG.value = T.mieG;
   sunDir.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - T.elev), THREE.MathUtils.degToRad(T.azim));
@@ -3609,6 +3657,13 @@ function applyTime(i) {
   starMat.opacity = T.stars; smokeLum = T.smoke;
   for (const c of clouds) c.material.color.set(T.cloud);
   for (const m of farMats) m.color.set(T.far);
+  if(blend){
+    ambientLights.value=blend.light;seaDay.value=blend.sea;
+    skyTop.value.copy(blend.top);skyLow.value.copy(blend.low);
+    skyTint.value.set(T.sun).multiplyScalar(blend.tint);
+    $('clockTime').textContent=blend.label;
+    return;
+  }
   if (envRT) envRT.dispose();
   envRT = pmrem.fromScene(envScene, 0, 0.1, 100);
   scene.environment = envRT.texture;
@@ -3642,6 +3697,10 @@ const audio = {
       const wall=c.createDelay(.15);
       wall.delayTime.value=.095; this.outside.connect(wall);
       this.echo=gain(this.drive); wall.connect(this.echo);
+      const diffuse=c.createBiquadFilter();
+      diffuse.type='lowpass';diffuse.frequency.value=1850;
+      const tail=gain(wall,.41);
+      wall.connect(diffuse);diffuse.connect(tail);
       this.noise=c.createBuffer(1,Math.round(c.sampleRate*3.1),c.sampleRate);
       const samples=this.noise.getChannelData(0), random=mulberry32(631);
       for (let i=0;i<samples.length;i++) samples[i]=random()*2-1;
@@ -3809,7 +3868,7 @@ const audio = {
     this.cue('sine',930,921,.235,.067*gain,pan,.165,this.outside);
   },
   environment(t,dt) {
-    const reg=regionAt(car.x,car.z), sea=reg===1||reg===2, night=TIMES[timeIdx].key==='night';
+    const reg=regionAt(car.x,car.z), sea=reg===1||reg===2, night=(districtTime||TIMES[timeIdx]).key==='night';
     const q=roadQuery(car.x,car.z), tunnel=q.i>=0 && q.d<ROAD_HALF+1 && inGallery(q.i);
     this.outside.frequency.setTargetAtTime(camMode===4?1970:9600,t,.082);
     this.echo.gain.setTargetAtTime(tunnel ? .33 : reg===3 ? .146 : .021,t,.14);
@@ -3869,9 +3928,11 @@ const audio = {
     this.sync();
     if (!this.active) return;
     const t=this.ctx.currentTime;
+    window.tuneVehicleAudio(this,chassis.id,vehicleLab);
     if (this.lastGear!==gear) {
       if(gear>1 && gear>this.lastGear) {
-        this.cut=.112;
+        this.cut=clamp(.112/(1+3*(vehicleLab.force.gears-1)),.072,.12);
+        if(chassis.id==='rs')this.cue('noise',525,118,.062,.179,-.36,.054,this.outside);
         this.cue('noise',1720,305,.135,.212);
         this.cue('sine',176,73,.081,.077,0,.036);
       } else this.cue('noise',740,360,.091,.147);
@@ -3941,8 +4002,8 @@ addEventListener('pagehide',suspendDrive);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) suspendDrive(); });
 addEventListener('keydown', e=>{
   if(e.ctrlKey || e.metaKey || e.altKey) return;
-  if(club.active || atlas.active || e.defaultPrevented || paceGhost.reviewing)return;
-  if(e.code==='KeyN' && !e.repeat){atlas.open();return;}
+  if(roads.dialog||club.active || atlas.active || e.defaultPrevented || paceGhost.reviewing)return;
+  if(e.code==='KeyN' && !e.repeat){openNavigation();return;}
   const k=club.resolve(e.code);
   if(state==='drive' && ['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter'].includes(k)) e.preventDefault();
   if(e.repeat) return;
@@ -4010,12 +4071,13 @@ function readInput() {
     const press=i=>p.buttons[i]?.pressed, value=i=>clamp(((p.buttons[i]?.value||0)-.035)/.965,0,1);
     const bits=p.buttons.reduce((a,b,i)=>b.pressed?a|(1<<i):a,0);
     const edges=bits&~padBits; padBits=bits; const hit=i=>!!(edges&(1<<i));
+    if(roads.dialog){roads.pad(hit);return inp;}
     if(atlas.active){atlas.pad(hit);return inp;}
     if(state==='drive'){
       if(!press(0)&&!press(1)&&!press(5)&&!value(6)&&!value(7)) padLock=false;
       if(hit(9)) togglePause();
       else if(hit(8)) trip.open();
-      else if(hit(14)) atlas.open();
+      else if(hit(14)) openNavigation();
       else if(hit(15)) cycleLimit();
       else {
         if(hit(2)) roadside.horn();
@@ -4055,11 +4117,13 @@ function readInput() {
 const car = { x: 0, y: 0, z: 0, vy: 0, heading: 0, vx: 0, vz: 0, w: 0, steer: 0, grounded: true, airTime: 0, onRoad: true, water: 0, slip: 0, fwd: 0, speed: 0, pitch: 0, roll: 0, bPitch: 0, bRoll: 0, rpm: 900, gear: 1, boost: 1, boosting: false, spin: 0, shake: 0, lastAcc: 0, thr: 0 };
 // Distances in metres. Forward is +Z and positive driver input turns right.
 const ride=window.createRide(THREE,scene,driverPrefs,true);
+const vehicleLab=window.createVehicleDynamics({THREE,scene,renderer,car,prefs:driverPrefs,tyre:tyreMat,
+  spec:()=>chassis,wet:()=>climate.wet,road:{rx,rz,re,nx,nz,ground,roadYaw,SEG,inGallery}});
 const GEARS = [15, 27, 40, 54, 70, 90];
 const spawn = cityIdxs[Math.floor(cityIdxs.length * .3)] ?? 0;
 const motion = { impacts: 0, cooldown: 0, lastSafe: spawn };
 function placeCarAt(i, dirSign = 1) {
-  ride.reset();
+  ride.reset();vehicleLab.reset();
   const lane = dirSign * 3.4;
   Object.assign(car, {
     x:rx[i] + nx[i]*lane, y:re[i], z:rz[i] + nz[i]*lane,
@@ -4075,6 +4139,7 @@ function placeCarAt(i, dirSign = 1) {
   trafficCtl.reset();
 }
 function resetCar() {
+  if(roads.reset())return;
   const q = roadQuery(car.x, car.z);
   const i = trip.active ? trip.anchor() : q.d < 30 ? q.i : motion.lastSafe;
   const dir = trip.active || Math.sin(car.heading)*tx[i] + Math.cos(car.heading)*tz[i] >= 0 ? 1 : -1;
@@ -4088,7 +4153,9 @@ function updateCar(dt, inp) {
   motion.cooldown = Math.max(0, motion.cooldown-dt);
   const Fx = Math.sin(car.heading), Fz = Math.cos(car.heading), Rx = -Fz, Rz = Fx;
   let f = car.vx*Fx + car.vz*Fz, l = car.vx*Rx + car.vz*Rz;
-  const v = Math.abs(f), f0 = f, grip = (car.onRoad ? 1 : .63)*climate.grip;
+  const v = Math.abs(f), f0 = f;
+  const tyres=vehicleLab.step(dt,f,car.lock,car.reverse?inp.thr:inp.brk,inp.hand&&f>7);
+  const grip=tyres.grip*climate.grip;
   const slip = Math.atan2(l, v + 1.4);
   // Limit lateral acceleration at speed. The extra rack travel is reserved
   // for a deliberate handbrake slide, never required for a normal bend.
@@ -4121,12 +4188,12 @@ function updateCar(dt, inp) {
   const pedal = stopping ? 0 : car.reverse ? inp.brk : requested;
   car.thr = damp(car.thr, pedal, pedal>car.thr ? (smooth?4.7:sport?21:13) : 22, dt);
   if (car.grounded) {
-    if (stopping) f -= Math.sign(f)*Math.min(v,(24+Math.min(5,v*.09))*grip*stopping*dt*chassis.brake);
+    if (stopping) f -= Math.sign(f)*Math.min(v,(24+Math.min(5,v*.09))*grip*stopping*dt*chassis.brake*tyres.brakes);
     else if (pedal) {
       const drive = car.reverse ? -8.4*Math.max(0,1-v/14) :
         (car.boosting ? 18.5 : 11.8)*(1-.52*Math.min(1,v/85))*(car.shift>0 ? 0.69:1);
       const pull=smooth && !car.boosting ? lerp(.51,1,clamp(v/24,0,1)) : 1;
-      f += drive*car.thr*grip*dt*pull*chassis.power;
+      f += drive*car.thr*grip*dt*pull*chassis.power*tyres.power;
     }
     const resistance = .64 + .00098*v*v + (car.onRoad ? 0 : 3.2 + v*.11) + (car.water ? 17 : 0);
     if (Math.abs(f)>.32 && !stopping) f -= 6.2*Math.sin(car.pitch)*dt;
@@ -4145,14 +4212,14 @@ function updateCar(dt, inp) {
     // remaining slip straightens the chassis instead of steering the car
     // across the other lane in a single abrupt grip change.
     car.slide=slide ? 1 : Math.max(0,car.slide-3.7*dt);
-    const rate=(slide ? 1.06 : lerp(13-recovery*6,2.7,car.slide))*grip*chassis.settle;
+    const rate=(slide ? 1.06 : lerp(13-recovery*6,2.7,car.slide))*grip*chassis.settle*tyres.restore;
     const before = Math.hypot(f,l);
     l *= Math.exp(-(rate + Math.max(0,5-v)*2)*dt);
     if (v>1 && !stopping) {
       const carried = Math.sqrt(Math.max(0,before*before-l*l));
       f = Math.sign(f)*lerp(Math.abs(f),carried,slide ? .37 : .92 - .55*recovery);
     }
-    let yaw = -f/2.72*Math.tan(car.steer);
+    let yaw = -f/2.72*Math.tan(car.steer)*tyres.steering+tyres.split;
     if (slide) yaw = yaw*1.28 - Math.sign(slip)*Math.max(0,Math.abs(slip)-.5)*5;
     else if (v > 3) yaw -= Math.sign(f)*slip*(.62 + recovery*2.2 + car.slide*5.5);
     car.w = damp(car.w,clamp(yaw,-1.7,1.7),slide ? 10 : 15+6*car.slide,dt);
@@ -4188,10 +4255,8 @@ function updateCar(dt, inp) {
   }
   if (car.water>1.6) { resetCar(); toast('SPLASH','落海了，重新出發'); return; }
   if (car.grounded) {
-    const hf=ground(car.x+Fx*1.42, car.z+Fz*1.42).h, hb=ground(car.x-Fx*1.42, car.z-Fz*1.42).h;
-    const hr=ground(car.x+Rx*.85, car.z+Rz*.85).h, hl=ground(car.x-Rx*.85, car.z-Rz*.85).h;
-    car.pitch=damp(car.pitch,clamp(Math.atan2(hf-hb,2.84),-.62,.62),20,dt);
-    car.roll=damp(car.roll,clamp(Math.atan2(hr-hl,1.7),-.48,.48),18,dt);
+    car.pitch=damp(car.pitch,clamp(tyres.slope,-.62,.62),20,dt);
+    car.roll=damp(car.roll,clamp(tyres.bank,-.48,.48),18,dt);
   } else car.pitch=damp(car.pitch,-.12,1.2,dt);
   ride.update(dt,car.lastAcc,-car.w*f,car.vy,car.grounded);
   car.bRoll=ride.roll;car.bPitch=ride.pitch;
@@ -4200,7 +4265,7 @@ function updateCar(dt, inp) {
   while(gi<5 && av>GEARS[gi]*.97) gi++;
   while(gi>0 && av<GEARS[gi-1]*.79) gi--;
   const gear = car.reverse || car.fwd<-.5 ? -1 : av<.12 && !pedal ? 0 : gi+1;
-  car.shift=gear>1 && gear>car.gear ? .105 : Math.max(0,car.shift-dt);
+  car.shift=gear>1 && gear>car.gear ? .105/(1+3*(tyres.gears-1)) : Math.max(0,car.shift-dt);
   car.gear=gear;
   const load = car.grounded ? Math.max(av/GEARS[gi], car.thr*.29) + (slide ? .12 : 0) : car.thr;
   car.rpm=damp(car.rpm,920+6920*Math.min(1,load),11,dt);
@@ -4245,11 +4310,13 @@ function contact(x,z,c,s,hw,hd,t) {
   if(t){ t.nudge=1.6; t.hit=1.35; }
   if(impact<2.6 || motion.cooldown>0) return;
   motion.impacts++; motion.cooldown=.48;
+  vehicleLab.impact(impact,-a*X+b*Z,-b*X-a*Z,t);
   car.shake=Math.min(1,impact/23); audio.thump(Math.min(1,impact/26));
   if(impact>5) { breakChain(); trip.penalty(3,'碰撞'); }
 }
 const nearby = (x,z) => obsGrid.get(gkey(Math.floor((x+GOFF)/OGC),Math.floor((z+GOFF)/OGC)));
 function collide(){
+  roads.collision();
   const walls=nearby(car.x,car.z);
   if(walls) for(const o of walls) contact(o.x,o.z,o.c,o.s,o.hw,o.hd,null);
   if(trafficCtl.closed)return;
@@ -4389,6 +4456,7 @@ const mapBase = document.createElement('canvas'); mapBase.width = mapBase.height
   g.imageSmoothingEnabled = true; g.drawImage(tmp, 0, 0, MAPW, MAPW);
   const P = (x, z) => [(x + 1400) * MAPS, (z + 1400) * MAPS];
   g.lineJoin = 'round'; g.lineCap = 'round';
+  roads.drawRoads(g,x=>(x+1400)*MAPS,z=>(z+1400)*MAPS);
   const road = () => { g.beginPath(); for (let i = 0; i <= M; i++) { const [a, b] = P(rx[i % M], rz[i % M]); i ? g.lineTo(a, b) : g.moveTo(a, b); } };
   road(); g.strokeStyle = 'rgba(11,12,28,.7)'; g.lineWidth = 16; g.stroke();
   road(); g.strokeStyle = '#fff8f2'; g.lineWidth = 9; g.stroke();
@@ -4403,7 +4471,7 @@ function drawMini() {
   c.translate(W / 2, W / 2 + 40); c.rotate(car.heading + Math.PI); c.scale(s * 2.4, s * 2.4);
   c.translate(-(car.x + 1400) * MAPS, -(car.z + 1400) * MAPS);
   c.drawImage(mapBase, 0, 0);
-  trip.mini(c);atlas.mini(c);
+  trip.mini(c);atlas.mini(c);roads.mini(c);
   if(!trafficCtl.closed)for (const t of traffic) { c.fillStyle = t.kind === 'scooter' ? '#ffffff' : '#ffd23f'; c.beginPath(); c.arc((t.x + 1400) * MAPS, (t.z + 1400) * MAPS, t.kind === 'scooter' ? 2.2 : 3.2, 0, 6.29); c.fill(); }
   for (const z of zones) {
     const i = z.type === 'trap' ? z.i : z.a, x = (rx[i] + 1400) * MAPS, y = (rz[i] + 1400) * MAPS;
@@ -4518,6 +4586,8 @@ const cabin=(()=>{
   const rear=new THREE.PerspectiveCamera(25,4,.25,12000);
   const glass=add(new THREE.PlaneGeometry(.424,.106),new THREE.MeshBasicMaterial({map:target.texture,color:0xeeeeff}),0,0,.027,mirror);
   glass.scale.x=-1;
+  const trim=window.createDashTrim({THREE,cabin:root,leather,accent:blue,wheel,highway:true,lab:vehicleLab});
+  const wingViews=window.createSideGlass({THREE,renderer,scene,root,player,prefs:driverPrefs,block,black,edge});
   let next=0,last='';
   return function(show,t){
     root.visible=show;
@@ -4531,18 +4601,25 @@ const cabin=(()=>{
     mirror.visible=aspect>.93;
     wheel.rotation.z=-car.lock*1.78;
     const v=Math.round(car.speed*3.6), rpm=Math.round(car.rpm/220);
-    const key=v+'|'+rpm+'|'+car.gear;
+    const theme=trim(chassis,car.rpm,car.steer,car.gear,v);
+    const key=chassis.id+'|'+v+'|'+rpm+'|'+car.gear;
     if(key!==last){
-      last=key; g.fillStyle='#091423';g.fillRect(0,0,512,178);
-      for(let j=0;j<36;j++){ g.fillStyle=j<rpm?(j>29?'#ff3253':'#38deff'):'#233646';g.fillRect(23+13*j,20,10,14); }
+      last=key; g.fillStyle=chassis.id==='rs'?'#200d0b':chassis.id==='coast'?'#071c18':'#091423';g.fillRect(0,0,512,178);
+      for(let j=0;j<36;j++){ g.fillStyle=j<rpm?(j>29?'#ff3253':theme[1]):'#233646';g.fillRect(23+13*j,20,10,14); }
       g.textAlign='center';g.fillStyle='#eefbff';g.font='italic 900 99px sans-serif';g.fillText(v,242,119);
       g.font='bold 20px sans-serif';g.fillStyle='#88cce0';g.fillText('KM / H',232,159);
       g.font='bold italic 50px sans-serif';g.fillStyle='#ffcc62';g.fillText(car.gear<0?'R':car.gear||'N',384,112);
-      g.fillStyle='#3ee3ff';g.font='bold italic 24px sans-serif';g.fillText(chassis.short,66,103);
+      g.fillStyle=theme[1];g.font='bold italic 22px sans-serif';g.fillText(chassis.short,114,100);
+      if(chassis.id==='rs'){
+        g.fillStyle='#fb6630';g.fillRect(94,140,58,5);g.fillRect(348,140,63,5);
+      }else if(chassis.id==='coast'){
+        g.strokeStyle=theme[1];g.lineWidth=4;g.beginPath();g.arc(241,111,68,Math.PI,2*Math.PI);g.stroke();
+      }
       tex.needsUpdate=true;
     }
+    wingViews(t,aspect,camera.fov,cam.fresh);
     if(mirror.visible && (t>=next || cam.fresh)){
-      next=t+1/22; root.visible=false;
+      next=t+1/(driverPrefs.quality==='low'?10:17); root.visible=false;
       rear.position.set(0,1.23,-1.46).applyQuaternion(player.root.quaternion).add(player.root.position);
       tmpV.set(0,.7,-25).applyQuaternion(player.root.quaternion).add(player.root.position);
       rear.lookAt(tmpV);
@@ -4607,6 +4684,7 @@ function updateCamera(dt,t) {
       const i=(Math.max(0,q.i)+Math.round(ahead/SEG)*(Fx*tx[q.i]+Fz*tz[q.i]<0?-1:1)+M)%M;
       const side=nx[i]>0?1:-1;
       cam.cinePos.set(rx[i]+nx[i]*side*6.84,re[i]+1.42+1.65*Math.sin(t)**2,rz[i]+nz[i]*side*6.84);
+      if(roads.entered)cam.cinePos.set(car.x+Fx*10-Fz*4.9,car.y+2.4,car.z+Fz*10+Fx*4.9);
       cam.cineAt=t+clamp(1+ahead/Math.max(1,spd),1.72,4.5);
     }
     camera.position.copy(cam.cinePos);camera.lookAt(car.x,car.y+.81,car.z);
@@ -4938,7 +5016,7 @@ const paceGhost=(()=>{
       if(typeof ride!=='undefined')hide(ride.spray);
       if(typeof atlas!=='undefined')hide(atlas.pin);
       for(const f of flames)keep(f,'visible');
-      for(const k of ['uBoost','uSpeed','uTime'])keep(gradePass.uniforms[k],'value');
+      for(const k of ['uBoost','uSpeed','uTime','uAdapt'])keep(gradePass.uniforms[k],'value');
       for(const t of traffic){
         keep(t.obj.root,'visible','position','quaternion');
         if(t.obj.tailMat)keep(t.obj.tailMat,'color');
@@ -4951,6 +5029,7 @@ const paceGhost=(()=>{
       restore(()=>player.lights(car.braking,car.fwd<-.18));
     },
     pose(p,a,b,u){
+      vehicleLab.preview(player);
       player.lights(p.brake,p.v<-.18);
       for(const f of flames)f.visible=a.boost;
       gradePass.uniforms.uSpeed.value=gradePass.uniforms.uBoost.value=0;
@@ -5471,6 +5550,7 @@ const trip=(()=>{
     route=null; gate.visible=false; $('leg').hidden=true; $('hud').classList.remove('tour');
   }
   function launch(){
+    roads.stop();
     clearRun(); roadside.clear(); tutorial.hide(); showDrive();
     route=lines()[tab]; index=time=charge=hold=style=misses=until=0;started=false;splits=[];
     trafficCtl.closed=!!route.rally;
@@ -5488,6 +5568,7 @@ const trip=(()=>{
     feedback=msg; until=time+2.25;
   }
   function penalty(amount,reason){
+    if(roads.racing){roads.penalty(amount);return;}
     if(!route) return;
     if(service)service.faults+=amount*4;
     charge+=amount; note(reason+' ＋'+amount+' 秒');
@@ -5687,6 +5768,7 @@ const roadside = (() => {
     shadow.visible=false; grounded=false; age=0;
     audio.throwItem();
     fines++;
+    window.driverCareer?.fine('亂丟垃圾',180);
     $('toss').disabled = true;
     $('reason').textContent='亂丟'+items[kind]+' ・ 第 '+fines+' 張'+(cost?' · 扣 '+cost+' 分':' · 連段歸零');
   }
@@ -5740,8 +5822,9 @@ $('horn').onclick=roadside.horn;
 $('toss').onclick=roadside.toss;
 $('perspective').onclick=cycleCam;
 
-let state='loading';
+let state='loading',cityLife;
 function clearRun() {
+  cityLife?.clear();
   for(const z of zones) { z.prev=null; z.live=false; z.pts=0; }
   for(const v of Object.values(cont)) { v.el=null; v.on=false; v.grace=v.pts=0; }
   feed.replaceChildren(); chain.score=chain.count=chain.timer=0;
@@ -5769,12 +5852,13 @@ function startGame(){
   }
 }
 function freeze(panel){
+  if(panel==='pause')cityLife?.pause();
   clearInput(); state=panel; $('pause').hidden=panel!=='pause';
   $('hud').classList.add('off'); $('touch').classList.remove('on');
   audio.sync(); audio.ctx?.suspend();
 }
 function togglePause(){
-  if(state==='drive'){ freeze('pause'); $('pResume').focus(); }
+  if(state==='drive'){ $('cityGuide').disabled=trip.active;freeze('pause'); $('pResume').focus(); }
   else if(state==='pause') showDrive();
 }
 $('pResume').onclick=togglePause;
@@ -5783,8 +5867,11 @@ $('pCam').onclick=cycleCam;
 $('pSound').onclick=()=>audio.setOn(!audio.on);
 $('pReset').onclick=()=>{ togglePause(); resetCar(); };
 $('pTitle').onclick=()=>{
+  roads.stop();
   atlas.clear();clearInput(); trip.cancel(); clearRun(); tutorial.hide(); roadside.clear();
   $('pause').hidden=true; state='title';
+  // A second game tab can sell an edition while a drive is in progress.
+  if(!chassisList.includes(chassis))fleet.select('gt');
   $('title').classList.remove('hide'); $('title').inert=false;
   car.boost=1; placeCarAt(spawn); snapCam();
 };
@@ -5803,7 +5890,7 @@ const fleet={
   select(id){
     if(!this.enabled||chassis.id===id)return;
     atelier.detach();installModel(id);store.set('chassis',chassis.id);
-    setLivery(savedPaint());atelier.mount();snapCam();
+    setLivery(savedPaint());atelier.mount();window.driverCareer?.changeCar();snapCam();
   }
 };
 function setLivery(i) {
@@ -5818,6 +5905,7 @@ applyTime(timeIdx);
 
 // Bound fill cost on high-DPI screens. Only step resolution after a
 // sustained load change, and leave the HUD and touch coordinates alone.
+const trafficDetail=window.createTrafficDetail(THREE);
 const resolution={scale:1,dpr:1,frames:0,seconds:0,slow:0,fast:0};
 function fitView(){
   resolution.repaint=true;
@@ -5837,12 +5925,15 @@ function monitor(dt){
   r.frames++; r.seconds+=dt;
   if(r.seconds<1.55) return;
   const fps=r.frames/r.seconds; r.seconds=r.frames=0;
-  r.slow=fps<36?r.slow+1:0; r.fast=fps>54?r.fast+1:0;
+  r.slow=fps<(isTouch?32:38)?r.slow+1:0; r.fast=fps>54?r.fast+1:0;
   if(r.slow>=2 || r.fast>=5) {
     const prev=r.scale;
     r.scale=clamp(r.scale+(r.slow?-.12:.06),.64,1);
     r.slow=r.fast=0;
-    if(r.scale!==prev) fitView();
+    if(r.scale!==prev){
+      bloom.enabled=r.scale>.74;
+      fitView();
+    }
   }
 }
 
@@ -5855,6 +5946,7 @@ const climate=(()=>{
   const roadTint={value:new THREE.Color()}, darkCloud=new THREE.Color(), overcast=new THREE.Color();
   const fallCenter={value:new THREE.Vector3()};
   const muted=matchMedia('(prefers-reduced-motion: reduce)');
+  let exposure=0;
   let resetLight=false, photo=false, reduce=false, description=options.find(([id])=>choice===id)[1], phase=0, covered=0, current=null;
   const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 
@@ -5933,7 +6025,14 @@ const climate=(()=>{
         float bright=smoothstep(-.42,.74,-local.y/size)*.72+.19;
         float cover=smoothstep(.015,.086,vGlass.y)*(1.-smoothstep(.9,1.,vGlass.y));
         float alpha=.49*cover*spray*body*(1.-blade.y)*smoothstep(.13,.46,seed.x);
-        vec3 col=vec3(.76,.93,1.)*bright;
+        // A sharp highlight and a thin descending tail reveal the drop
+        // shape against a dark sky without a full-screen refraction pass.
+        float glint=1.-smoothstep(.018,.042,length(local-vec2(-.29,.31)*size));
+        vec3 col=vec3(.76,.93,1.)*bright+vec3(1.14,1.37,1.51)*glint;
+        float run=1.-smoothstep(.003,.034,abs(local.x+.014*sin(17.*local.y+seed.x*14.)));
+        float stem=run*step(.0,local.y)*(1.-smoothstep(size,.53,local.y));
+        float trickle=.28*spray*cover*step(.82,seed.x)*stem*life*(1.-blade.y);
+        alpha=max(alpha,trickle);
         gl_FragColor=vec4(mix(col,vec3(.012,.018,.026),blade.x),max(alpha,blade.x*.95));
       }`
   }));
@@ -5950,14 +6049,20 @@ const climate=(()=>{
     const q=roadQuery(replay?.x??car.x,replay?.z??car.z);
     covered=q.i>=0 && q.d<ROAD_HALF+1 ? smooth((GALLERY_HALF+2-idxDist(q.t,galleryMid))/5) : 0;
     if(!replay && key!==current){current=key;phase=0;}
+    // The iris opens more slowly under the gallery and returns to daylight
+    // in a fraction of a second. Reduced motion avoids the transient flare.
+    if(replay || !running || quiet)exposure=covered;
+    else exposure=damp(exposure,covered,covered>exposure?1.84:4.13,dt);
+    gradePass.uniforms.uAdapt.value=1+exposure*.302-covered*.125;
     if(!photo && running)phase=(phase+dt)%period;
     if(!photo && !quiet) clock.value+=dt;
     const dynamic=selected==='cycle', timer=(replay?.phase??phase)/period;
     const shower=smooth((timer-.12)/.13)*(1-smooth((timer-.52)/.17));
     const mist=smooth((timer-.49)/.17)*(1-smooth((timer-.84)/.15));
     const moisture=smooth((timer-.14)/.17)*(1-smooth((timer-.62)/.36));
-    const intensity=disabled ? 0 : dynamic ? shower : selected==='rain' || selected==='auto' && nativeRain ? 1 : 0;
-    const haze=disabled ? 0 : dynamic ? mist : selected==='fog' ? 1 : 0;
+    const local=!replay&&selected==='auto'?roads.local(car.x,car.z):null;
+    const intensity=local?local.rain:disabled ? 0 : dynamic ? shower : selected==='rain' || selected==='auto' && nativeRain ? 1 : 0;
+    const haze=local?local.fog:disabled ? 0 : dynamic ? mist : selected==='fog' ? 1 : 0;
     const cloud=clamp(intensity*.89+haze*.73,0,1);
     liquid.value=disabled ? 0 : dynamic ? moisture : intensity;
     const label=intensity>.18 ? '陣雨' : haze>.18 ? '薄霧' : liquid.value>.1 ? '雨後' : '晴朗';
@@ -5965,7 +6070,7 @@ const climate=(()=>{
     spray.value=intensity*(1-covered);
     if(cloud>0 || resetLight){
       resetLight=cloud>0;
-      const T=TIMES[timeIdx],night=T.key==='night';
+      const T=districtTime||TIMES[timeIdx],night=T.key==='night';
       const near=240,far=2600;
       const fog=scene.fog, over=overcast.set(night ? '#485c78' : '#b0c0cb');
       darkCloud.set(night?'#1e2c43':'#747e8d');
@@ -5984,16 +6089,21 @@ const climate=(()=>{
       skyTint.value.set(T.sun).multiplyScalar([1.33,.92,1.27,0][timeIdx]*(1-cloud)*(1-cloud));
       starMat.opacity=T.stars*(1-cloud);
       for(const m of farMats)m.color.set(T.far).lerp(fog.color,Math.min(.98,cloud*1.27));
-      ambientLights.value=[.19,0,.65,1][timeIdx]+cloud*.097;
-      seaDay.value=[.91,1.13,.74,.194][timeIdx]*(1-.31*cloud);
+      if(districtTime){
+        skyTop.value.copy(T.top).lerp(darkCloud,cloud);
+        skyLow.value.copy(T.low).lerp(fog.color,Math.min(1,cloud*1.42));
+        skyTint.value.set(T.sun).multiplyScalar(T.tint*(1-cloud)**2);
+      }
+      ambientLights.value=(T.light??[.19,0,.65,1][timeIdx])+cloud*.097;
+      seaDay.value=(T.sea??[.91,1.13,.74,.194][timeIdx])*(1-.31*cloud);
     }
     rain.visible=!quiet && spray.value>.015;
     glass.visible=rain.visible && !photo && inCabin;
     fallCenter.value.copy(camera.position);
-    roadLamps.update(dt,player,'gt',TIMES[timeIdx].head>0,cloud,covered,
+    roadLamps.update(dt,player,'gt',(districtTime||TIMES[timeIdx]).head>0,cloud,covered,
       replay?.brake??car.braking,(replay?.v??car.fwd)<-.18,replay?.steer??car.steer,replay);
   }
-  return {options,step,liquid,clock,roadTint,
+  return {options,step,liquid,clock,roadTint,get exposure(){return gradePass.uniforms.uAdapt.value;},
     get mode(){return choice;},get phase(){return phase;},
     get status(){return description;},
     get wet(){return liquid.value;},
@@ -6028,14 +6138,17 @@ const atlas=window.createRoadGuide({
   },
   reduced:()=>driverPrefs.motion
 });
+function openNavigation(){if(roads.entered)roads.open();else atlas.open();}
+$('navBtn').onclick=openNavigation;
 function frame(){
   requestAnimationFrame(frame);
   const raw=clock.getDelta(), dt=Math.min(raw,.1);
+  if(career.frame(dt))return;
   if(club.active){club.renderFrame();return;}
   club.frameTime(raw);
   if(paceGhost.reviewing){paceGhost.pad();return;}
-  if(atlas.active){readInput();return;}
-  const previous=state, inp=readInput();
+  if(roads.dialog||atlas.active){readInput();return;}
+  const previous=state, inp=state==='foot'?null:readInput();
   if(club.active || state!==previous) return;
   if(state==='pause' || state==='board'){
     if(resolution.repaint){composer.render();resolution.repaint=false;}
@@ -6054,21 +6167,26 @@ function frame(){
       if(trip.active) trip.step(step);
       if(state!=='drive') return;
     }
+    career.tick(dt,car.speed,climate.wet);
+    roads.tick(dt);if(state!=='drive')return;
     updateSkills(dt); roadside.step(dt); atlas.update(elapsed); updateHud(); tutorial.update(dt,inp);
     if(trip.active)paceGhost.capture(trip.time);
     trip.hud();
   } else updateTraffic(dt,elapsed);
+  cityLife.tick(dt);
   animateScenery(elapsed);
+  trafficDetail(traffic,driverPrefs.quality==='low'||resolution.scale<.86,camera.position);
   syncCar(dt); updateSmoke(dt);
-  ride.trail(dt,player,car.fwd,state==='drive' && car.grounded && car.onRoad ? climate.wet : 0,canvas.height);
-  updateCamera(dt,elapsed);
+  vehicleLab.visuals(dt,player,state==='drive',resolution.scale>.83&&camMode!==4);
+  ride.trail(dt,player,car.fwd,state==='drive' && car.grounded && car.onRoad ? climate.wet : 0,canvas.height,vehicleLab.wet);
+  if(state==='foot')cityLife.stroll(dt);else updateCamera(dt,elapsed);
   climate.step(dt);
   if(trip.active)paceGhost.tick(trip.time);
   updatePetals(dt, elapsed, camera.position.x, camera.position.y, camera.position.z);
   sun.position.set(car.x + sunDir.x * 300, car.y + Math.max(0.15, sunDir.y) * 300, car.z + sunDir.z * 300); sun.target.position.set(car.x, car.y, car.z);
   sky.position.copy(camera.position);
   gradePass.uniforms.uSpeed.value = driverPrefs.motion?0:clamp((car.speed - 25) / 70, 0, 1); gradePass.uniforms.uBoost.value = !driverPrefs.motion && car.boosting ? 1 : 0; gradePass.uniforms.uTime.value = elapsed % 100;
-  if(state==='drive') audio.update(dt, car.rpm, car.thr, Math.abs(car.slip) + (inp.hand && car.speed > 8 ? 0.3 : 0), car.speed, car.boosting ? 1 : 0, car.gear, car.onRoad && car.grounded);
+  if(state==='drive'&&inp) audio.update(dt, car.rpm, car.thr, Math.abs(car.slip) + (inp.hand && car.speed > 8 ? 0.3 : 0), car.speed, car.boosting ? 1 : 0, car.gear, car.onRoad && car.grounded);
   composer.render();resolution.repaint=false;
 }
 // The centre borrows the active WebGL scene while simulation time is frozen.
@@ -6115,6 +6233,7 @@ const club=(()=>{
     drive:true,store,pace:paceGhost,atelier,climate,pref:driverPrefs,canvas:$('gl'),camera,pedals:touch,
     studio,
     draw(){
+      vehicleLab.preview(player);
       sky.position.copy(camera.position);
       climate.step(0);
       composer.render();
@@ -6133,7 +6252,7 @@ const club=(()=>{
     },
     reserved:[...roadLamps.reserved,'KeyN','KeyL','KeyB','KeyT','KeyR','KeyP','KeyM','KeyJ','KeyO','KeyK'],
     model:()=>chassis.title, fleet,
-    place:()=>REGIONS[regionAt(car.x,car.z)].zh+'   /   '+TIMES[timeIdx].label,
+    place:()=> (roads.entered?roads.query(car.x,car.z)?.name||'花蓮南城':REGIONS[regionAt(car.x,car.z)].zh)+'   /   '+(districtTime||TIMES[timeIdx]).label,
     size:()=>7.05,eye:()=>.76,yaw:()=>car.heading,
     exam:()=>false,
     allowed:()=>['title','board','drive','pause'].includes(state),
@@ -6159,12 +6278,81 @@ const club=(()=>{
 })();
 
 
+const career=window.driverCareer=window.createCareer({
+  THREE,drive:true,id:()=>chassis.id,loan:()=>false,exam:()=>false,practice:()=>false,
+  allowed:()=>state==='title'||state==='pause',title:()=>state==='title',bonus:()=>0,
+  release:clearInput,resume:()=>{resolution.repaint=true;},notice:toast,refresh(owned){
+    updateEditions(owned);
+    if(fleet.enabled&&!chassisList.includes(chassis))fleet.select('gt');
+  },
+  fault:t=>!Number.isFinite(t.h)||t.parked||Math.cos(car.heading-t.h)<.5||
+    (t.x-car.x)*Math.sin(car.heading)+(t.z-car.z)*Math.cos(car.heading)>-.8,
+  canSelect:id=>fleet.enabled&&chassisList.some(v=>v.id===id),
+  select:id=>fleet.select(id),
+  build(id,color){
+    const m=buildCar(color,{wing:true,caliper:0xffc21a});
+    if(id==='kei')m.root.scale.set(.88,.95,.84);
+    else if(id!=='gt'){m.body.clear();m.body.add(...editionParts(id,m));}
+    return m;
+  },
+  color(id){return LIVERIES[store.get(id==='gt'?'livery':'livery.'+id,-1)]?.hex;}
+});
+// Drive the same lighting rig from interpolated dawn, daylight, dusk and
+// night keys. Environment prefiltering and preferences stay off the hot path.
+const districtBlend={},districtColor=new THREE.Color();
+function blendDistrict(a,b,f) {
+  const t=districtBlend,first=TIMES[a],next=TIMES[b];
+  const blend=v=>lerp(v[a],v[b],f);
+  const mix=(key,c,d)=>{
+    if(!t[key])t[key]=new THREE.Color();
+    t[key].set(c).lerp(districtColor.set(d),f);
+  };
+  for(const key of ['sun','hs','hg','fog','cloud','far'])mix(key,first[key],next[key]);
+  for(const key of ['elev','azim','turb','ray','mie','mieG','sunI','hI','exp','lamps','win','stars','smoke'])
+    t[key]=lerp(first[key],next[key],f);
+  const top=['#6387cb','#2869bb','#5763a8','#121935'],low=['#ffbb79','#bee7fa','#ff9563','#314581'];
+  mix('top',top[a],top[b]);mix('low',low[a],low[b]);
+  t.key=t.elev<=0?'night':'day';t.head=t.elev<4?80:0;
+  t.sea=blend([.91,1.13,.74,.194]);t.light=blend([.19,0,.65,1]);t.tint=blend([1.33,.92,1.27,0]);
+  const minutes=Math.floor(((a+1+f)*360)%1440);
+  t.label=[Math.floor(minutes/60),minutes%60].map(n=>String(n).padStart(2,'0')).join(':');
+  applyTime(a,t);
+}
+function districtPlace(p){
+  clearInput();clearRun();placeCarAt(spawn);
+  Object.assign(car,{x:p.x,z:p.z,y:p.y,heading:p.h,pitch:0,roll:0,boost:1});snapCam();
+}
+roads.mount({
+  scene,scenic,flushScenery,gateTex,canvasTex,glow,amberLed,cyanLed,lanternSkin,addObstacle,
+  mergeGeometries,buildCar,buildScooter,car,motion,climate,contact,trip,atlas,toast,MAPS,
+  blendTime:blendDistrict,restoreTime:()=>applyTime(timeIdx),
+  place:districtPlace,state:()=>state,
+  suspend(){freeze('district');},
+  resume(prior){
+    if(prior==='title'){state='title';$('title').inert=false;}
+    else if(prior==='pause'||document.hidden)freeze('pause');
+    else showDrive();
+  },
+  depart(p){
+    atlas.clear();trip.cancel();roadside.clear();tutorial.hide();
+    $('cityGuide').disabled=false;$('hint').classList.add('fade');
+    districtPlace(p);showDrive();
+  }
+});
+cityLife=window.createStreetLife({
+  THREE,scene,camera,car,player,career,traffic,ground,nearby,rx,rz,re,nx,nz,roadYaw,SEG,spawn,M,
+  state:()=>state,query:roadQuery,touch:isTouch,mission:()=>trip.active,
+  blocked:()=>tutorial.on||atlas.active||club.active||roads.dialog||paceGhost.reviewing,
+  keys:()=>driverPrefs.keys,ticket:()=>audio.ticket(),toast,
+  freeze(){freeze('foot');cabin(false,elapsed);atlas.clear();},
+  resume(){showDrive();snapCam();}
+});
 if (location.hash === '#dev') {
   renderer.info.autoReset=false;
   window.dev = {
-  club,atelier,climate,ride,roadLamps,atlas,fleet,
+  roads,club,atelier,climate,ride,vehicleLab,roadLamps,atlas,fleet,
   paceGhost,
-    car, M, landmarks: { taroko: tarokoIdx, gallery: galleryMid, temple: templeIdx, city: cityIdxs[Math.floor(cityIdxs.length * 0.5)], trap: trapIdx, drift: driftA },
+    cityLife,car, M, landmarks: { taroko: tarokoIdx, gallery: galleryMid, temple: templeIdx, city: cityIdxs[Math.floor(cityIdxs.length * 0.5)], trap: trapIdx, drift: driftA },
     snap(i, dir = 1) { placeCarAt(i,dir); snapCam(); },
     applyTime, regionOfIdx, SEG, traffic, trafficCtl, motion, trip, audio, chain, roadside,
     get state(){return state;}, get cam(){return camMode;}, get total(){return total;},
@@ -6175,6 +6363,7 @@ if (location.hash === '#dev') {
 }
 state = 'title';
 function linkedRoute(){
+  if(state==='title'&&location.hash==='#explore')return roads.open();
   const stage=['#rally-coast','#rally-gorge','#rally-ridge'].indexOf(location.hash);
   if(state==='title' && (stage>=0 || location.hash==='#rally'))return trip.open(false,'rally',Math.max(0,stage));
   const i=['#taxi-city','#taxi-coast','#taxi-gorge'].indexOf(location.hash);

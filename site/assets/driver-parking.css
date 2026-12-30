@@ -1,0 +1,91 @@
+#toParking{border:1px solid #7bedce;color:#c0ffef;background:#104e46;min-height:42px;border-radius:8px;font-size:16px;padding:8px 14px;font-weight:800;cursor:pointer}
+#toParking:is(:hover,:focus-visible){background:#147868}
+@media(max-width:760px) and (orientation:portrait),(max-height:530px) and (orientation:landscape){
+  #title .game-links :is(#driverCentre,#careerOpen){grid-column:span 3;min-height:40px;padding:7px 2px;font-size:clamp(13px,3.8vw,16px);white-space:normal}
+  #title .game-links #careerBalance{display:none}
+  #title #toParking,#title #toTrailer,#title #toAcademy{grid-column:span 2;padding:6px 2px;font-size:clamp(13px,3.5vw,16px)}
+}
+.screen#parking{background:radial-gradient(ellipse at 50% 120%,#103943 0,transparent 63%),linear-gradient(118deg,#0a1022,#0e1320)}
+#parking .panel{width:min(100%,976px);max-width:100%;gap:18px}
+#parking h2{margin:0}
+#parking .head,.parkingOptions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#parking .head{width:100%}
+#parkingBoard{display:grid;gap:18px}
+#parkingRoutes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#parkingRoutes button{display:flex;align-items:center;gap:17px;padding:18px;text-align:left;color:#f5f8fd;cursor:pointer;border-radius:8px;border:1px solid #35435e;background:linear-gradient(115deg,#1d2d46,#121c32);overflow:hidden}
+#parkingRoutes button:is(:hover,:focus-visible){border-color:var(--tint);background:#22344c}
+#parkingRoutes svg{flex:none;width:clamp(44px,4vw,63px);height:auto;stroke:var(--tint);stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round;fill:none;background:#0a1328;border-radius:50%;padding:6px}
+#parkingRoutes small{display:block;font-size:14px;color:var(--tint)}
+#parkingRoutes strong{display:block;font-size:clamp(19px,1.65vw,25px);line-height:1.6}
+#parkingRoutes span{display:block;font-weight:650;color:#ffcd6c;font-size:14px}
+#parking .parkingOptions,#parking .yardTools{font-size:15px;line-height:1.6;color:#ced9eb}
+.parkingOptions label{display:flex;align-items:center;gap:10px;color:#bafde5;font-weight:800;cursor:pointer;min-height:42px}
+#realCab{width:20px;height:20px;accent-color:#78ffdc}
+#parking p{margin:0;line-height:1.5;font-size:15px;color:#d7dfec}
+#yardEditor{display:grid;align-items:center;grid-template-columns:min(55vh,50%,480px) 1fr;gap:28px}
+#yardMap{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair;outline:1px solid #83d4fe;border-radius:4px}
+#yardEditor h3{font-size:22px;color:#bafde5}
+.yardTools{display:grid;gap:14px}
+.yardTools>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.yardTools>div:first-of-type,.yardTools>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+.yardTools button:not(.btn){border:1px solid #728ab3;color:#f5f8fd;background:#141f3b;border-radius:7px;font-size:15px;min-height:42px;font-weight:800;cursor:pointer}
+.yardTools button:hover,.yardTools button:focus-visible{outline:2px solid #9cbcff}
+.yardTools button:not(.btn)[aria-pressed=true]{color:#0b1833;background:#79f7d3;border-color:transparent}
+.yardTools button:disabled{opacity:.44}
+body.realCab :is(#radarMap,#mapToggle,.sensors,#hHint,#hCam,#pHint,#pCam,#waypoint,#pip){display:none!important}
+#pCab[aria-pressed=true]{background:#7ff6d3;color:#081827}
+@media(max-width:932px){
+  #parkingRoutes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #parkingRoutes button{padding:11px;gap:11px}
+  #parking .panel{padding:19px}
+}
+@media(max-width:640px){
+  #parking .panel{margin:auto 0;padding:16px 9px}
+  #parkingRoutes{grid-template-columns:1fr;gap:9px}
+  #parkingRoutes button{padding:12px 14px}
+  #parkingRoutes button>div{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center}
+  #parkingRoutes small{grid-column:1/-1;font-size:13px}
+  #parkingRoutes span{font-size:12px}
+  #parking .head .btn{padding:9px 11px;font-size:15px}
+  #parking .head .row{width:100%;justify-content:space-between}
+  #parking .head h2{font-size:27px}
+  #parking .head .eyebrow{font-size:12px}
+  #yardEditor{grid-template-columns:1fr;gap:16px}
+  .yardTools{gap:8px}
+  .yardTools>div:first-of-type{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #yardMap{width:min(100%,42vh);margin:auto}
+  .yardTools button:not(.btn){font-size:14px}
+}
+#parkingLoan{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#adedff}
+#parkingSpec{padding:7px 8px;min-height:40px;color:#fff;border:1px solid #5dbadf;border-radius:4px;background:#152944;font-size:16px}
+@media(max-width:360px){
+  #parkingRoutes button>div{grid-template-columns:1fr}
+  #parkingRoutes strong{font-size:17px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .screen#parking{padding-block:10px}
+  #parking .panel{gap:9px;padding:5px}
+  #parking .head .row{width:auto}
+  #parking .head .eyebrow,#parking .panel:has(#yardEditor:not([hidden])) .head{display:none}
+  #parking .head h2{font-size:24px}
+  #parkingRoutes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #parkingBoard{gap:10px}
+  #parkingBoard .parkingOptions{display:block;font-size:13px}
+  #parkingBoard .parkingOptions label{min-height:36px}
+  #parkingRoutes button{padding:8px;gap:9px}
+  #parkingRoutes button>div{display:block}
+  #parkingRoutes small,#parkingRoutes span{font-size:13px}
+  #parkingRoutes strong{font-size:17px}
+  #yardEditor{grid-template-columns:min(41vw,78vh) minmax(0,1fr);gap:15px}
+  #yardMap{width:100%}
+  #yardEditor h3{font-size:18px;margin:0}
+  #parking .yardTools p{font-size:13px}
+  .yardTools,.yardTools>div{gap:6px}
+  .yardTools>div:first-of-type{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .yardTools button:not(.btn){padding-inline:2px;font-size:14px}
+  body.is-touch .hud.advanced .status{font-size:14px;padding:6px 7px;line-height:1.24}
+  body.is-touch .hud.advanced #hName{font-size:15px;padding-inline:6px}
+}
+@media(orientation:landscape) and (max-width:670px){
+  body.is-touch .hud.advanced #hName{display:none}
+}

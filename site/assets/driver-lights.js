@@ -103,12 +103,10 @@ window.createDriverLights = function createDriverLights(game) {
   function fit(body,type){
     fitted=body;
     const van=type==='van',truck=type==='truck';
-    const xf=van ? .57:truck ? .62:.643;
-    const yf=van ? .84:truck ? .86:.67;
-    const zf=van?1.969:truck?2.384:2.31;
-    const xr=van ? .69:truck ? .715:.664;
-    const yr=van ? .58:truck ? .62:highway ? .777:type==='gt' ? .785:.82;
-    const zr=van?1.95:truck?2.398:2.351;
+    const [xf,yf,zf,xr,yr,zr]=body.userData.lampFit||(
+      van?[.57,.84,1.969,.69,.58,1.95]:
+      truck?[.62,.86,2.384,.715,.62,2.398]:
+      [.643,.67,2.31,.664,highway?.777:type==='gt'?.785:.82,2.351]);
     dims.value.set(xf,zf,xr,zr);
     for(let i=0;i<2;i++){
       const s=i*2-1;

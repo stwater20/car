@@ -859,8 +859,11 @@ body.is-touch.clubLeft .road-actions{left:auto;right:calc(max(8px,env(safe-area-
 
 </style>
 <link rel="stylesheet" href="site/assets/driver-club.css">
+<link rel="stylesheet" href="site/assets/driver-career.css">
 <link rel="stylesheet" href="site/assets/driver-lights.css">
+<link rel="stylesheet" href="site/assets/driver-vehicle.css">
 <link rel="stylesheet" href="site/assets/driver-replay.css">
+<link rel="stylesheet" href="site/assets/driver-parking.css">
 
 <canvas id="gl"></canvas>
 <div class="flash" id="flash"></div>
@@ -885,9 +888,9 @@ body.is-touch.clubLeft .road-actions{left:auto;right:calc(max(8px,env(safe-area-
     <div class="eyebrow">PARK FORMOSA　/　3D 停車挑戰</div>
     <h1>停好<em>停滿</em></h1>
     <div class="en">PARK FORMOSA</div>
-    <p>開休旅車挑戰拖車入庫，或到精準駕訓練煞停、折返和倒庫。</p>
+    <p>開聯結車倒庫、繞坡道上二樓，或自己擺設練習場。</p>
     <div class="row"><button class="btn primary" id="toLevels"><span>選擇關卡</span></button><button class="btn" id="toDispatch"><span>巷弄勤務 · 每日派車</span></button><button class="btn" id="toGarage"><span>車庫 · <span id="curVeh">跑車</span></span></button><button class="btn" id="toExam" style="background:var(--warn);color:var(--ink)"><span>考照模擬 · 場考</span></button></div>
-    <div class="row game-links"><button id="toAcademy">精準駕訓</button><button id="toTrailer">拖車挑戰</button><button class="clubLaunch" id="driverCentre" data-club="look">改裝・成就・設定</button><a href="../">遊戲首頁</a><a href="../tour/">環島集章</a><a href="../harbor/">雨港夜班</a><a href="../guide/parking-missions/">車手委託攻略</a><a href="../drive/">花蓮自由駕駛</a></div>
+    <div class="row game-links"><button id="toAcademy">精準駕訓</button><button id="toTrailer">拖車挑戰</button><button id="toParking">進階停車</button><button class="clubLaunch" id="driverCentre" data-club="look">改裝・成就・設定</button><button id="careerOpen">單人生涯 <span id="careerBalance"></span></button><a href="../">遊戲首頁</a><a href="../tour/">環島集章</a><a href="../harbor/">雨港夜班</a><a href="../guide/parking-missions/">車手委託攻略</a><a href="../drive/">花蓮自由駕駛</a></div>
     <a class="rec" href="https://sectools.tw/tools" target="_blank" rel="noopener author">由 <b>sectools.tw</b> 製作與維護</a>
     <p class="small kbhelp">電腦：<kbd>W</kbd> 前進 <kbd>S</kbd> 倒車 <kbd>A</kbd><kbd>D</kbd> 方向盤 <kbd>Shift</kbd> 慢行 <kbd>空白鍵</kbd> 煞車 <kbd>C</kbd> 視角 <kbd>F</kbd> 鳴笛 <kbd>T</kbd> 丟東西（罰 5 秒） <kbd>R</kbd> 重來　手機可直拿或橫拿，在設定裡可切換左右手。</p>
   </div>
@@ -950,6 +953,30 @@ body.is-touch.clubLeft .road-actions{left:auto;right:calc(max(8px,env(safe-area-
   </div>
 </div>
 
+<div class="screen" id="parking" hidden>
+  <div class="panel">
+    <div class="head">
+      <div><div class="eyebrow">PARK FORMOSA　/　ADVANCED</div><h2>進階停車</h2></div>
+      <div class="row"><div id="parkingStars" class="total"></div><button class="btn" id="parkingBack"><span>回主選單</span></button></div>
+    </div>
+    <div id="parkingBoard">
+      <div class="parkingOptions"><label><input type="checkbox" id="realCab">真實駕駛</label>鎖定駕駛座，關閉地圖、雷達與輔助線。遊戲中可暫停切換，場考不受影響。</div>
+      <div id="parkingRoutes"></div>
+      <p>限時內停妥得一星，達成目標時間得兩星。左右偏移在 15 公分、角度在 1.5° 內且全程不用輔助可得三星。代泊擦撞會扣薪，最多兩星。</p>
+    </div>
+    <div id="yardEditor" hidden>
+      <canvas id="yardMap" width="640" height="640" aria-label="自訂場地配置圖"></canvas>
+      <div class="yardTools">
+        <h3>自由練習場</h3>
+        <p>選工具後點場地放置。每小格一公尺，白箭頭朝向車頭。藍車是起點，綠框是目標。</p>
+        <div><button data-prop="cone">三角錐</button><button data-prop="car">車輛</button><button data-prop="bay">車位</button><button data-prop="erase">移除</button></div>
+        <div><button id="yardRotate">轉向 ↑</button><button id="yardUndo">復原</button><button id="yardClear">清空障礙</button></div>
+        <div><button class="btn" id="yardBack"><span>返回</span></button><button class="btn primary" id="yardGo"><span>試駕 →</span></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="screen" id="academy" hidden>
   <div class="panel">
     <div class="head">
@@ -988,6 +1015,7 @@ body.is-touch.clubLeft .road-actions{left:auto;right:calc(max(8px,env(safe-area-
     </div>
     <div class="job" id="inJob" hidden><b id="jobName"></b><span id="jobTask"></span></div>
     <p class="small" id="inVeh"></p>
+    <label id="parkingLoan" hidden>試駕車款 <select id="parkingSpec"></select> <span id="fitResult"></span></label>
     <div class="row"><button class="btn primary" id="inGo"><span>開始</span></button><button class="btn" id="inGarage"><span>換車</span></button><button class="btn" id="inBack"><span>關卡列表</span></button></div>
   </div>
 </div>
@@ -1020,10 +1048,12 @@ body.is-touch.clubLeft .road-actions{left:auto;right:calc(max(8px,env(safe-area-
       <button class="btn primary" id="pResume"><span>繼續</span></button>
       <button class="btn" id="pRetry"><span>重來本關</span></button>
       <button class="btn" id="pCam"><span>視角：追車</span></button>
+      <button class="btn" id="pCab" aria-pressed="false"><span>真實駕駛</span></button>
       <button class="btn" id="pHint"><span>提示路線</span></button>
       <button class="btn" id="pGiveUp"><span>放棄本項</span></button>
       <button class="btn" id="pSound"><span>聲音：開</span></button>
-      <button class="btn" id="pStudio" data-club="photo"><span>拍照與改裝</span></button>
+      <button id="pCareer" class="btn"><span>單人生涯</span></button>
+    <button class="btn" id="pStudio" data-club="photo"><span>拍照與改裝</span></button>
       <button class="btn" id="pTune" data-club="tune"><span>天候與設定</span></button>
       <button class="btn" id="pList"><span>關卡列表</span></button>
     </div>
@@ -1194,9 +1224,12 @@ body.is-touch.clubLeft .road-actions{left:auto;right:calc(max(8px,env(safe-area-
 </dialog>
 
 <script src="site/assets/driver-club.js"></script>
+<script src="site/assets/driver-career.js"></script>
 <script src="site/assets/driver-replay.js"></script>
 <script src="site/assets/driver-ride.js"></script>
+<script src="site/assets/driver-vehicle.js"></script>
 <script src="site/assets/driver-lights.js"></script>
+<script src="site/assets/driver-parking.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -2328,7 +2361,8 @@ function mountVehicle(v) {
   const white=new THREE.MeshBasicMaterial({color:new THREE.Color(3,3.4,4),toneMapped:false});
   const lamps=new THREE.Group();
   for(const s of [-1,1]) {
-    detail(lamps,white,s*(van ? .69 : truck ? .52 : .49),van ? .773 : truck ? .615 : .709,
+    if(v.heavy)detail(lamps,white,s*.687,.864,-v.hl-.05,.182,.124,.028);
+    else detail(lamps,white,s*(van ? .69 : truck ? .52 : .49),van ? .773 : truck ? .615 : .709,
       van ? -1.925 : truck ? -2.36 : -2.307,van ? .102 : .134,.04,.018);
   }
   player.reverse=lamps;player.body.add(lamps);
@@ -2340,8 +2374,10 @@ const stoppedDrive = { v:0, steer:0, steerTarget:0, gear:'N', lastDir:0, driveTi
   shiftTime:0, steerTime:0, steerDir:0, braking:false, throttle:0, slow:false, spin:0, accel:0, rearHold:0 };
 const car = { x:0, z:0, h:0, ...stoppedDrive };
 const ride=window.createRide(THREE,scene,driverPrefs,false);
+const vehicleLab=window.createVehicleDynamics({THREE,scene,renderer,car,prefs:driverPrefs,tyre:tyreMat,
+  glass:glassMat,spec:()=>V,wet:()=>climate.wet,stage:()=>L});
 const carRect = (x = car.x, z = car.z, h = car.h) => Rect(x, z, V.hw, V.hl, h);
-const bumperRadius = () => V.id === 'truck' ? .07 : V.id === 'van' ? .12 : .24;
+const bumperRadius = () => V.heavy || V.id === 'truck' ? .07 : V.id === 'van' ? .12 : .24;
 const bodyTouches = (body, r) => overlap(body, r, bumperRadius());
 // Local +X is the driver's left. The inner front wheel turns more sharply.
 function frontAngle(offset, steer) {
@@ -3178,6 +3214,7 @@ function setTarget(K, t) {
     for (const mat of materials) { mat.map?.dispose(); mat.dispose(); }
   }
   K.goal = new THREE.Group(); K.g.add(K.goal);
+  K.goal.position.y=K.targetY||0;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(t.w, t.l), new THREE.MeshBasicMaterial({ map: targetTex(t.label ?? (t.rev ? '倒車入庫' : '車頭朝前')), transparent: true, depthWrite: false, toneMapped: false }));
   m.rotation.set(-Math.PI / 2, t.rot + Math.PI, 0, 'YXZ'); m.position.set(t.cx, 0.026, t.cz); m.renderOrder=2; // plane +Y maps to -facing, so turn it round
   K.goal.add(m); tgtMeshes.mesh = m;
@@ -3523,6 +3560,10 @@ const audio = {
       const wall=c.createDelay(.15);
       wall.delayTime.value=.095; this.outside.connect(wall);
       this.echo=gain(this.drive); wall.connect(this.echo);
+      const diffuse=c.createBiquadFilter();
+      diffuse.type='lowpass';diffuse.frequency.value=1850;
+      const tail=gain(wall,.41);
+      wall.connect(diffuse);diffuse.connect(tail);
       this.noise=c.createBuffer(1,Math.round(c.sampleRate*3.1),c.sampleRate);
       const samples=this.noise.getChannelData(0), random=mulberry32(631);
       for (let i=0;i<samples.length;i++) samples[i]=random()*2-1;
@@ -3764,13 +3805,13 @@ const audio = {
   update(dt,rpm,load,distance) {
     if (!this.active || state!=='play') return;
     const t=this.ctx.currentTime, id=V.id;
-    const speed=Math.abs(car.v), small=id==='kei'||id==='van', diesel=id==='truck';
+    const speed=Math.abs(car.v), small=id==='kei'||id==='van', diesel=id==='truck'||V.heavy;
     if (this.scene!==L) {
       this.scene=L; this.tracked=new WeakMap(); this.ambientTime=1.5+Math.random()*3;
       this.nextBeep=this.stationary=this.indicator=0; this.nearest=9;
       this.tick=.05; this.gear=car.gear; this.braking=car.braking; this.steer=car.steer;
-      this.engine.src.setPeriodicWave(this.waves[small?3:id==='gt'?6:4]);
     }
+    window.tuneVehicleAudio(this,id,vehicleLab);
     const power=load+Math.max(0,car.accel)*.046;
     const base=rpm*(diesel ? .82 :small?1.24:id==='gt'?1.06:1);
     const flutter=1+.014*Math.sin(21*t)+.006*Math.sin(43*t);
@@ -4633,11 +4674,12 @@ const trailerStars=(records=store.get('trailer',{}))=>TRAILER.reduce((sum,l)=>su
 
 function buildTrailer(K,lv){
   const [cx,cz,rot]=lv.bay;
-  const target={cx,cz,rot,w:3,l:4.8,tol:9,label:'拖斗入框'};
-  const festival=lv.id==='festival', reverse=lv.id==='lake';
-  const hitch=V.hl+.27, length=2.76, hw=1.02, hl=1.65;
-  const render=trailerModel(K,lv.id,length,hw,hl);
-  const signal=trailerSite(K,lv);
+  const semi=lv.id==='semi';
+  const target={cx,cz,rot,w:semi?3.72:3,l:semi?10.1:4.8,tol:9,label:'拖斗入框'};
+  const festival=lv.id==='festival', reverse=semi||lv.id==='lake';
+  const hitch=V.hl+.27, length=semi?5.65:2.76, hw=semi?1.24:1.02, hl=semi?4.29:1.65;
+  const render=semi?parking.trailerBody(K,length,hw,hl):trailerModel(K,lv.id,length,hw,hl);
+  const signal=semi?null:trailerSite(K,lv);
   let passed=false, heading=0, spin=0, hitchX=0,hitchZ=0;
   // A hitch is fixed to the rear overhang. The trailer axle may only
   // travel along its own rolling axis, evaluated at the midpoint angle.
@@ -4655,7 +4697,7 @@ function buildTrailer(K,lv){
   function step(){
     const x=car.x-hitch*Math.sin(car.h),z=car.z-hitch*Math.cos(car.h);
     const dx=x-hitchX,dz=z-hitchZ,da=delta(heading,dx,dz);
-    spin+=(dx*Math.sin(heading+da*.5)+dz*Math.cos(heading+da*.5))/.33;
+    spin+=(dx*Math.sin(heading+da*.5)+dz*Math.cos(heading+da*.5))/(semi?.431:.33);
     heading+=da;hitchX=x;hitchZ=z;
   }
   function project(p,ds){
@@ -4666,7 +4708,8 @@ function buildTrailer(K,lv){
   }
   function collision(r,p){
     if(Math.abs(wrapAngle(r.rot-p.h))>=62*DEG)return '拖車折角過大';
-    const neck=Rect(r.cx+2.2*Math.sin(r.rot),r.cz+2.2*Math.cos(r.rot),.135,.54,r.rot);
+    const arm=semi?(hl+length)*.5:2.2;
+    const neck=Rect(r.cx+arm*Math.sin(r.rot),r.cz+arm*Math.cos(r.rot),.135,semi?(length-hl)/2:.54,r.rot);
     for(const o of K.solids)if(overlap(r,o.r)||overlap(neck,o.r))return '拖車撞到'+o.label;
     return null;
   }
@@ -4938,7 +4981,42 @@ function trailerSite(K,lv){
 }
 
 
-const stages=[...LEVELS,...PORT,...TOUR,...DISTRICT,...ACADEMY,...TRAILER,dayRoute()];
+function parkingLoan(id){
+  const spec=VEH.find(v=>v.id===id);
+  return {...spec,hidden:true,build:()=>spec.build(LIVERIES[spec.color??(id==='kei'?1:id==='suv'?3:0)])};
+}
+const parking=window.createParking({
+  THREE,car,VEH,store,Rect,overlap,detail,metalPaint,glassMat,rubber,chromeMat,tyreMat,MAT,buildCar,
+  moveTarget,setStatus,toast,clamp,plateMat,shadowMat,gateTex,concreteTex,asphaltTex,buildTrailer,
+  random:mulberry32,clock:t=>recordTime(t),body:()=>carRect(),spec:()=>V,loan:parkingLoan,enter:enterDispatch,
+  damage:()=>bumped,seconds:()=>scoredTime(),finish:()=>finish(true),ready:()=>holdT>=1,
+  clearHold(){holdT=0;},
+  hold(dt,inside,text){
+    if(!inside){holdT=0;return false;}
+    const still=car.gear==='N' && Math.abs(car.v)<.04;
+    holdT=still?holdT+dt:0;
+    setStatus(still?text:'在框內了，請放開踏板','ok',holdT);
+    return true;
+  },
+  freeze(){history.length=0;holdT=0;releaseControls();},
+  advance(t){
+    history.length=0;holdT=0;moveTarget(t);audio.tone(870,.18,.14,'triangle');
+  },
+  swap(id,[x,z,h]){
+    releaseControls();touchWheelDeg=0;ride.reset();snapCam=true;
+    mountVehicle(parkingLoan(id));Object.assign(car,{x,z,h,...stoppedDrive});
+    paceGhost.markCut();
+  }
+});
+const ADVANCED=parking.stages;
+const onAdvanced=()=>ADVANCED.includes(stages[curLevel]);
+function openParking(){
+  releaseControls();clearHint();roadside.clear();
+  $('hud').hidden=true;$('touch').classList.remove('on');
+  window.history.replaceState(null,'','#parking');
+  parking.open();state='parking';show('parking');$('parking').scrollTop=0;
+}
+const stages=[...LEVELS,...PORT,...TOUR,...DISTRICT,...ACADEMY,...TRAILER,...ADVANCED,dayRoute()];
 const dailyIndex=stages.length-1;
 const portNumber = i => String(i - LEVELS.length + 1).padStart(2, '0');
 const onTrip = () => curLevel >= LEVELS.length;
@@ -4949,12 +5027,13 @@ const onAcademy = () => ACADEMY.includes(stages[curLevel]);
 const lessonNumber = () => String(ACADEMY.indexOf(stages[curLevel])+1).padStart(2,'0');
 const onTrailer = () => TRAILER.includes(stages[curLevel]);
 const trailerNumber = () => '0'+(TRAILER.indexOf(stages[curLevel])+1);
-const dispatched = () => onDuty() || onDaily() || onAcademy() || onTrailer();
-const tripName = () => onTrailer() ? '拖車列表' : onAcademy() ? '駕訓列表' : dispatched() ? '勤務列表' : onTour() ? '環島護照' : '夜班路線';
+const dispatched = () => onAdvanced() || onDuty() || onDaily() || onAcademy() || onTrailer();
+const tripName = () => onAdvanced() ? '進階停車' : onTrailer() ? '拖車列表' : onAcademy() ? '駕訓列表' : dispatched() ? '勤務列表' : onTour() ? '環島護照' : '夜班路線';
 const stampNumber = () => String(TOUR.indexOf(stages[curLevel]) + 1).padStart(2, '0');
 const dutyNumber = () => String(DISTRICT.indexOf(stages[curLevel])+1).padStart(2,'0');
-const tripLabel = () => onTrailer() ? '拖車挑戰 '+trailerNumber() : onAcademy() ? '精準駕訓 '+lessonNumber() : onDaily() ? '每日派車 '+stages[curLevel].date : onDuty() ? '巷弄勤務 '+dutyNumber() : onTour() ? '環島集章 ' + stampNumber() : '雨港夜班 ' + portNumber(curLevel);
+const tripLabel = () => onAdvanced() ? '進階停車' : onTrailer() ? '拖車挑戰 '+trailerNumber() : onAcademy() ? '精準駕訓 '+lessonNumber() : onDaily() ? '每日派車 '+stages[curLevel].date : onDuty() ? '巷弄勤務 '+dutyNumber() : onTour() ? '環島集章 ' + stampNumber() : '雨港夜班 ' + portNumber(curLevel);
 const tripHub = () => {
+  if(onAdvanced())return openParking();
   if (onTrailer()) {
     window.history.replaceState(null,'','#trailer');
     openAcademy(true);
@@ -4966,7 +5045,7 @@ const tripHub = () => {
     openDispatch();
   } else location.assign(artPath + (onTour() ? '../tour/#routes' : '../harbor/#routes'));
 };
-const tripHash = lv => lv===stages[dailyIndex] ? '#daily' : (TRAILER.includes(lv) ? '#trailer-' : ACADEMY.includes(lv) ? '#academy-' : DISTRICT.includes(lv) ? '#duty-' : TOUR.includes(lv) ? '#tour-' : '#port-') + lv.id;
+const tripHash = lv => lv===stages[dailyIndex] ? '#daily' : (ADVANCED.includes(lv) ? '#parking-' : TRAILER.includes(lv) ? '#trailer-' : ACADEMY.includes(lv) ? '#academy-' : DISTRICT.includes(lv) ? '#duty-' : TOUR.includes(lv) ? '#tour-' : '#port-') + lv.id;
 const linkedTrip = () => stages.findIndex((lv,i) => i >= LEVELS.length && tripHash(lv) === location.hash);
 const dutyStars = (records=store.get('district',{})) => DISTRICT.reduce((sum,lv)=>sum+(records[lv.id]?.stars||0),0);
 const medals = (records=store.get('daily',{})) => Object.values(records).filter(r=>r?.medal).length;
@@ -5935,6 +6014,7 @@ const roadside = (() => {
     shadow.visible=false; grounded=false; age=0;
     audio.throwItem();
     fines++;
+    window.driverCareer?.fine('亂丟垃圾',180);
     $('toss').disabled = true;
     $('reason').textContent='亂丟'+items[kind]+' ・ 第 '+fines+' 張';
   }
@@ -6155,15 +6235,17 @@ function stepCar(dt, inp) {
   const v = car.v, dir = Math.sign(inp.fwd-inp.rev);
   const grade = L.grade?.(car.x,car.z,car.h) || 0;
   const changing = dir && v*dir < 0 && car.lastDir !== dir;
+  const tyres=mode==='exam'?null:vehicleLab.step(dt,v,car.steer,+!!inp.brake);
+  const grip=climate.grip*(tyres?.grip??1);
   const oldSteer = car.steer;
   steerCar(dt,inp);
   car.slow = inp.slow;
   car.braking = inp.brake || !!changing;
   car.shiftTime = Math.max(0,car.shiftTime-dt);
-  if (changing) car.shiftTime = .12;
+  if (changing) car.shiftTime = .12/(tyres?.gears??1);
   car.throttle = 0;
   if (car.braking) {
-    car.v = approach(v,0,(inp.brake ? 7 : 5.8)*climate.grip*dt);
+    car.v = approach(v,0,(inp.brake ? 7 : 5.8)*grip*(tyres?.brakes??1)*dt);
     car.driveTime = 0;
   } else if (dir && car.shiftTime === 0) {
     car.driveTime += dt;
@@ -6177,7 +6259,8 @@ function stepCar(dt, inp) {
     const ramp=clamp(car.driveTime/(precise ? .64:responsive ? .22:.42),0,1);
     const power=(dir<0 ? 1.55 : 2.05)*lerp(precise ? .31:.47,1,ramp)*Math.sqrt(pressure);
     const slowing = Math.abs(target)<Math.abs(v);
-    const rate = slowing ? 3.2 : Math.max(.42, power*climate.grip-grade*dir*5.4);
+    const weight=V.heavy ? (V.id==='semi'?.69:V.id==='bus'?.73:.81) : 1;
+    const rate = slowing ? 3.2 : Math.max(.42, power*grip*(tyres?.power??1)*weight-grade*dir*5.4);
     car.v = approach(v,target,rate*dt);
     car.throttle = slowing ? 0 : pressure*(inp.slow ? .25 : lerp(.5,1,ramp));
     car.braking = slowing && inp.slow;
@@ -6252,7 +6335,20 @@ function updateSensors() {
 const CAMS = ['追車', '俯視', '駕駛座'];
 let camMode = store.get('cam', 0); if (!CAMS[camMode]) camMode = 0;
 const camPos = new THREE.Vector3();
-function cycleCam() { camMode = (camMode + 1) % CAMS.length; store.set('cam', camMode); $('hCam').textContent = (narrow() ? '' : '視角：') + CAMS[camMode]; toast(CAMS[camMode] + '視角'); snapCam = true; }
+let realCab=false;
+function applyCab(on){
+  realCab=on;
+  document.body.classList.toggle('realCab',on);
+  $('pCab').firstElementChild.textContent='真實駕駛・'+(on?'開':'關');
+  $('pCab').setAttribute('aria-pressed',String(on));
+  if(on){
+    camMode=2;clearHint();$('pip').hidden=true;
+  }else camMode=clamp(store.get('cam',0)|0,0,2);
+  snapCam=true;
+  $('hCam').textContent=(narrow()?'':'視角：')+CAMS[camMode];
+  $('pCam').firstElementChild.textContent='視角：'+CAMS[camMode];
+}
+function cycleCam() { if(realCab)return toast('暫停可關閉真實駕駛');camMode = (camMode + 1) % CAMS.length; store.set('cam', camMode); $('hCam').textContent = (narrow() ? '' : '視角：') + CAMS[camMode]; toast(CAMS[camMode] + '視角'); snapCam = true; }
 let shakeT = 0, snapCam = true, introT = 0, camYawOff = 0, lookDrag = null;
 // A dedicated left-hand-drive interior. All parts are in metres relative to
 // the driver's eye. The outside lights stay in the world in first person.
@@ -6335,10 +6431,14 @@ function makeCockpit() {
   }
   const screen=new THREE.Vector3();
   function reflect() {
+    const now=performance.now();
     camera.updateMatrixWorld();
-    for(const {side,buffer,lens,view} of mirrors) {
+    for(const item of mirrors) {
+      const {side,buffer,lens,view}=item;
       lens.getWorldPosition(screen).project(camera);
       if (screen.z>1 || screen.z<0 || Math.abs(screen.x)>1.18 || Math.abs(screen.y)>1.17) continue;
+      if(item.next>now)continue;
+      item.next=now+(driverPrefs.quality==='low'||economy?80:36);
       cabin.visible=false;player.root.visible=true;
       const x=side*(V.hw+.123), z=V.fz-.72;
       const s=Math.sin(car.h),c=Math.cos(car.h), a=car.h-side*.368;
@@ -6350,15 +6450,17 @@ function makeCockpit() {
       cabin.visible=true;player.root.visible=false;
     }
   }
+  const trim=window.createDashTrim({THREE,cabin,leather:hide,accent:seam,wheel,highway:false,lab:vehicleLab});
   let last='';
   function update() {
-    bonnet.visible=V.id!=='truck' && V.id!=='van';
+    bonnet.visible=!V.heavy && V.id!=='truck' && V.id!=='van';
     bonnet.position.set(-V.hw*.35,V.id==='suv' ? -.089:0,.1);
     bonnet.scale.set(V.hw/1.03,1,V.hl/2.3);
     bonnet.material=player.paint;
     wheel.rotation.z=car.steer*WHEEL_LOCK*DEG;
     const speed=(Math.abs(car.v)*3.6).toFixed(1), rpm=Math.round(8.2+Math.abs(car.v)*5.2+car.throttle*4.5);
-    const key=[speed,car.gear,rpm,car.slow,X.sig].join();
+    const theme=trim(V,rpm*100,car.steer*V.maxD,car.gear,+speed);
+    const key=[V.id,speed,car.gear,rpm,car.slow,X.sig].join();
     if (last===key)return;
     last=key;
     const g=instrument.image.getContext('2d');
@@ -6367,7 +6469,7 @@ function makeCockpit() {
     const arc=(x,value)=>{
       g.lineWidth=12;g.strokeStyle='#32435d';
       g.beginPath();g.arc(x,142,101,.78*Math.PI,2.22*Math.PI);g.stroke();
-      g.strokeStyle=car.slow ? '#ffd352' : '#37e4f8';
+      g.strokeStyle=car.slow ? '#ffd352' : theme[1];
       g.beginPath();g.arc(x,142,101,.78*Math.PI,(.78+1.44*value)*Math.PI);g.stroke();
       for(let i=0;i<21;i++){
         const a=(.78+1.44*i/20)*Math.PI;
@@ -6381,7 +6483,7 @@ function makeCockpit() {
     g.fillStyle=car.gear==='R' ? '#7ce9ff' : '#57fbb4';
     g.font='bold 104px sans-serif';g.fillText(car.gear,384,122);
     if(X.sig)g.fillText(X.sig===-1?'‹':'›',384+X.sig*81,118);
-    g.font='bold 23px sans-serif';g.fillText(car.slow?'慢 行':'FORMOSA',384,199);
+    g.font='bold 23px sans-serif';g.fillStyle=theme[1];g.fillText(car.slow?'慢 行':theme[0],384,199);
     instrument.needsUpdate=true;
   }
   return {cabin,update,reflect};
@@ -6425,15 +6527,17 @@ function updateCamera(dt) {
     camera.lookAt(car.x,.72,car.z); camera.fov=45;
   } else if (state === 'result' && lastSuccess) {
     celebrateT += dt; const a = car.h + Math.PI + celebrateT * 0.6, r = 7.5 - Math.min(celebrateT, 1.5);
-    camera.up.set(0, 1, 0); camera.position.set(car.x + Math.sin(a) * r, 2.6 + Math.min(celebrateT, 1.5) * 0.8, car.z + Math.cos(a) * r); camera.lookAt(car.x, 0.6, car.z); camera.fov = 50;
+    const above=L.targetY||0,rig=V.heavy?1.82:1,center=L.tow?.box||carRect();
+    camera.up.set(0, 1, 0); camera.position.set(center.cx+Math.sin(a)*r*rig,above+2.6*rig+Math.min(celebrateT,1.5)*.8,center.cz+Math.cos(a)*r*rig);
+    camera.lookAt(center.cx,above+.6*rig,center.cz);camera.fov=50;
   } else if (state === 'intro' && mode === 'game') {
     const t = L.target;
     const dx = car.x - t.cx, dz = car.z - t.cz;
     const scale = 8 / Math.max(1, Math.hypot(dx,dz));
     // Frame the open bay from the approach side, leaving the briefing at left.
     camera.up.set(0,1,0);
-    camera.position.set(t.cx + dx * scale, 11, t.cz + dz * scale);
-    camera.lookAt(t.cx, 0, t.cz);
+    camera.position.set(t.cx + dx * scale, (L.targetY||0)+(V.heavy?15:11), t.cz + dz * scale);
+    camera.lookAt(t.cx, L.targetY||0, t.cz);
     camera.fov = 54;
   } else if (state === 'intro' || state === 'levels' || state === 'title' || state === 'examMenu' || state === 'report' || state === 'between') {
     if (!reduceMotion.matches) introT += dt * 0.15; const t = mode === 'exam' ? { cx: car.x, cz: car.z + 8 } : L.target, r = 15;
@@ -6459,7 +6563,8 @@ function updateCamera(dt) {
     // into the body. B3 and enclosed bays use a removable ceiling.
     const pos=camera.position;
     pos.set(lerp(car.x,camPos.x,k),camPos.y+gy+(1-k)*(indoor ? 5.2 : 3.1),lerp(car.z,camPos.z,k));
-    const lead=L.tow ? -2.85:Math.max(.38,(1.34-lift*.81)*k);
+    L.limitCamera?.(pos);
+    const lead=L.tow ? (V.heavy?-5.1:-2.85):Math.max(.38,(1.34-lift*.81)*k);
     camera.lookAt(car.x+F[0]*lead+F[1]*lookAhead,gy+(cc.look ?? .86)+(V.eye-1.18)*.42,
       car.z+F[1]*lead-F[0]*lookAhead);
     camera.fov=indoor ? 64 : 56;
@@ -6470,14 +6575,16 @@ function updateCamera(dt) {
     const y=clamp(12.8+d*.57,L.tow?18:14,23);
     const tgt=new THREE.Vector3(car.x+dx*lead,y,car.z+dz*lead);
     if (snapCam) camPos.copy(tgt); else camPos.lerp(tgt,1-Math.exp(-8*dt));
-    camera.position.copy(camPos);camera.lookAt(camPos.x,0,camPos.z);camera.fov=50;
+    camera.position.copy(camPos);camera.position.y+=(L.groundY?.(car.x,car.z)||0)+(V.heavy?8:0);
+    camera.lookAt(camPos.x,0,camPos.z);camera.fov=50;
   } else {
     camera.up.set(0,1,0);
-    const c=Math.cos(car.h),s=Math.sin(car.h),u=V.hw*.35,v=V.id==='truck' ? 1.55 : V.id==='van' ? .98 : -.1;
+    const c=Math.cos(car.h),s=Math.sin(car.h),u=V.hw*.35,v=V.seat??(V.id==='truck' ? 1.55 : V.id==='van' ? .98 : -.1);
     const gy=L.groundY?.(car.x,car.z) || 0, pitch=Math.atan(L.grade?.(car.x,car.z,car.h)||0);
     const ly=car.h+lookYaw+camYawOff;
     camera.position.set(car.x+c*u+s*v,V.eye+gy,car.z-s*u+c*v);
     const eye=camera.position;
+    if(!driverPrefs.motion)eye.y+=ride.heave*.64+vehicleLab.force.lift*.72;
     camera.lookAt(eye.x+Math.sin(ly),eye.y-.107+pitch*Math.cos(ly-car.h)-ride.pitch*.31,eye.z+Math.cos(ly));
     camera.rotateZ(ride.roll*.27);
     camera.fov=71;
@@ -6509,8 +6616,9 @@ function updateCamera(dt) {
   }
   // rear camera on the boot lid
   const c = Math.cos(car.h), s = Math.sin(car.h);
-  rearCam.position.set(car.x - s * (V.hl - 0.1), 0.95, car.z - c * (V.hl - 0.1));
-  rearCam.lookAt(car.x-s*(V.hl+3),-.107,car.z-c*(V.hl+3));
+  const gy=L.groundY?.(car.x,car.z)||0;
+  rearCam.position.set(car.x - s * (V.hl - 0.1), gy+0.95, car.z - c * (V.hl - 0.1));
+  rearCam.lookAt(car.x-s*(V.hl+3),gy-.107,car.z-c*(V.hl+3));
 }
 
 /* =========================================================
@@ -6620,9 +6728,9 @@ function paintDriving(dt) {
   $('miniWheel').style.transform = 'rotate('+wdeg.toFixed(0)+'deg)';
   $('wheelG').setAttribute('transform','rotate('+touchWheelDeg.toFixed(1)+')');
   $('wheelDeg').textContent = Math.abs(Math.round(wdeg))+'° '+(Math.abs(wdeg)<8 ? '' : wdeg<0 ? '左' : '右');
-  const radar = mode==='game' ? Math.min(...sensorD.subarray(0,6),Math.min(sensorD[6],sensorD[7])+.32) : 9;
+  const radar = mode==='game' && !realCab ? Math.min(...sensorD.subarray(0,6),Math.min(sensorD[6],sensorD[7])+.32) : 9;
   audio.update(dt,820+Math.abs(car.v)*520+car.throttle*450,.05+car.throttle*.3,radar);
-  $('pip').hidden = mode!=='game' || car.rearHold<=0;
+  $('pip').hidden = mode!=='game' || realCab || car.rearHold<=0;
 }
 
 let toastTO = 0;
@@ -6768,7 +6876,7 @@ const paceGhost=(()=>{
   }
   const ramp=(a,b,v)=>{const u=clamp((v-a)/(b-a),0,1);return u*u*(3-2*u);};
   function tick(t){
-    if(!run || !rival || !enabled || photo || t>=rival.time){hide();return;}
+    if(!run || !rival || !enabled || realCab || photo || t>=rival.time){hide();return;}
     const p=pointAt(rival.points,t);
     const d=Math.hypot(p.x-car.x,p.z-car.z);
     const eye=Math.hypot(camera.position.x-p.x,camera.position.z-p.z,camera.position.y-p.y);
@@ -6850,9 +6958,10 @@ const paceGhost=(()=>{
       }
       return k;
     },
-    elevation:(p,x,y,z)=>Math.max((L.groundY?.(x,z)||0)+.77,y),
+    elevation:(p,x,y,z)=>L.limitCamera&&p.y<2&&z< -6.4?Math.min(4.1,y):Math.max((L.groundY?.(x,z)||0)+.77,y),
     enter(keep,hide,restore){
       hide(confetti);hide(cockpit.cabin);hide(hintMesh);
+      if(L.valet||L.lift||L.seed)hide(L.goal);
       if(typeof ride!=='undefined')hide(ride.spray);
       keep(player.reverse,'visible');
       keep(headSpot,'position');keep(headSpot.target,'position');
@@ -6865,11 +6974,13 @@ const paceGhost=(()=>{
       }
     },
     pose(p,a,b,f){
+      vehicleLab.preview(player);
       if(L.tow)L.tow.draw(p,p.h+p.bend,lerp(a.towSpin,b.towSpin,f));
       for(const roof of L.overhead||[])roof.visible=camera.position.y<(L.ceiling??4);
       L.movers.forEach((actor,i)=>{
         if(a.actors[i]!=null){actor.t=a.actors[i];actor.update(0);}
       });
+      L.reviewCar?.(p,player);
       const s=Math.sin(p.h),c=Math.cos(p.h);
       player.reverse.visible=p.v<-.03;
       revLight.position.set(p.x-s*(V.hl+.31),p.y+.65,p.z-c*(V.hl+.31));
@@ -7054,9 +7165,9 @@ const starsOf = i => starMap()[LEVELS[i].id] || 0;
 const totalStars = () => LEVELS.reduce((a, _, i) => a + starsOf(i), 0);
 const failsOf = i => store.get('fails2', {})[LEVELS[i].id] || 0;
 function unlocked(i) { if (i === 0) return true; return starsOf(i - 1) > 0 || failsOf(i - 1) >= 3 || starsOf(i) > 0; }
-const canUse = (lv, v) => !(lv.noVeh || []).includes(v.id);
+const canUse = (lv, v) => !(lv.noVeh || []).includes(v.id) && (!L?.advanced || !L.clearanceError);
 function show(id) {
-  for (const s of ['title', 'garage', 'levelsScreen', 'intro', 'result', 'pause', 'examMenu', 'report', 'dispatch', 'academy', 'trailer']) $(s).hidden = s !== id;
+  for (const s of ['title', 'garage', 'levelsScreen', 'intro', 'result', 'pause', 'examMenu', 'report', 'dispatch', 'academy', 'trailer', 'parking']) $(s).hidden = s !== id;
   document.body.classList.toggle('playing', !id);
   if (id) {
     $('pip').hidden = true;
@@ -7118,7 +7229,7 @@ function positionGoal() {
   tag.hidden = mode !== 'game' || state !== 'play' || L.tow?.reverse || (L.tow && !L.tow.check) || d < 3 || car.gear === 'R' || camMode === 1;
   if (tag.hidden) return;
   camera.updateMatrixWorld();
-  markerPoint.set(t.cx, 1.55, t.cz).project(camera);
+  markerPoint.set(t.cx, 1.55+(L.targetY||0), t.cz).project(camera);
   const rear = markerPoint.z > 1 || markerPoint.z < -1;
   const dx = markerPoint.x * (rear ? -1 : 1);
   const side = Math.abs(dx) > .86 || rear;
@@ -7140,6 +7251,7 @@ function positionGoal() {
 const map = $('radarMap'), pen = map.getContext('2d');
 let closeRange=store.get('closeRange',false)===true;
 function switchRange(){
+  if(realCab)return;
   if(mode!=='game'||state!=='play')return;
   closeRange=map.hidden || !closeRange;
   toggleMap(true);
@@ -7190,6 +7302,7 @@ function proximityLabels(m,scale){
   tag(sensorD[6],-x-52,0);tag(sensorD[7],x+52,0);
 }
 function plotMap() {
+  if(realCab)return;
   if (map.hidden || mode !== 'game' || state !== 'play') return;
   const span=L.tow ? (closeRange?13.3:clamp(Math.hypot(car.x-L.target.cx,car.z-L.target.cz)*2.48,18,80)) : closeRange ? Math.max(9.1,V.hl*3.85) : clamp(Math.hypot(car.x-L.target.cx, car.z-L.target.cz)*2.6,12,84);
   const m = pen, scale = 360/span;
@@ -7285,8 +7398,9 @@ function renderLevels() {
 }
 function loadLevel(i) {
   $('hName').style.color='';
+  $('hud').classList.toggle('advanced',ADVANCED.includes(stages[i]));
   ride.reset();
-  const retry=i===curLevel && L && mode==='game' && L.stage===i && L.day===stages[i].day;
+  const retry=!ADVANCED.includes(stages[i]) && i===curLevel && L && mode==='game' && L.stage===i && L.day===stages[i].day;
   curLevel = i;
   const lv = stages[i];
   const layout = onDaily() ? LEVELS.findIndex(level => level.id === lv.id) : i;
@@ -7297,7 +7411,10 @@ function loadLevel(i) {
     document.body.classList.toggle('district', dispatched());
     document.body.classList.toggle('harbor', !tour && !dispatched());
     document.body.classList.toggle('tour', tour);
-    if (tour || dispatched()) {
+    if(onAdvanced()){
+      mountVehicle(parking.rigs.find(v=>v.id===lv.car)||parkingLoan(lv.car));
+      practice=lv.id==='yard';
+    }else if (tour || dispatched()) {
       // A loan car must never change the saved garage selection or paint.
       const spec = VEH.find(v => v.id === lv.car);
       if (!V.hidden || V.id !== spec.id || (!retry && spec.id==='van')) mountVehicle({...spec,hidden:true,build:() => lv.id==='bakery' ? snackVan(LIVERIES[1],'晨 光 麵 包') : spec.build(LIVERIES[spec.color ?? (spec.id==='kei'?1:0)])});
@@ -7311,7 +7428,7 @@ function loadLevel(i) {
       document.documentElement.style.setProperty('--portrait','url("' + artPath + (tour ? 'qing' : 'cheng') + '.webp")');
       $('driverName').textContent = tour ? '小晴' : '阿澄';
     }
-    $('hHint').hidden = !dispatched() || onTrailer(); $('inGarage').hidden = true;
+    $('hHint').hidden = !dispatched() || onTrailer() || onAdvanced(); $('inGarage').hidden = true;
 
     for (const id of ['inBack','resList']) $(id).firstElementChild.textContent = tripName();
   }
@@ -7320,18 +7437,19 @@ function loadLevel(i) {
     clearHint();resetCar();return;
   }
   L=newLevel(); L.stage=i; L.day=lv.day;
-  const spec = onTrailer() ? buildTrailer(L,lv) : onAcademy() ? buildAcademy(L,lv) : onDuty() ? buildDistrict(L,lv) : onTour() ? buildTour(L,lv)
+  const spec = onAdvanced() ? parking.build(L,lv) : onTrailer() ? buildTrailer(L,lv) : onAcademy() ? buildAcademy(L,lv) : onDuty() ? buildDistrict(L,lv) : onTour() ? buildTour(L,lv)
     : onTrip() && !onDaily() ? buildPort(L,lv) : lv.build(L);
   if (L.drop && onTrip()) L.pickup = spec.target;
   L.target = spec.target; L.start = spec.start; L.cam = spec.cam;
   setLight(lv.light);
   climate.step(0);
-  if (!onDuty() && !onAcademy() && !onTrailer()) livingStreet.build(L,lv.id);
+  if (!onDuty() && !onAcademy() && !onTrailer() && !onAdvanced()) livingStreet.build(L,lv.id);
   setting(L,lv.id); setTarget(L,L.target);
   winUniform.value = lv.light === 'night' ? 1.1 : lv.light === 'sunset' ? 0.8 : 0.25;
   clearHint(); resetCar();
 }
 function resetCar() {
+  vehicleLab.reset();
   paceGhost.cancel();
   roadside.clear();
   const [x,z,h] = L.start;
@@ -7348,12 +7466,16 @@ function openIntro(i) {
   loadLevel(i); const lv = stages[i];
   $('inNo').textContent = onTrip() ? `${tripLabel()} · ${lv.place}` : `LEVEL ${i + 1} · ${lv.place}`; $('inName').textContent = lv.name; $('inDesc').textContent = lv.desc;
   $('inRules').innerHTML = ''; for (const r of [...lv.rules, `上限 ${fmtT(lv.time)}`, `目標 ${fmtT(lv.par)}`]) { const c = document.createElement('span'); c.className = 'chip' + (r.includes('失敗') ? ' red' : ''); c.textContent = r; $('inRules').append(c); }
+  if(L.freeYard)$('inRules').textContent='不限時 · 碰撞後可以繼續';
   paceGhost.badge($('inRules'),(onDaily()?'daily-'+lv.day:lv.id)+':'+V.id);
   $('inTips').innerHTML = ''; for (const t of lv.tips) { const li = document.createElement('li'); li.textContent = t; $('inTips').append(li); }
-  const note = onDuty() || onAcademy() || onTrailer() ? '' : livingStreet.note(lv.id);
+  const note = onAdvanced() || onDuty() || onAcademy() || onTrailer() ? '' : livingStreet.note(lv.id);
   if (note) { const li=document.createElement('li'); li.textContent=note; $('inTips').append(li); }
   $('inJob').hidden = false;
-  if (onTrailer()) {
+  if(onAdvanced()){
+    $('jobName').textContent='進階停車　/　'+V.name;
+    $('jobTask').textContent=lv.task+($('realCab').checked?'　真實駕駛已開啟。':'');
+  }else if (onTrailer()) {
     $('jobName').textContent='牽引任務　/　休旅車 ＋ 單軸拖車';
     $('jobTask').textContent=lv.task+'。拖斗左右偏移 15 公分、角度 1.5° 以內，限時且不用倒帶可得三星。';
   } else if (onAcademy()) {
@@ -7373,34 +7495,38 @@ function openIntro(i) {
     $('jobName').textContent = (completed()[lv.id] ? '✓ 已完成' : '車手委託') + '  /  ' + jobs[lv.id][0];
     $('jobTask').textContent = practice ? '練習中，關閉練習模式即可挑戰。' : jobs[lv.id][1] + '，零罰單、不用提示或倒帶。';
   }
+  $('parkingLoan').hidden=!L.advanced||!['lift','yard'].includes(lv.id);
+  if(!$('parkingLoan').hidden)parking.preview(lv,L,player);
   const ok = canUse(lv, V);
   $('inVeh').textContent = ok ? `使用車輛：${V.name}（長 ${(V.hl * 2).toFixed(1)} m・寬 ${(V.hw * 2).toFixed(1)} m・迴轉半徑 ${turnRadius(V).toFixed(1)} m）` : `${V.name}停不進這一格（車太大），請先換車。`;
+  if(L.clearanceError)$('inVeh').textContent=L.clearanceError;
   $('inVeh').classList.toggle('blocked', !ok);
   if (ok && isTouch && !onTour() && !dispatched()) $('inNo').textContent += ' · ' + V.name;
   $('inGo').firstElementChild.textContent = practice ? '開始練習' : '開始挑戰';
   $('inGo').disabled = !ok; $('inGo').style.opacity = ok ? '' : '.4';
   state = 'intro'; show('intro'); $('hud').hidden = true; $('touch').classList.remove('on');
-  $('intro').scrollTop = 0; (ok ? $('inGo') : $('inGarage')).focus({preventScroll:true});
+  $('intro').scrollTop = 0; (ok ? $('inGo') : L.clearanceError ? $('parkingSpec') : $('inGarage')).focus({preventScroll:true});
 }
 function beginDrive() {
   audio.init();
+  applyCab($('realCab').checked);
   const lv = stages[curLevel];
   if (!canUse(lv, V)) return;
   lastMotion = changes = 0; wentForward = wentBack = false;
   toggleMap(store.get('map', !isTouch && innerWidth >= 960));
   clearTimeout(keyHelp); $('keys').classList.remove('fade');
   $('pip').hidden = true;
-  $('hTime').textContent = fmtT(lv.time);
+  $('hTime').textContent = fmtT(L.freeYard?0:lv.time);
   state = 'play'; ended = false; runT = 0; holdT = 0; snapCam = true; assisted = false; bumped = 0; rewindsLeft = 2; history.length = 0; lastSuccess = false; clearHint();
   show(null); $('hud').hidden = false; $('touch').classList.add('on');
   confetti.visible = false;
   livingStreet.reset();roadside.clear();
   paceGhost.begin((onDaily()?'daily-'+lv.day:lv.id)+':'+V.id,lv.name+' · '+V.name);
-  $('hLv').textContent = onTrailer() ? '拖車 '+trailerNumber() : onAcademy() ? '駕訓 '+lessonNumber() : onDaily() ? '每日' : onDuty() ? '勤務 ' + dutyNumber() : onTour() ? '環島 ' + stampNumber() : onTrip() ? '夜班 ' + portNumber(curLevel) : 'LV' + (curLevel + 1);
+  $('hLv').textContent = onAdvanced() ? (V.heavy?'大型車':'進階') : onTrailer() ? '拖車 '+trailerNumber() : onAcademy() ? '駕訓 '+lessonNumber() : onDaily() ? '每日' : onDuty() ? '勤務 ' + dutyNumber() : onTour() ? '環島 ' + stampNumber() : onTrip() ? '夜班 ' + portNumber(curLevel) : 'LV' + (curLevel + 1);
   $('hName').textContent = L.pickup ? (onTour() ? '接客  1/2' : '取貨  1/2') : lv.name;
   L.duty?.paint();
   $('hRules').innerHTML = ''; if (practice) { const c = document.createElement('span'); c.className = 'chip'; c.textContent = '練習模式'; $('hRules').append(c); } for (const r of lv.rules) { const c = document.createElement('span'); c.className = 'chip red'; c.textContent = r; $('hRules').append(c); }
-  $('hPar').textContent = '目標 ' + fmtT(lv.par); $('hCam').textContent = (narrow() ? '' : '視角：') + CAMS[camMode]; updateHintBtn();
+  $('hPar').textContent = L.freeYard ? '不限時' : '目標 ' + fmtT(lv.par); $('hCam').textContent = (narrow() ? '' : '視角：') + CAMS[camMode]; updateHintBtn();
   setStatus((practice ? '練習模式・' : '') + directions(), null, null);
   keyHelp = setTimeout(() => $('keys').classList.add('fade'), 8000);
   maybeCoach(); renderChecklist(null);
@@ -7410,7 +7536,9 @@ function pause(on) {
   if (on && state === 'play') {
     releaseControls(); state = 'pause'; show('pause'); $('pResume').focus();
     const ex = mode === 'exam';
+    $('pCareer').hidden=ex;
     $('pStudio').hidden=ex;
+    $('pCab').hidden=ex;
     $('pauseJob').hidden = $('pauseControls').hidden = ex;
     $('pauseControls').textContent = (isTouch ? '點「鳴笛」可叫門。' : club.label('KeyF')+' 鳴笛、'+club.label('KeyT')+' 丟東西。') + '亂丟東西會收到警察罰單，每張加計 5 秒，倒帶不撤單。';
     $('pauseFine').hidden = ex || !roadside.time();
@@ -7424,7 +7552,7 @@ function pause(on) {
       $('pauseJob').textContent = jobs[id][0] + ' · ' + (jobProgress(id, 0, 0) || jobs[id][1]) + '　已換向 ' + changes + ' 次';
     }
     $('pRetry').firstElementChild.textContent = ex ? '重考本項' : '重來本關'; $('pList').firstElementChild.textContent = ex ? '考照選單' : onTrip() ? tripName() : '關卡列表';
-    $('pHint').hidden = ex || onTrailer() || (onTrip() && !dispatched()); $('pGiveUp').hidden = !ex; $('pCam').firstElementChild.textContent = '視角：' + CAMS[camMode];
+    $('pHint').hidden = ex || onAdvanced() || onTrailer() || (onTrip() && !dispatched()); $('pGiveUp').hidden = !ex; $('pCam').firstElementChild.textContent = '視角：' + CAMS[camMode];
     if (!ex) $('pHint').firstElementChild.textContent = `提示路線 ×${hintsLeft()}`;
   }
   else if (!on && state === 'pause') { state = 'play'; show(null); }
@@ -7441,14 +7569,17 @@ function finish(success, reason) {
   const time = scoredTime();
   $('resFine').hidden=!roadside.time();
   $('resFine').textContent=roadside.summary();
-  const saveKey = onTrailer() ? 'trailer' : onAcademy() ? 'academy' : onDaily() ? 'daily' : onDuty() ? 'district' : onTour() ? 'tour' : 'harbor';
+  const saveKey = onAdvanced() ? 'advanced' : onTrailer() ? 'trailer' : onAcademy() ? 'academy' : onDaily() ? 'daily' : onDuty() ? 'district' : onTour() ? 'tour' : 'harbor';
   const recordId=onDaily() ? lv.day : lv.id;
   const dispatches = onTrip() ? (store.get(saveKey, {}) || {}) : {};
   const entry = dispatches[recordId] || { stars: 0, fails: 0 };
   const record = onTrip() ? entry.best : store.get('best2', {})[lv.id];
   const newBest = success && (!record || time < record);
   $('resJob').hidden = !success;
-  if (success && (onAcademy() || onTrailer())) {
+  if(success && onAdvanced()){
+    $('resJob').textContent=L.valet?'三台已交車　擦撞 '+bumped+' 次　收入 '+L.valetIncome+' 元':
+      L.freeYard?'自訂場地 · 練習不計星等與收入':'✓ '+lv.place+'　'+lv.name;
+  }else if (success && (onAcademy() || onTrailer())) {
     $('resJob').textContent=L.duty.report;
   } else if (success && onDaily()) {
     $('resJob').textContent=dailyScore(lv,entry,dispatches,Math.abs(u)*100,angErr,time);
@@ -7509,11 +7640,11 @@ function finish(success, reason) {
       setTimeout(() => $('flash').classList.remove('on'), 500);
     }
   }
-  if (onTrip()) {
+  if (onTrip() && !L.freeYard) {
     dispatches[recordId] = entry;
     store.set(saveKey, dispatches);
   }
-  paceGhost.finish(runT,success && !practice && !assisted && !roadside.time());
+  paceGhost.finish(runT,success && !L.valet && !L.seed && !practice && !assisted && !roadside.time());
   $('clubMedal').hidden=true;
   if(success && !practice)club.record({id:(onTrip()?saveKey:'normal')+'-'+lv.id,label:(onTrailer()?'拖車挑戰 · ':onDaily()?'每日派車 · ':onAcademy()?'精準駕訓 · ':'')+lv.name,seconds:time,stars,penalty:roadside.time(),clean:!assisted && !roadside.time(),
     perfect:(onAcademy()?L.duty.worst.cm<=10:Math.abs(u)<=.1) && !assisted,
@@ -7550,8 +7681,13 @@ function finish(success, reason) {
     add(success ? Math.round(Math.abs(u) * 100) + ' cm' : changes, success ? '左右偏移' : '換向次數');
     add(success ? angErr.toFixed(1) + '°' : fails, success ? '角度誤差' : '累積失敗');
   }
-  const hasNext = onTrip() ? !onDaily() && (onTrailer() ? TRAILER : onAcademy() ? ACADEMY : onDuty() ? DISTRICT : onTour() ? TOUR : PORT).includes(stages[curLevel + 1]) : curLevel < LEVELS.length - 1 && unlocked(curLevel + 1);
+  const hasNext = onTrip() ? !onDaily() && (onAdvanced() ? ADVANCED.slice(0,-1) : onTrailer() ? TRAILER : onAcademy() ? ACADEMY : onDuty() ? DISTRICT : onTour() ? TOUR : PORT).includes(stages[curLevel + 1]) : curLevel < LEVELS.length - 1 && unlocked(curLevel + 1);
   $('resNext').hidden = !hasNext;
+  if(L.freeYard){
+    $('resMsg').textContent=success?'完成練習　擦撞 '+bumped+' 次。':'休息一下再繼續。';
+    $('resStars').replaceChildren();$('resStats').querySelector('span').textContent='練習時間';
+  }
+  if(L.valet && success && bumped)$('resAssist').textContent='代泊擦撞扣薪，最多兩星。';
   $('resNext').firstElementChild.textContent = success ? '下一關 →' : '先跳過 →';
   setTimeout(() => { if (state === 'result' && ended) { show('result'); $('hud').hidden = true; $('touch').classList.remove('on'); (canRewind ? $('resRewind') : hasNext && success ? $('resNext') : $('resRetry')).focus(); } }, success ? 1600 : 1100);
 }
@@ -7592,7 +7728,7 @@ function evaluate(dt) {
   const t = L.target.rect, inside = corners(carRect()).every(([x, z]) => inRect(t, x, z));
   const diff = wrapAngle(car.h - t.rot), ang = Math.abs(diff) / DEG;
   const lv = stages[curLevel];
-  if (scoredTime() > lv.time) return finish(false, '時間到');
+  if (!L.freeYard && scoredTime() > lv.time) return finish(false, '時間到');
   if (L.duty?.evaluate(dt,inside,ang)) return;
   if (inside && ang <= L.target.tol) {
     const still = Math.abs(car.v) < 0.04 && car.gear === 'N';
@@ -7731,7 +7867,8 @@ function drawHint(res) {
   hintMesh = m; scene.add(m); $('legend').hidden = false;
 }
 function useHint() {
-  if(onTrailer())return toast(L.duty.hint());
+  if(realCab)return toast('真實駕駛不顯示提示線');
+  if(onTrailer()||onAdvanced())return toast(L.duty.hint());
   if (onTrip() && !dispatched()) return;
   if (L.duty && goalAt(car.x,car.z,car.h)) return toast(L.duty.hint());
   if (state !== 'play' || searching) return;
@@ -7758,7 +7895,7 @@ function rewind() {
   if (rewindsLeft <= 0 || !history.length) return;
   const goal = failT - 3; let snap = history[0]; for (const h of history) { if (h.t <= goal) snap = h; else break; }
   while (history.length && history[history.length - 1].t > snap.t) history.pop();
-  ride.reset();releaseControls(); Object.assign(car, { ...stoppedDrive, x:snap.x, z:snap.z, h:snap.h, steer:snap.steer, steerTarget:snap.steer }); touchWheelDeg = snap.steer * WHEEL_LOCK;
+  ride.reset();vehicleLab.reset();releaseControls(); Object.assign(car, { ...stoppedDrive, x:snap.x, z:snap.z, h:snap.h, steer:snap.steer, steerTarget:snap.steer }); touchWheelDeg = snap.steer * WHEEL_LOCK;
   L.movers.forEach((m, i) => { m.t = snap.mv[i] ?? 0; m.update(0); });
   L.tow?.restore(snap.towH,snap.towSpin);
   paceGhost.resumeAt(snap.t);
@@ -8163,7 +8300,7 @@ function renderExamMenu() {
 }
 function openExamMenu() { state = 'examMenu'; mode = 'game'; renderExamMenu(); show('examMenu'); }
 function startExam(i, full) {
-  ride.reset();
+  ride.reset();vehicleLab.reset();
   if (mode !== 'exam') X.prevVeh = V;
   mode = 'exam'; document.body.classList.add('exam'); $('hud').classList.add('exam');
   Object.assign(X, { score: 100, log: [], idx: i, full, belt: false, sig: 0, moved: false, lookT: { L: -99, R: -99 }, t: 0 });
@@ -8172,6 +8309,7 @@ function startExam(i, full) {
   openStation(i);
 }
 function openStation(i) {
+  $('parkingLoan').hidden=true;
   $('inJob').hidden = true; $('inVeh').classList.remove('blocked');
   $('inGo').firstElementChild.textContent = '開始';
   X.idx = i; const st = EXAM[i];
@@ -8195,6 +8333,7 @@ function openStation(i) {
   state = 'intro'; show('intro'); $('hud').hidden = true; $('touch').classList.remove('on'); $('inGo').focus();
 }
 function beginStation() {
+  applyCab(false);
   audio.init(); state = 'play'; ended = false; snapCam = true; history.length = 0;
   show(null); $('hud').hidden = false; $('touch').classList.add('on');
   for (const id of ['exScoreBox', 'exLog', 'exBar', 'hGiveUp']) $(id).hidden = false;
@@ -8465,6 +8604,7 @@ function restoreGarageCar() {
 }
 if(linkedTrip()<0)restoreGarageCar();
 $('practiceBtn').onclick = () => { practice = !practice; store.set('practice', practice); paintPractice(); };
+$('toParking').onclick=openParking;
 $('toTrailer').onclick = () => {
   window.history.replaceState(null,'','#trailer');openAcademy(true);
 };
@@ -8474,7 +8614,7 @@ $('toAcademy').onclick = () => {
 $('toDispatch').onclick = $('levelsDispatch').onclick = () => {
   window.history.replaceState(null,'','#dispatch');openDispatch();
 };
-$('trailerBack').onclick = $('academyBack').onclick = $('dispatchBack').onclick = () => {
+$('parkingBack').onclick = $('trailerBack').onclick = $('academyBack').onclick = $('dispatchBack').onclick = () => {
   window.history.replaceState(null,'',location.pathname+location.search);
   // Return the loan car without tearing down the WebGL context.
   if(onTrip()){
@@ -8505,6 +8645,11 @@ $('pResume').onclick = () => pause(false);
 $('pRetry').onclick = () => (mode === 'exam' ? openStation(X.idx) : startLevel(curLevel));
 $('pList').onclick = () => { if (onTrip()) return tripHub(); $('hud').hidden = true; $('touch').classList.remove('on'); if (mode === 'exam') { leaveExam(); openExamMenu(); } else { state = 'levels'; renderLevels(); show('levelsScreen'); } };
 $('pSound').onclick = () => audio.setOn(!audio.on); audio.setOn(audio.on);
+$('pCab').onclick=()=>{
+  if(mode!=='game')return;
+  $('realCab').checked=!realCab;$('realCab').onchange();
+  applyCab(!realCab);
+};
 $('pCam').onclick = () => { cycleCam(); $('pCam').firstElementChild.textContent = '視角：' + CAMS[camMode]; };
 $('pHint').onclick = () => { pause(false); useHint(); };
 $('pGiveUp').onclick = () => { pause(false); if (mode === 'exam') endStation('giveup'); };
@@ -8523,21 +8668,22 @@ function fitView() {
 addEventListener('resize',()=>{fitView();snapCam=true;});
 // Lower pixel cost only after sustained slow frames. Loading and pause time
 // must never lower the quality of a new drive or affect the physics timestep.
-let sampledTime=0, sampledFrames=0;
+let sampledTime=0, sampledFrames=0, stableRounds=0;
 function adaptResolution(dt) {
-  if(economy===2 || driverPrefs.quality!=='auto')return;
+  if(driverPrefs.quality!=='auto'||dt>.27)return;
   if (state!=='play' || searching || !$('coach').hidden || document.hidden) {
     sampledTime=sampledFrames=0;
     return;
   }
   sampledTime+=dt;sampledFrames++;
   if (sampledTime<3) return;
-  if (sampledFrames/sampledTime < (economy ? 24 : 29)) {
-    economy++;
-    if (economy===2) {
-      bloom.enabled=false;
-      composer.renderTarget2.samples=0;
-    }
+  const rate=sampledFrames/sampledTime, before=economy;
+  stableRounds=rate>53?stableRounds+1:0;
+  if(rate<(economy?28:34))economy=Math.min(2,economy+1);
+  else if(economy && stableRounds>=3){economy--;stableRounds=0;}
+  if(before!==economy){
+    bloom.enabled=highQuality&&economy!==2;
+    composer.renderTarget2.samples=economy===2?0:Math.min(Math.max(0,...samples),isTouch?2:4);
     fitView();
   }
   sampledTime=sampledFrames=0;
@@ -8630,7 +8776,14 @@ const climate=(()=>{
         float bright=smoothstep(-.42,.74,-local.y/size)*.72+.19;
         float cover=smoothstep(.015,.086,vGlass.y)*(1.-smoothstep(.9,1.,vGlass.y));
         float alpha=.49*cover*spray*body*(1.-blade.y)*smoothstep(.13,.46,seed.x);
-        vec3 col=vec3(.76,.93,1.)*bright;
+        // A sharp highlight and a thin descending tail reveal the drop
+        // shape against a dark sky without a full-screen refraction pass.
+        float glint=1.-smoothstep(.018,.042,length(local-vec2(-.29,.31)*size));
+        vec3 col=vec3(.76,.93,1.)*bright+vec3(1.14,1.37,1.51)*glint;
+        float run=1.-smoothstep(.003,.034,abs(local.x+.014*sin(17.*local.y+seed.x*14.)));
+        float stem=run*step(.0,local.y)*(1.-smoothstep(size,.53,local.y));
+        float trickle=.28*spray*cover*step(.82,seed.x)*stem*life*(1.-blade.y);
+        alpha=max(alpha,trickle);
         gl_FragColor=vec4(mix(col,vec3(.012,.018,.026),blade.x),max(alpha,blade.x*.95));
       }`
   }));
@@ -8706,13 +8859,14 @@ const eul = new THREE.Euler(0, 0, 0, 'YXZ');
 function frame() {
   requestAnimationFrame(frame);
   const raw=clock.getDelta(), dt=clamp(raw,.0001,.08);
+  if(career.frame(dt))return;
   if(club.active){club.renderFrame();return;}
   if(paceGhost.reviewing){paceGhost.pad();return;}
   club.frameTime(raw);
-  adaptResolution(dt);
+  adaptResolution(raw);
   audio.sync();
   // The title mural is opaque. No need to run the 3D passes behind it.
-  if ((state === 'title' && location.hash !== '#dev') || state==='dispatch' || state==='academy' || state==='trailer') return;
+  if ((state === 'title' && location.hash !== '#dev') || state==='dispatch' || state==='academy' || state==='trailer' || state==='parking') return;
   // The first-run touch instructions must not consume the player's countdown.
   const coaching = state === 'play' && !$('coach').hidden;
   if (state === 'play' && !coaching && mode === 'exam') { examFrame(dt); }
@@ -8724,24 +8878,31 @@ function frame() {
     for (let s=0;s<steps;s++) {
       const {x,z,h,spin,steer} = car;
       const towH=L.tow?.angle,towSpin=L.tow?.spin;
-      stepCar(dt/steps,inp);
+      if(!L.lockDrive)stepCar(dt/steps,inp);
       L.tow?.step();
       for (const m of L.movers) m.update(dt/steps);
       const hit = hitCheck();
       if (!hit) { countDirection(); continue; }
+      const contact=bodyHit(carRect());
+      if(contact && (!(practice||L.valet) || !bumped || performance.now()-lastBumpT>900)){
+        const point=closestOnRect(contact.r,car.x,car.z);
+        const [dx,dz]=toLocal(carRect(),point[0],point[1]);
+        vehicleLab.impact(Math.abs(car.v),dx/V.hw,dz/V.hl,L.movers.includes(contact)?contact:null);
+      }
       Object.assign(car,{x,z,h,spin,steer,steerTarget:steer,v:0,driveTime:0});
       L.tow?.restore(towH,towSpin);
-      if (!practice) { finish(false,hit); break; }
+      if (!practice && !L.valet) { finish(false,hit); break; }
       assisted = true;
       if (!bumped || performance.now()-lastBumpT>900) {
         bumped++; lastBumpT=performance.now(); toast(hit+'！'); audio.crash(); shakeT=.35;
       }
     }
     if(!ended && !practice)club.tick(dt,car.v);
+    if(!ended)career.tick(dt,car.v,climate.wet);
     if (!ended) { runT += dt; roadside.step(dt); evaluate(dt); }
     updateSensors(); paintSensors();
     const tl = stages[curLevel].time - scoredTime();
-    $('hTime').textContent = fmtT(tl); $('hTime').classList.toggle('low', tl < 15);
+    $('hTime').textContent = fmtT(L.freeYard?runT:tl); $('hTime').classList.toggle('low', !L.freeYard && tl < 15);
     if (!ended) paintDriving(dt);
   } else if (state === 'pause' || state === 'result') {
     audio.update(dt, 800, 0.02, 9);
@@ -8767,6 +8928,7 @@ function frame() {
   player.body.rotation.x=ride.pitch;
   player.body.rotation.z=ride.roll;
   player.body.position.y=ride.heave;
+  vehicleLab.visuals(state==='pause'?0:dt,player,driving||state==='pause'&&mode==='game',economy===0&&camMode!==2);
   if(state!=='pause')ride.trail(dt,player,car.v,driving?climate.wet:0,$('gl').height);
   L?.patrol?.(roadside.age);
   updateConfetti(dt);
@@ -8779,6 +8941,7 @@ function frame() {
   // Keep the driver camera and the overhead view free of bodywork and roofs.
   cockpit.cabin.visible = camMode===2 && (state==='play' || state==='pause' || (state==='result' && !lastSuccess));
   player.root.visible = !cockpit.cabin.visible;
+  $('hud').classList.toggle('driverSeat',cockpit.cabin.visible&&Math.abs(lookYaw+camYawOff)<.15&&mode!=='exam');
   const cutaway = camMode===1 || state==='intro' || (camMode===0 && camera.position.y>(L.ceiling ?? 99));
   if (L.overhead) for (const roof of L.overhead) roof.visible=!cutaway;
   const s=Math.sin(car.h),c=Math.cos(car.h);
@@ -8849,6 +9012,7 @@ const club=(()=>{
     drive:false,store,pace:paceGhost,atelier,climate,pref:driverPrefs,canvas:$('gl'),camera,pedals:pedal,
     studio,
     draw(){
+      vehicleLab.preview(player);
       sky.position.copy(camera.position);
       climate.step(0);
       for(const roof of L?.overhead||[])roof.visible=camera.position.y<(L.ceiling??4);
@@ -8892,7 +9056,7 @@ const club=(()=>{
     progress(visits){
       const times=[],personal=store.get('best2',{})||{};
       for(const [i,l] of LEVELS.entries())times.push({name:l.name,stars:starsOf(i),best:personal[l.id]});
-      for(const [list,key] of [[PORT,'harbor'],[TOUR,'tour'],[DISTRICT,'district'],[ACADEMY,'academy'],[TRAILER,'trailer']]){
+      for(const [list,key] of [[PORT,'harbor'],[TOUR,'tour'],[DISTRICT,'district'],[ACADEMY,'academy'],[TRAILER,'trailer'],[ADVANCED.slice(0,-1),'advanced']]){
         const rows=store.get(key,{})||{};
         for(const l of list){
           const r=rows[l.id];
@@ -8916,10 +9080,23 @@ const club=(()=>{
 })();
 
 
+const career=window.driverCareer=window.createCareer({
+  THREE,drive:false,id:()=>V.id,loan:()=>mode==='exam'||onTrip()||practice,
+  exam:()=>mode==='exam',practice:()=>practice||!!L?.freeYard,
+  allowed:()=>mode!=='exam'&&['title','pause'].includes(state),title:()=>state==='title',
+  bonus:()=>L?.valetIncome||0,fault:()=>true,release:releaseControls,
+  canSelect:id=>state==='title'&&['kei','gt'].includes(id),
+  select(id){chooseVehicle(VEH.find(v=>v.id===id));loadLevel(0);},
+  build(id,color){
+    const m=carBuilders[id==='kei'?'kei':id==='coast'||id==='trail'?'wagon':'gt'](color);
+    window.careerEdition(THREE,id,m.body);return m;
+  },
+  color(id){return LIVERIES[store.get('paint.'+id,-1)];}
+});
 if (location.hash === '#dev') window.dev = {
-  club,atelier,climate,ride,roadLamps,
+  club,atelier,climate,ride,vehicleLab,roadLamps,
   paceGhost,
-  car, LEVELS, PORT, TOUR, DISTRICT, ACADEMY, TRAILER, VEH, startLevel, loadLevel, mountVehicle, hit: () => hitCheck(), goal: () => goalAt(car.x, car.z, car.h),
+  car, LEVELS, PORT, TOUR, DISTRICT, ACADEMY, TRAILER, ADVANCED, VEH, startLevel, loadLevel, mountVehicle, hit: () => hitCheck(), goal: () => goalAt(car.x, car.z, car.h),
   place(x, z, h) { Object.assign(car, { x, z, h, v: 0 }); }, finish: () => finish(true), get state() { return state; }, get L() { return L; },
   setCam: m => { camMode = m; snapCam = true; },
   hintNow() { const g = fullSearch(car.x, car.z, car.h); let r; do { r = g.next(); } while (!r.done); if (r.value) drawHint(r.value); return !!r.value; },
@@ -8932,6 +9109,7 @@ if (player) loadLevel(0);
 function routeHash() {
   const h = location.hash.slice(1);
   if(mode==='exam' && !h.startsWith('exam-'))leaveExam();
+  if (h==='parking') return openParking();
   if (h==='trailer') return openAcademy(true);
   if (h==='academy') return openAcademy();
   if (h==='dispatch') return openDispatch();
