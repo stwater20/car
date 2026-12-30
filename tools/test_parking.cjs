@@ -7,7 +7,7 @@ const { chromium } = require('playwright-core');
 const root = path.resolve(__dirname, '..');
 const site = process.argv.includes('--built') ? path.join(root, '_site') : path.join(root, 'site');
 const source = process.argv.includes('--built') ? path.join(site, 'play/index.html') : path.join(root, 'index.html');
-const html = fs.readFileSync(source, 'utf8');
+const html = fs.readFileSync(source, 'utf8').replaceAll('"site/assets/driver-club.', '"../assets/driver-club.');
 const three = path.resolve(path.dirname(require.resolve('three')), '..');
 const errors = [];
 
@@ -67,21 +67,46 @@ async function keyboard(browser) {
   await kb.press('r');
   await parkAtPump(p);
   assert.equal(await p.locator('#resStars .on').count(), 3);
+  await p.locator('#paceOpen').click();
+  await p.locator('#paceSeek').press('End');
+  assert.equal(await p.locator('#pacePlay').textContent(), '播放');
+  const duration = (await p.locator('#paceTime').textContent()).split(' / ')[1];
+  await p.locator('#paceSeek').press('Home');
+  assert.equal(await p.locator('#paceTime').textContent(), '0:00.0 / ' + duration);
+  await p.locator('#paceClose').click();
+  // Observe the restored car only after the public run has finished.
+  await p.evaluate(() => { location.hash = 'dev'; });
+  await p.reload();
+  await p.waitForFunction(() => !!window.dev);
+  await p.evaluate(() => { location.hash = 'lv-gas'; });
+  assert((await p.locator('#inRules .paceBadge').textContent()).endsWith(duration));
+  await p.locator('#inGo').click();
+  await p.waitForFunction(() => dev.paceGhost.active);
+  assert.equal(await p.evaluate(() => dev.paceGhost.count), 1);
   await p.close();
-  console.log('Public level, keyboard, pause, reverse view and three-star stop passed');
+  console.log('Public level, keyboard, pause, reverse view, three-star stop, replay and restored ghost passed');
 }
 
-async function parkAtPump(p) {
+// Use the same slow approach as a player. A busy GPU can add one or two
+// frames between the HUD update and Playwright sending the next key.
+async function enterBay(p) {
   const kb = p.keyboard;
   await kb.down('w');
   await p.waitForFunction(() => {
     const match = document.querySelector('#statusTxt').textContent.match(/車尾超出 (\d+) 公分/);
-    return match && Number(match[1]) <= 36;
+    return match && Number(match[1]) <= 270;
   });
+  await kb.down('Shift');
+  await p.waitForFunction(() => /在框內了|全車已入框/.test(document.querySelector('#statusTxt').textContent));
   await kb.down('Space');
   await kb.up('w');
+  await kb.up('Shift');
   await p.waitForFunction(() => document.querySelector('#hGear').textContent === 'N');
   await kb.up('Space');
+}
+
+async function parkAtPump(p) {
+  await enterBay(p);
   await p.locator('#result').waitFor();
 }
 
@@ -157,6 +182,8 @@ async function tickets(browser) {
   await parkAtPump(p);
   assert.match(await p.locator('#resFine').textContent(), /3 張.*15 秒/);
   assert.match(await p.locator('#resJob').textContent(), /罰單/);
+  assert.match(await p.locator('#paceNote').textContent(), /僅供回放/);
+  assert.equal(await p.evaluate(() => localStorage.getItem('park.pace.v1')), null);
   assert((await p.evaluate(() => JSON.parse(localStorage.getItem('park.best2')).gas)) >= 15);
   await kb.press('r');
   await kb.press('Escape');
@@ -186,15 +213,7 @@ async function dispatch(browser) {
   const kb = p.keyboard;
   await kb.press('f');
   assert.match(await p.locator('#hName').textContent(), /叫門/);
-  await kb.down('w');
-  await p.waitForFunction(() => {
-    const match = document.querySelector('#statusTxt').textContent.match(/車尾超出 (\d+) 公分/);
-    return match && Number(match[1]) <= 41;
-  });
-  await kb.down('Space');
-  await kb.up('w');
-  await p.waitForFunction(() => document.querySelector('#hGear').textContent === 'N');
-  await kb.up('Space');
+  await enterBay(p);
   await kb.press('f');
   await p.waitForFunction(() => document.querySelector('#hName').textContent.includes('送餐'));
   await kb.press('r');
@@ -218,4 +237,5 @@ async function main() {
     await browser.close();
   }
 }
-main().catch(e => { console.error(e); process.exitCode = 1; });
+module.exports = { open, errors };
+if (require.main === module) main().catch(e => { console.error(e); process.exitCode = 1; });

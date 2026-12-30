@@ -713,7 +713,102 @@ body.is-touch .road-actions kbd{display:none}
   #dispatch small{font-size:14px}
   body.is-touch #dispatch .btn{padding:10px 15px;min-height:44px}
 }
+/* Personal pace and post-run trajectory */
+#paceReplay{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#b4f5ff;font-size:14px;margin-top:4px}
+#paceReview::backdrop{background:#050c18dd;backdrop-filter:blur(7px)}
+#paceReview{box-sizing:border-box;width:min(740px,96vw);margin:auto;max-width:98vw;max-height:97vh;max-height:97dvh;overflow:auto;padding:clamp(12px,2vw,24px);border:1px solid #bddcf52e;border-top:4px solid #5eeaff;border-radius:12px;color:#f3f9ff;background:#101a2a;box-shadow:0 16px 54px #030716cc;font:700 16px/1.5 var(--f-zh);touch-action:pan-y}
+#paceReview h2{margin:0;font-size:clamp(17px,3vw,24px);letter-spacing:.025em}
+#paceReview b{font-size:13px;letter-spacing:.2em;color:#5eeaff}
+#paceReview .paceTop,#paceReview .paceRow,#paceReview .paceTelemetry,#paceReview .paceLegend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#paceReview .paceTop{margin-bottom:6px}
+#paceReview .paceTelemetry{font:italic 800 22px/1.7 var(--f-display);font-variant-numeric:tabular-nums}
+#paceReview .paceLegend{margin:7px 0 12px;justify-content:start;flex-wrap:wrap;font-size:13px;color:#ffd164}
+#paceReview .paceLegend span:nth-child(2){color:#ff8798}
+#paceBest{color:#36ecfc}
+#paceMap{display:block;object-fit:contain;width:100%;height:min(47vh,390px);background:#0d1826;border:1px solid #a3d5ff20;box-sizing:border-box;border-radius:8px}
+#paceReplay #paceOpen,#paceReview button,#paceReview select{font:700 15px var(--f-zh);padding:7px 14px;color:#ccfaff;border:1px solid #52e8f867;border-radius:7px;background:#152e43;min-height:41px;cursor:pointer;white-space:nowrap}
+#paceReplay #paceOpen:hover,#paceReview button:hover{background:#1b4962}
+#paceReview #pacePlay{color:#061626;background:#5eeaff}
+#paceReview #paceSeek{flex:1;min-width:44px;accent-color:#5eeaff;cursor:pointer;touch-action:none;height:36px}
+@media(max-height:500px){
+ #paceReview{padding:8px 15px;max-height:99dvh}
+ #paceReview .paceTop{margin:0}
+ #paceReview .paceLegend{margin:4px 0}
+ #paceMap{height:calc(100dvh - 202px);min-height:100px}
+}
+@media(max-width:540px){
+ #paceMap{height:min(36vh,54vw)}
+ #paceReview .paceLegend{gap:6px;font-size:12px}
+ #paceReview button,#paceReview select{padding-inline:8px}
+ #paceReview .paceRow{gap:6px}
+}
+
+.lv .n .paceBadge,#inRules .paceBadge,#routeName .paceBadge{display:inline-block;padding:3px 7px;color:#7df6ff;background:#10374be8;border-radius:4px;vertical-align:middle;font:700 13px/1.3 var(--f-zh);white-space:nowrap;letter-spacing:normal}
+.lv .n .paceBadge{display:block;margin-top:4px;font-size:12px}
+#routeName .paceBadge{margin-left:9px}
+#paths [data-pace]{position:relative}
+#paths [data-pace]::after{content:"";position:absolute;right:4px;top:4px;background:#7df6ff;width:6px;height:6px;border-radius:50%}
+
+#title .game-links{align-items:center;flex-wrap:wrap;gap:12px}
+/* Keep the four main actions and the studio in reach on small screens.
+   The longer dispatch name needs more width than the left column. */
+@media(max-width:760px) and (orientation:portrait), (max-height:530px) and (orientation:landscape){
+  #title .panel{gap:clamp(7px,1.5vh,14px)}
+  #title .en{display:none}
+  #title .row{display:grid;width:100%;max-width:100%}
+  #title .row:not(.game-links){grid-template-columns:42fr 58fr;gap:9px 12px}
+  #title .btn{font-size:clamp(15px,4.4vw,18px);min-height:46px;padding:7px 4px;line-height:1.25}
+  #title .game-links{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px 4px}
+  #title #driverCentre{grid-column:1/-1;min-height:43px}
+  #title .game-links a{grid-column:span 2;display:grid;place-items:center;min-height:36px;font-size:15px}
+  #title .game-links a:nth-last-child(-n+2){grid-column:span 3}
+  #title .rec{align-self:center;font-size:13px;padding:5px 10px}
+  body.is-touch #title p{font-size:clamp(14px,4vw,17px);line-height:1.55}
+}
+@media(max-width:760px) and (orientation:portrait){
+  #title{padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
+  #title .panel{max-width:500px;padding-top:clamp(12vh,100vh - 455px,25vh)}
+  #title h1{font-size:clamp(46px,14vw,76px)}
+  #title .eyebrow{font-size:clamp(12px,3.75vw,15px);letter-spacing:.17em}
+}
+@media(max-height:530px) and (orientation:landscape){
+  #title{padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
+  #title .panel{width:96%;gap:6px}
+  #title .row,#title p{max-width:min(66vw,520px)}
+  #title .btn{font-size:16px;min-height:42px;padding-block:6px}
+  #title .game-links a{min-height:30px}
+  #title .eyebrow{font-size:13px}
+  #title h1{font-size:clamp(40px,13vh,64px)}
+}
+@media(max-height:375px) and (orientation:landscape){
+  #title .panel>p:not(.kbhelp){display:none}
+}
+#garageStudio{min-height:40px;padding-inline:12px}
+body.is-touch.clubLeft .wheel{right:max(8px,env(safe-area-inset-right));left:auto}
+body.is-touch.clubLeft .pedals{left:max(8px,env(safe-area-inset-left));right:auto}
+body.is-touch.clubLeft .center{right:calc(max(8px,env(safe-area-inset-right)) + clamp(150px,46vh,220px) + 10px);left:auto}
+body.is-touch.clubLeft .dash{left:calc(max(8px,env(safe-area-inset-left)) + 2 * clamp(90px,26vh,124px) + clamp(80px,22vh,108px) + 34px);right:auto}
+body.is-touch.clubLeft .road-actions{left:auto;right:calc(max(8px,env(safe-area-inset-right)) + clamp(150px,46vh,220px) + 10px)}
+@media(orientation:portrait){
+ body.is-touch.clubLeft .center{right:10px}
+ body.is-touch.clubLeft .dash{left:10px}
+ body.is-touch.clubLeft .road-actions{right:10px}
+ body.is-touch.clubLeft .hudbtns{left:max(10px,env(safe-area-inset-left));right:85px;justify-content:flex-start}
+}
+@media(orientation:landscape) and (max-aspect-ratio:17/10),(orientation:landscape) and (max-width:720px){
+ body.is-touch.clubLeft .wheel{right:1.5vw}
+ body.is-touch.clubLeft .pedals{left:1.5vw}
+ body.is-touch.clubLeft .center,body.is-touch.clubLeft .road-actions{right:28vw}
+ body.is-touch.clubLeft .dash{left:42vw}
+}
+@media(orientation:landscape) and (max-height:460px){
+ body.is-touch.clubLeft .hudbtns{display:grid;grid-template-columns:auto auto;gap:5px}
+ body.is-touch.clubLeft #hHint{grid-column:1/-1;justify-self:end}
+}
+
+
 </style>
+<link rel="stylesheet" href="site/assets/driver-club.css">
 
 <canvas id="gl"></canvas>
 <div class="flash" id="flash"></div>
@@ -722,7 +817,7 @@ body.is-touch .road-actions kbd{display:none}
     <div class="driver-guide"><div class="co-driver"><i></i></div>
       <div><div class="eyebrow" id="coachDriver"></div><h2 id="coachTitle">先熟悉一下操作</h2></div>
     </div>
-    <p><strong>方向盤</strong>左手按住轉動，放開會保持角度。點「回正」讓前輪朝前。</p>
+    <p><strong>方向盤</strong>按住轉動，放開會保持角度。點「回正」讓前輪朝前。暫停後可到設定切換左右手。</p>
     <p><strong>踏板</strong>按住前進或倒車。點「慢行」可用時速 2 公里微調，停穩後放開踏板。</p>
     <p id="coachFocus"></p>
     <button class="btn primary ok"><span>知道了，開始</span></button>
@@ -739,9 +834,9 @@ body.is-touch .road-actions kbd{display:none}
     <div class="en">PARK FORMOSA</div>
     <p>開胖卡送早餐、去漁市交班，或在戲院接最後一位客人。每天都有新的派車任務。</p>
     <div class="row"><button class="btn primary" id="toLevels"><span>選擇關卡</span></button><button class="btn" id="toDispatch"><span>巷弄勤務 · 每日派車</span></button><button class="btn" id="toGarage"><span>車庫 · <span id="curVeh">跑車</span></span></button><button class="btn" id="toExam" style="background:var(--warn);color:var(--ink)"><span>考照模擬 · 場考</span></button></div>
-    <div class="row game-links"><a href="../">遊戲首頁</a><a href="../tour/">環島集章</a><a href="../harbor/">雨港夜班</a><a href="../guide/parking-missions/">車手委託攻略</a><a href="../drive/">花蓮自由駕駛</a></div>
+    <div class="row game-links"><button class="clubLaunch" id="driverCentre" data-club="look">改裝・成就・設定</button><a href="../">遊戲首頁</a><a href="../tour/">環島集章</a><a href="../harbor/">雨港夜班</a><a href="../guide/parking-missions/">車手委託攻略</a><a href="../drive/">花蓮自由駕駛</a></div>
     <a class="rec" href="https://sectools.tw/tools" target="_blank" rel="noopener author">由 <b>sectools.tw</b> 製作與維護</a>
-    <p class="small kbhelp">電腦：<kbd>W</kbd> 前進 <kbd>S</kbd> 倒車 <kbd>A</kbd><kbd>D</kbd> 方向盤 <kbd>Shift</kbd> 慢行 <kbd>空白鍵</kbd> 煞車 <kbd>C</kbd> 視角 <kbd>F</kbd> 鳴笛 <kbd>T</kbd> 丟東西（罰 5 秒） <kbd>R</kbd> 重來　手機：直拿、橫拿都可以，左下轉方向盤、右下踩踏板。</p>
+    <p class="small kbhelp">電腦：<kbd>W</kbd> 前進 <kbd>S</kbd> 倒車 <kbd>A</kbd><kbd>D</kbd> 方向盤 <kbd>Shift</kbd> 慢行 <kbd>空白鍵</kbd> 煞車 <kbd>C</kbd> 視角 <kbd>F</kbd> 鳴笛 <kbd>T</kbd> 丟東西（罰 5 秒） <kbd>R</kbd> 重來　手機可直拿或橫拿，在設定裡可切換左右手。</p>
   </div>
 </div>
 
@@ -751,7 +846,7 @@ body.is-touch .road-actions kbd{display:none}
     <div class="head"><div><div class="eyebrow">GARAGE</div><h2>車庫</h2></div><div class="row"><div class="total" id="garageStars">★ 0</div><button class="btn primary" id="garageDone"><span>完成</span></button></div></div>
     <div class="vehs" id="vehs"></div>
     <p id="carSpecs" class="small"></p>
-    <div class="paint-panel"><span class="small" id="paintName">車色</span><div class="swatches" id="swatches"></div></div>
+    <div class="paint-panel"><button class="clubLaunch" id="garageStudio" data-club="look">改裝</button><span class="small" id="paintName">車色</span><div class="swatches" id="swatches"></div></div>
     <div id="paintNote" class="small"></div>
 
   </div>
@@ -830,7 +925,8 @@ body.is-touch .road-actions kbd{display:none}
     <p class="assist" id="resAssist" hidden></p>
     <p class="job" id="resJob" hidden></p>
     <p id="resFine" hidden></p>
-    <div class="stats" id="resStats"></div>
+    <div class="stats" id="resStats"></div><button hidden id="clubMedal" data-club="stats"></button>
+    <div id="paceReplay" hidden><button type="button" id="paceOpen">▶ 行車回放</button><span id="paceNote"></span></div>
     <div class="row"><button class="btn primary" id="resRewind" hidden><span>倒帶 3 秒</span></button><button class="btn primary" id="resNext"><span>下一關 →</span></button><button class="btn" id="resRetry"><span>重來 R</span></button><button class="btn" id="resList"><span>關卡列表</span></button></div>
   </div>
 </div>
@@ -850,6 +946,8 @@ body.is-touch .road-actions kbd{display:none}
       <button class="btn" id="pHint"><span>提示路線</span></button>
       <button class="btn" id="pGiveUp"><span>放棄本項</span></button>
       <button class="btn" id="pSound"><span>聲音：開</span></button>
+      <button class="btn" id="pStudio" data-club="photo"><span>拍照與改裝</span></button>
+      <button class="btn" id="pTune" data-club="tune"><span>天候與設定</span></button>
       <button class="btn" id="pList"><span>關卡列表</span></button>
     </div>
   </div>
@@ -1000,6 +1098,18 @@ body.is-touch .road-actions kbd{display:none}
   }
 ]
 </script>
+<dialog id="paceReview" aria-labelledby="paceName">
+  <div class="paceTop"><div><b>行車回放</b><h2 id="paceName"></h2></div><button type="button" id="paceClose">返回</button></div>
+  <div class="paceTelemetry"><span id="paceTime"></span><span id="paceSpeed"></span></div>
+  <canvas id="paceMap" width="1100" height="600" aria-label="本趟及個人最佳軌跡"></canvas>
+  <div class="paceLegend"><span>● 本趟路線</span><span>● 煞車</span><span id="paceBest"></span></div>
+  <div class="paceRow"><button type="button" id="pacePlay">播放</button>
+    <input id="paceSeek" type="range" min="0" value="0" step=".01" aria-label="回放時間">
+    <select id="paceRate" aria-label="回放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+  </div>
+</dialog>
+
+<script src="site/assets/driver-club.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -1028,6 +1138,7 @@ const fmtT = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = Math.f
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 let rand = mulberry32(7);
 const pick = arr => arr[Math.floor(rand() * arr.length)];
+const driverPrefs={quality:'auto',steer:100,dead:10,engine:100,volume:100,motion:false,keys:{}};
 const store = {
   get(k, d) { try { const v = localStorage.getItem('park.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('park.' + k, JSON.stringify(v)); } catch {} }
@@ -1818,7 +1929,295 @@ const headSpot = new THREE.SpotLight(0xfff1dd, 0, 60, 0.6, 0.5, 1.4); headSpot.t
 const revLight = new THREE.PointLight(0xf2faff,0,4.8,2);
 const brakeSpill=new THREE.PointLight(0xff1709,0,3.75,2);
 scene.add(brakeSpill);
+
+/* Vehicle studio. Restrict edits to this player's painted parts. Shared
+   traffic geometry, mission signs, lenses and the driving-school car stay stock. */
+const atelier=(()=>{
+  const options={
+    stripe:[['stock','原廠'],['twin','雙道競速'],['surf','太平洋'],['summit','山稜日出'],['rally','拉力賽事']],
+    wheel:[['stock','原廠'],['graphite','石墨黑'],['gold','香檳金'],['ivory','象牙白'],['bronze','古銅色']],
+    plate:[['stock','原廠'],['pacific','海洋藍'],['night','午夜黑'],['jade','翡翠綠'],['pink','櫻花粉']]
+  };
+  const finishes={
+    graphite:['#3a444f',.34,.69],gold:['#ffce72',.28,.62],
+    ivory:['#fff2de',.31,.26],bronze:['#c76b39',.27,.68]
+  };
+  const plates={
+    stock:['#f2f0e2','#15202d','#606a79'],pacific:['#0b3e75','#f6fcff','#59d9ff'],
+    night:['#101624','#ffc85b','#ff9a18'],jade:['#035451','#e6fff6','#5cf8bf'],pink:['#ffb6d6','#5b133d','#fff4fb']
+  };
+  const defaults={kei:'KEI-02',gt:'TW-9',suv:'PF-72',truck:'PF-78',van:'TN-66',wagon:'PF-09',taxi:'TAX-88'};
+  const validPlate=/^[A-Z0-9]+(?:-[A-Z0-9]+)?$/;
+  const valid=(k,v)=>Object.hasOwn(options,k) && options[k].some(([id])=>id===v);
+  const fresh=()=>({stripe:'stock',wheel:'stock',plate:'stock',registration:''});
+  let id='', spec=fresh(), skin=null;
+  const key=()=> 'atelier.'+id;
+  function plateMap(word,style){
+    return canvasTex(512,164,(g,w,h)=>{
+      const [paper,ink,line]=plates[style];
+      g.fillStyle=paper;g.fillRect(0,0,w,h);
+      g.lineWidth=6;g.strokeStyle=line;g.strokeRect(6,6,w-12,h-12);
+      g.fillStyle=ink;
+      g.textAlign='center';g.font='900 121px "Barlow Condensed", sans-serif';
+      g.fillText(word,256,130,433);
+      for(const x of [24,488]){
+        g.fillStyle=line;g.beginPath();g.arc(x,23,8,0,Math.PI*2);g.fill();
+        g.fillStyle=ink;g.fillRect(x-4,22,8,2);
+      }
+    });
+  }
+  // Pack a roof/bonnet drawing and a mirrored side drawing into one atlas.
+  // The two projections have a common longitudinal scale, 204.8 px per metre.
+  function graphics(design){
+    return canvasTex(1024,1024,g=>{
+      const cream='#fff5d7', ink='#0b1832', sea='#076eae', aqua='#42edd1', orange='#ff542a', gold='#ffd04c';
+      function rect(c,x,y,w,h){g.fillStyle=c;g.fillRect(x,y,w,h);}
+      function disc(c,x,y,r){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill();}
+      function poly(c,...p){
+        g.fillStyle=c;g.beginPath();g.moveTo(p[0],p[1]);
+        for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
+        g.closePath();g.fill();
+      }
+      function wave(y,c,deep,amp,phase){
+        g.fillStyle=c;g.beginPath();g.moveTo(-10,y);
+        for(let x=-10;x<1040;x+=3)g.lineTo(x,y+amp*Math.sin(x*.015+phase)+.24*amp*Math.sin(x*.04));
+        g.lineTo(1040,y+deep);g.lineTo(-10,y+deep);g.fill();
+      }
+      function crest(x,y,k){
+        g.save();g.translate(x,y);g.scale(k,k);
+        disc(ink,0,0,70);disc(cream,0,0,65);disc(ink,0,0,60);
+        disc(gold,9,-13,36);
+        poly('#ff7842',-26,-7,44,-7,36,10,-18,10);
+        poly(cream,-58,9,-27,-20,-11,-5,2,-30,17,-8,27,-18,56,12,51,25,-48,27);
+        poly('#176482',-58,15,-29,-10,-19,-1,-27,-2,-11,11,2,-16,22,7,27,-10,56,16,52,27,-49,26);
+        poly(ink,-55,20,-29,5,-7,16,6,5,20,16,33,10,53,22,45,34,-47,33);
+        rect(cream,-45,30,90,4);rect('#ff8544',-34,40,68,4);rect('#ff8544',-20,48,40,3);g.restore();
+      }
+      function number(x,y,r){
+        g.save();g.translate(x,y);g.scale(r/55,r/55);
+        disc(ink,0,0,55);disc(cream,0,0,50);disc(orange,0,0,45);disc(cream,0,0,41);
+        g.textAlign='center';g.font='900 61px sans-serif';g.fillStyle=ink;
+        g.fillText('88',0,22,64);
+        g.restore();
+      }
+      // Roof racks, taxi signs, cab-over windshields and the GT wing all
+      // need different artwork clearances. Place badges on flat panels only.
+      const badges={
+        gt:[[176,68],[539,82]],truck:[[192,92]],van:[[345,109],[716,109]],
+        kei:[[163,60],[637,102]],suv:[[163,60],[637,105]],
+        wagon:[[163,60]],taxi:[[176,72],[901,50]]
+      }[id];
+      function stamp(f) {
+        for(const [y,r] of badges) {
+          g.save();g.translate(256,y);g.scale(1.25*r/80,r/80);
+          f();g.restore();
+        }
+      }
+      if(design==='twin'){
+        for(const x of [184,266]){
+          rect(ink,x-8,0,78,1024);rect(cream,x,0,62,1024);
+        }
+        for(const x of [161,345])rect(orange,x,0,6,1024);
+      } else if(design==='surf'){
+        g.save();g.translate(238,0);g.rotate(Math.PI/2);
+        wave(0,ink,125,22,1);wave(6,cream,120,22,1);wave(15,sea,112,22,1);
+        wave(41,aqua,90,27,.6);wave(65,cream,68,24,.6);
+        wave(73,ink,64,24,.6);g.restore();
+        stamp(()=>{
+          const x=27,y=0;
+          disc(ink,x,y,59);disc(cream,x,y,53);disc(orange,x,y,45);
+          g.save();g.beginPath();g.arc(x,y,46,0,2*Math.PI);g.clip();
+          for(let k=0;k<5;k++)rect(k%2?cream:gold,x-48,y+10*k-5,96,6);
+          g.restore();
+        });
+      } else if(design==='summit'){
+        rect(ink,217,0,78,1024);
+        for(const x of [209,299])rect(gold,x,0,4,1024);
+        for(const x of [222,274])rect(orange,x,0,16,1024);
+        stamp(()=>crest(0,0,1.1));
+      } else {
+        for(let y=-134;y<1100;y+=330){
+          poly(ink,107,y+188,107,y+20,405,y+133,405,y+301);
+          poly(orange,107,y+112,107,y+46,405,y+159,405,y+225);
+          poly(gold,107,y+150,107,y+129,405,y+242,405,y+263);
+          poly(cream,107,y+173,107,y+159,405,y+272,405,y+286);
+        }
+        stamp(()=>number(0,0,79));
+      }
+      // The side atlas is drawn rear to front, then projected onto both doors.
+      g.save();g.translate(512,1024);g.rotate(-Math.PI/2);
+      const truck=id==='truck',van=id==='van',taxi=id==='taxi';
+      const cy=truck ? 78 : van ? 123 : taxi ? 190 : 158;
+      g.translate(0,cy);
+      if(truck)g.scale(1,.72);
+      if(taxi)g.scale(1,.47);
+      if(design==='twin'){
+        rect(ink,36,-22,949,45);rect(cream,39,-16,944,9);rect(cream,39,-1,944,15);
+        for(const x of [396,420,444])poly(orange,x,-24,x+12,-24,x+44,24,x+32,24);
+      } else if(design==='surf'){
+        wave(-26,ink,58,15,0);wave(-20,cream,51,15,0);
+        wave(-13,sea,43,15,0);wave(2,aqua,32,18,.6);wave(14,ink,21,12,.6);
+        rect(cream,80,30,867,4);
+      } else if(design==='summit'){
+        rect(ink,35,-10,954,42);
+        for(let i=0;i<12;i++){
+          const x=i*86+30,h=19+24*Math.abs(Math.sin(i*3.83));
+          poly(cream,x-66,-4,x,-h,x+64,-4);
+          poly('#146881',x-62,1,x,-h+8,x+56,1);
+        }
+        rect(gold,35,21,954,4);
+        if(!taxi)crest(truck?836:515,-6,.68);
+      } else {
+        poly(ink,32,-30,323,-40,731,16,975,-16,997,5,754,38,292,5,32,2);
+        poly(orange,32,-23,323,-32,758,22,978,-11,991,-3,758,31,292,-3,32,-6);
+        for(const x of [287,325,363])poly(gold,x,44,x+20,44,x+88,-49,x+68,-49);
+        if(!taxi)number(truck?831:558,-4,52);
+      }
+      // End the flank livery with a slanted cut, before the round bumper
+      // corners would stretch it into a streak across the front or tail.
+      const edge=van ? 163 : 75;
+      g.globalCompositeOperation='destination-out';
+      poly(cream,-20,-115,edge+23,-115,edge-23,115,-20,115);
+      poly(cream,1044,-115,1024-edge+23,-115,1024-edge-23,115,1044,115);
+      g.restore();
+    });
+  }
+
+  function bind(model){
+    const {body,paint,wheels}=model;
+    let sheet=null,alloy=null,tag=null;
+    const original=new Map();
+    const remember=m=>{ original.set(m,m.material); return m; };
+    const rims=wheels.map(w=>w.spin.children.find(m=>m.geometry===rimGeo)).filter(Boolean).map(remember);
+    const tags=body.children.filter(m=>m.isMesh && m.material.map && Math.abs(m.position.x)<.01 &&
+      Math.abs(m.position.z)>1.9 && m.position.y>=.4 && m.position.y<=.68).map(remember);
+    const registration=id==='truck' && model.cargo ? 'PF-07' : defaults[id];
+    const parts=body.children.filter(m=>m.material===paint).map(remember);
+    if(id==='van'){
+      // The roof is cream, in a separate mesh from the lower two-tone shell.
+      const roof=body.children.find(m=>m.isMesh && m.castShadow && m.material!==paint &&
+        m.geometry.type==='BufferGeometry' && m.material!==glassMat);
+      if(roof)parts.push(remember(roof));
+    }
+    if(id==='truck'){
+      // Cover the outer metal dropsides but leave the cargo floor alone.
+      for(const m of body.children)if(m.geometry?.parameters?.depth===2.95 &&
+        m.geometry.parameters.height===.42)parts.push(remember(m));
+    }
+    const wraps=new Map();
+    const inverse=new THREE.Matrix4(), last=new THREE.Matrix4();
+    function wrap(base){
+      // Body-space projection follows the actual lofted panels and rounded
+      // edges. Preserve specular highlights, clearcoat and the GT sky shader.
+      const out=base.clone();
+      out.color=base.color;out.map=sheet;
+      out.customProgramCacheKey=()=>base.customProgramCacheKey()+'-formosa-wrap';
+      out.onBeforeRender=()=>{
+        if(!last.equals(body.matrixWorld)) inverse.copy(last.copy(body.matrixWorld)).invert();
+      };
+      out.onBeforeCompile=(sh,r)=>{
+        base.onBeforeCompile(sh,r);
+        sh.uniforms.worldToChassis={value:inverse};
+        sh.vertexShader='uniform mat4 worldToChassis; varying vec3 vinylPos;\n'+sh.vertexShader.replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\n vinylPos=(worldToChassis*modelMatrix*vec4(position,1.)).xyz;');
+        sh.fragmentShader='varying vec3 vinylPos;\n'+sh.fragmentShader.replace(
+          '#include <map_fragment>',`
+          float lateral=abs(vinylPos.x);
+          float longitudinal=.5+vinylPos.z*.2;
+          vec4 plan=texture2D(map,vec2(.25-clamp(vinylPos.x,-.95,.95)*.25,longitudinal));
+          vec4 side=texture2D(map,vec2(.5+clamp(.2734375-vinylPos.y*.2,.005,.49),longitudinal));
+          vec4 art=mix(plan,side,smoothstep(.625,.725,lateral));
+          diffuseColor.rgb=mix(diffuseColor.rgb,art.rgb,art.a);
+        `);
+      };
+      return out;
+    }
+    function stripe(style){
+      if(style==='stock'){
+        for(const m of parts)m.material=original.get(m);
+        for(const m of wraps.values())m.dispose();
+        wraps.clear();sheet?.dispose();sheet=null;
+        return;
+      }
+      const next=graphics(style);
+      sheet?.dispose();sheet=next;
+      for(const m of parts){
+        const base=original.get(m);
+        if(!wraps.has(base))wraps.set(base,wrap(base));
+        m.material=wraps.get(base);m.material.map=sheet;
+      }
+    }
+    function wheel(style){
+      alloy?.dispose();alloy=null;
+      if(style!=='stock'){
+        const [color,roughness,metalness]=finishes[style];
+        alloy=new THREE.MeshStandardMaterial({color,roughness,metalness,envMapIntensity:1.14,emissive:color,emissiveIntensity:.11});
+      }
+      for(const m of rims)m.material=alloy||original.get(m);
+    }
+    function plate(style,word){
+      if(tag){tag.map.dispose();tag.dispose();tag=null;}
+      if(style!=='stock'||word){
+        tag=new THREE.MeshBasicMaterial({map:plateMap(word||registration,style),toneMapped:false});
+      }
+      for(const m of tags)m.material=tag||original.get(m);
+    }
+    return {stripe,wheel,plate};
+  }
+  function detach(){
+    if(skin){
+      skin.stripe('stock');skin.wheel('stock');skin.plate('stock','');
+      skin=null;
+    }
+  }
+  function mount(){
+    detach();
+    id=V.id;
+    spec=fresh();
+    if(!Object.hasOwn(defaults,id))return;
+    const saved=store.get(key(),{})||{};
+    for(const k of Object.keys(options))if(valid(k,saved[k]))spec[k]=saved[k];
+    if(typeof saved.registration==='string' && saved.registration.length<=7 && validPlate.test(saved.registration))
+      spec.registration=saved.registration;
+    skin=bind(player);
+    if(spec.stripe!=='stock')skin.stripe(spec.stripe);
+    if(spec.wheel!=='stock')skin.wheel(spec.wheel);
+    if(spec.plate!=='stock'||spec.registration)skin.plate(spec.plate,spec.registration);
+  }
+  function change(k,value){
+    if(!skin)return false;
+    if(spec[k]!==value){
+      spec[k]=value;
+      if(k==='registration'||k==='plate')skin.plate(spec.plate,spec.registration);
+      else skin[k](value);
+      store.set(key(),spec);
+    }
+    return true;
+  }
+  function setRegistration(raw){
+    if(typeof raw!=='string')return false;
+    const word=raw.trim().toUpperCase();
+    if(word.length>7 || (word && !validPlate.test(word)))return false;
+    return change('registration',word);
+  }
+  function reset(){
+    if(!skin)return false;
+    spec=fresh();store.set(key(),spec);
+    skin.stripe('stock');skin.wheel('stock');skin.plate('stock','');
+    return true;
+  }
+  return {options, mount, detach, setRegistration, reset,
+    set(k,value){return valid(k,value) && change(k,value);},
+    get modified(){return !!spec.registration||Object.keys(options).some(k=>spec[k]!=='stock');},
+    get current(){const {stripe,wheel,plate}=spec;return {stripe,wheel,plate};},
+    get registration(){return spec.registration;},
+    get available(){return !!skin;}, get id(){return id;}
+  };
+})();
+
 function mountVehicle(v) {
+  atelier.detach();
   if (player) releaseModel(player.root);
   V = v; if (!v.hidden) store.set('veh', v.id);
   player = v.build(LIVERIES[liv]); scene.add(player.root);
@@ -1842,6 +2241,7 @@ function mountVehicle(v) {
       van ? -1.925 : truck ? -2.36 : -2.307,van ? .102 : .134,.04,.018);
   }
   player.reverse=lamps;player.body.add(lamps);
+  atelier.mount();
   player.body.traverse(m=>{if(m.isMesh && !m.material.transparent) m.receiveShadow=true;});
 }
 const WHEEL_LOCK_DEG = 540;
@@ -2122,6 +2522,7 @@ const mirrorProjection={value:new THREE.Matrix4()}, reflectAmount={value:0};
 function surfaceFinish(K,id) {
   const port=PORT.some(l=>l.id===id), garage=id==='b3';
   const wet=port || garage || lightKey==='night';
+  K.reflectedGround=K.pavement[0];
   for(const ground of K.pavement) {
     const m=ground.material;
     if(wet) {
@@ -2130,22 +2531,26 @@ function surfaceFinish(K,id) {
       m.roughness=garage ? .46 : .38;m.metalness=.14;
       m.color.set(garage ? 0x959da8 : 0xb9c4da);
     }
-    m.customProgramCacheKey=()=>wet ? 'road-wet' : 'road-dry';
+    m.customProgramCacheKey=()=>'road-weather';
     m.onBeforeCompile=sh=>{
       sh.uniforms.tReflection={value:mirrorBuffer.texture};
       sh.uniforms.mirrorProjection=mirrorProjection;
       sh.uniforms.reflectAmount=reflectAmount;
+      sh.uniforms.roadWet=climate.liquid;
+      sh.uniforms.roadTime=climate.clock;
       sh.vertexShader='varying vec3 roadPos;\n'+sh.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\nroadPos=(modelMatrix*vec4(position,1.)).xyz;');
       sh.fragmentShader=`varying vec3 roadPos;
         uniform sampler2D tReflection;
         uniform mat4 mirrorProjection;
-        uniform float reflectAmount;\n`+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+        uniform float reflectAmount, roadWet, roadTime;\n`+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
         vec2 wp=roadPos.xz;
         vec2 breakup=texture2D(map,wp*.075+vec2(.15,.42)).rg;
         float mottling=sin(wp.x*.43+wp.y*.3)*cos(wp.y*.27-wp.x*.38);
-        diffuseColor.rgb*=.91+.1*mottling+.53*breakup.r;`);
-      if(wet) sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`
+        diffuseColor.rgb*=(.91+.1*mottling+.53*breakup.r)*(1.-.34*roadWet);`);
+      sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+        roughnessFactor=mix(roughnessFactor,.245,roadWet*(.63+.24*mottling));`);
+      sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`
         if(reflectAmount>.0) {
           vec4 q=mirrorProjection*vec4(roadPos,1.);
           vec2 uv=q.xy/q.w*.5+.5;
@@ -2153,6 +2558,7 @@ function surfaceFinish(K,id) {
           float pools=smoothstep(-.44,.8,mottling+breakup.r);
           vec2 rough=texture2D(map,wp*vec2(.075,.45)).rg-.09;
           uv+=vec2(rough.x*.038,rough.y*.14)*(.98-pools*.66);
+          uv.y+=sin(wp.x*14.+wp.y*17.+roadTime*3.)*roadWet*.0017;
           vec3 reflection=texture2D(tReflection,uv).rgb;
           vec2 blur=vec2(.001,.006)*(1.1-.84*pools);
           reflection=(reflection*2.+texture2D(tReflection,uv-blur).rgb+texture2D(tReflection,uv+blur).rgb)*.25;
@@ -2166,7 +2572,7 @@ function surfaceFinish(K,id) {
 function renderReflections() {
   reflectAmount.value=0;
   const ground=L?.reflectedGround;
-  if(!ground || !highQuality || economy===2 || state==='garage' || camMode===1 || camera.position.y>8) return;
+  if(!ground || (!L.reflection && climate.wet<.015) || !highQuality || economy===2 || state==='garage' || camMode===1 || camera.position.y>8) return;
   const scale=Math.min(.68,(isTouch ? 560 : 900)/Math.max(innerWidth,innerHeight))*(economy ? .72 : 1);
   mirrorBuffer.setSize(Math.round(innerWidth*scale),Math.round(innerHeight*scale));
   const cam=reflectionCamera;
@@ -2175,14 +2581,15 @@ function renderReflections() {
   direction.y*=-1;
   cam.up.y*=-1;cam.lookAt(direction.add(cam.position));cam.updateMatrixWorld();
   mirrorProjection.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
-  ground.visible=false;
+  for(const m of L.pavement)m.visible=false;
   const interior=cockpit.cabin.visible;
   cockpit.cabin.visible=false;
   renderer.shadowMap.autoUpdate=false;
   renderer.setRenderTarget(mirrorBuffer);renderer.render(scene,cam);
   renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=true;
-  cockpit.cabin.visible=interior;ground.visible=true;
-  reflectAmount.value=L.reflection;
+  cockpit.cabin.visible=interior;
+  for(const m of L.pavement)m.visible=true;
+  reflectAmount.value=Math.max(L.reflection||0,climate.wet*.44);
 }
 
 function coast(K) {
@@ -3081,7 +3488,7 @@ const audio = {
     const audible=this.on && !document.hidden && state!=='pause';
     if (this.audible!==audible) {
       this.audible=audible;
-      this.master.gain.setTargetAtTime(audible ? .64 :0,t,.008);
+      this.master.gain.setTargetAtTime(audible ? .64*driverPrefs.volume/100:0,t,.008);
     }
     const playing=audible && state==='play' && !searching && $('coach').hidden;
     if (this.active===playing && !(playing && this.scene && this.scene!==L)) return;
@@ -3193,7 +3600,7 @@ const audio = {
   },
   surroundings(dt,t) {
     const id=mode==='exam'?'school':stages[curLevel].id;
-    const wet=['pier','crossing','berth'].includes(id);
+    const wet=climate.rain>.15;
     const rural=['lookout','taitung','chiayi','angle','bakery'].includes(id);
     const indoor=lightKey==='indoor';
     const wind=Math.sin(t*.59)+.5*Math.sin(t*1.28);
@@ -3203,7 +3610,7 @@ const audio = {
       const hz=wet?(i?2700:1290):indoor?210:rural?630:390;
       const volume=wet ? .08 :indoor ? .036 :rural ? .051 :.035;
       v.hz.setTargetAtTime(hz*(1+wind*.14),t,.17);
-      v.gain.setTargetAtTime(volume*(1+wind*.23),t,.15);
+      v.gain.setTargetAtTime((volume+.041*climate.rain)*(1+wind*.23),t,.15);
     });
     this.ambientTime-=dt;
     if (this.ambientTime<=0) {
@@ -3276,13 +3683,13 @@ const audio = {
     const flutter=1+.014*Math.sin(21*t)+.006*Math.sin(43*t);
     this.engine.src.frequency.setTargetAtTime(base*flutter/120,t,.085);
     this.engine.hz.setTargetAtTime((diesel?650:370)+power*1100,t,.076);
-    this.engine.gain.setTargetAtTime(.095+power*.34,t,.052);
+    this.engine.gain.setTargetAtTime((.095+power*.34)*driverPrefs.engine/100,t,.052);
     this.intake.hz.setTargetAtTime(130+base*.096,t,.08);
     this.intake.gain.setTargetAtTime((diesel ? .085 :.046)+power*.25,t,.05);
     const scrub=Math.min(1,Math.abs(car.steer-this.steer)/dt*.44);
     this.steer=car.steer;
-    this.tires.hz.setTargetAtTime(460+speed*160+scrub*370,t,.04);
-    this.tires.gain.setTargetAtTime(speed*.032+scrub*.081+(car.braking ? .033 *speed:0),t,.04);
+    this.tires.hz.setTargetAtTime(460+speed*160+scrub*370+climate.wet*924,t,.04);
+    this.tires.gain.setTargetAtTime(speed*(.032+.018*climate.wet)+scrub*.081+(car.braking ? .033 *speed:0),t,.04);
     if (this.gear!==car.gear && car.gear!=='N') {
       this.cue('noise',740,260,.075,.21);
       this.cue('sine',car.gear==='R'?356:200,146,.067,.052,0,.042);
@@ -3392,7 +3799,7 @@ function buildDistrict(K,lv) {
   };
   const hint=()=>{
     if (!step && site.gate && goalAt(car.x,car.z,car.h))
-      return isTouch ? '停穩後點喇叭叫門' : '停穩後按 F 鳴喇叭叫門';
+      return isTouch ? '停穩後點喇叭叫門' : '停穩後按 '+club.label('KeyF')+' 鳴喇叭叫門';
     if (step && site.gate && !site.gate.off) return '柵欄升起中，等綠燈再走';
     if (step && site.walk && !site.walk.clear) return '紅燈，讓魚販先過斑馬線';
     return stops[step].hint;
@@ -4162,27 +4569,6 @@ function buildTour(K,lv) {
   return spec;
 }
 
-function portRain(K) {
-  const geometry = new THREE.BufferGeometry(), points = new Float32Array((isTouch ? 650 : 1300) * 6);
-  for (let i=0; i<points.length; i+=6) {
-    points[i] = rand()*34-17; points[i+1] = rand()*14; points[i+2] = rand()*50-25;
-    points[i+3] = points[i]+.08; points[i+5] = points[i+2]+.035;
-  }
-  const pos = new THREE.BufferAttribute(points,3).setUsage(THREE.DynamicDrawUsage);
-  geometry.setAttribute('position',pos);
-  const rain = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({color:0xc5deff,transparent:true,opacity:.24,depthWrite:false}));
-  rain.frustumCulled = false; K.g.add(rain);
-  K.weather = dt => {
-    rain.visible = !reduceMotion.matches;
-    if (!rain.visible) return;
-    for (let i=0; i<points.length; i+=6) {
-      points[i+1] = (points[i+1] + 14 - dt * (10 + i%5)) % 14;
-      points[i+4] = points[i+1]+.31;
-    }
-    pos.needsUpdate = true;
-  };
-}
-
 function crossTraffic(K) {
   for (let x=-12; x<=12; x+=2) for (const s of [-1,1]) K.line(x,-1.6,x+s*3.2,1.6,{mat:MAT.yellow,w:.095});
   for (const z of [-1.6,1.6]) K.line(-14,z,14,z,{mat:MAT.yellow});
@@ -4282,7 +4668,7 @@ function buildPort(K, lv) {
   K.light(dx,4,dz,0xffbe82,136,14);
   K.light(-4,4,-15,0x7bbaff,125,17);
   if (lv.id==='crossing') crossTraffic(K);
-  portRain(K);
+  K.coastalRain=true;
   K.drop = {cx:dx,cz:dz,rot:0,w:lv.reverse?3.1:3.5,l:6.4,tol:8,rev:lv.reverse,label:lv.reverse?'倒車交貨':'交貨'};
   return {start:lv.start, target:{cx:px,cz:pz,rot:0,w:3.8,l:6.8,tol:10,label:'取貨'},cam:{dist:8,h:4.25}};
 }
@@ -4829,25 +5215,26 @@ const keys = {}, pedal = { fwd: 0, rev: 0, brake: 0 };
 let touchWheelDeg = 0, wheelPointer = null, devSteer = null; // devSteer: test harness override
 const WHEEL_LOCK = WHEEL_LOCK_DEG; // degrees lock-to-lock / 2, like a real car
 addEventListener('keydown', e => {
-  if (!$('coach').hidden) return;
-  if (state==='play') keys[e.code] = true;
-  if (mode === 'exam' && state === 'play' && !e.repeat) { if (e.code === 'KeyB') toggleBelt(); if (e.code === 'KeyQ') setSignal(-1); if (e.code === 'KeyE') setSignal(1); if (e.code === 'KeyZ') look('L'); if (e.code === 'KeyX') look('R'); }
-  if (state === 'play' && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+  if (club.active || e.defaultPrevented || paceGhost.reviewing || !$('coach').hidden) return;
+  const keyCode=club.resolve(e.code);
+  if (state==='play') keys[keyCode] = true;
+  if (mode === 'exam' && state === 'play' && !e.repeat) { if (keyCode === 'KeyB') toggleBelt(); if (keyCode === 'KeyQ') setSignal(-1); if (keyCode === 'KeyE') setSignal(1); if (keyCode === 'KeyZ') look('L'); if (keyCode === 'KeyX') look('R'); }
+  if (state === 'play' && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(keyCode)) e.preventDefault();
   if (e.repeat) return;
   if (state === 'play') {
-    if (e.code === 'KeyF') roadside.horn();
-    if (e.code === 'KeyT') roadside.toss();
-    if (e.code === 'KeyC') cycleCam();
-    if (e.code === 'KeyR' && mode === 'game') startLevel(curLevel);
-    if (e.code === 'Escape' || e.code === 'KeyP') pause(true);
-    if (e.code === 'KeyM') audio.setOn(!audio.on);
-    if (e.code === 'KeyH' && mode === 'game') useHint();
-  } else if (state === 'pause' && (e.code === 'Escape' || e.code === 'KeyP')) pause(false);
-  else if ((state === 'result') && e.code === 'KeyR') startLevel(curLevel);
-  else if (state === 'result' && e.code === 'KeyB' && !$('resRewind').hidden) rewind();
+    if (keyCode === 'KeyF') roadside.horn();
+    if (keyCode === 'KeyT') roadside.toss();
+    if (keyCode === 'KeyC') cycleCam();
+    if (keyCode === 'KeyR' && mode === 'game') startLevel(curLevel);
+    if (keyCode === 'Escape' || keyCode === 'KeyP') pause(true);
+    if (keyCode === 'KeyM') audio.setOn(!audio.on);
+    if (keyCode === 'KeyH' && mode === 'game') useHint();
+  } else if (state === 'pause' && (keyCode === 'Escape' || keyCode === 'KeyP')) pause(false);
+  else if ((state === 'result') && keyCode === 'KeyR') startLevel(curLevel);
+  else if (state === 'result' && keyCode === 'KeyB' && !$('resRewind').hidden) rewind();
 
 });
-addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('keyup', e => { keys[club.resolve(e.code)] = false; });
 const pedalPointers = new Map();
 let slowToggle = false, steeringSource = 'keys';
 $('creep').onclick = () => { slowToggle = !slowToggle; };
@@ -4895,7 +5282,7 @@ document.querySelectorAll('.tb').forEach(b => {
     const a = Math.atan2(y,x);
     if (lastAngle !== null) {
       const delta = wrapAngle(a-lastAngle) / DEG;
-      touchWheelDeg = clamp(touchWheelDeg + delta*2, -WHEEL_LOCK, WHEEL_LOCK);
+      touchWheelDeg = clamp(touchWheelDeg + delta*2*driverPrefs.steer/100, -WHEEL_LOCK, WHEEL_LOCK);
     }
     lastAngle = a;
   }
@@ -4912,14 +5299,17 @@ document.querySelectorAll('.tb').forEach(b => {
   for (const event of ['pointerup','pointercancel','lostpointercapture']) w.addEventListener(event, end);
   $('centerWheel').onclick = () => { steeringSource = 'wheel'; touchWheelDeg = 0; };
 }
+let waitForPadRelease=false;
 function readInput() {
   let fwd = +(!!(keys.KeyW || keys.ArrowUp || pedal.fwd)), rev = +(!!(keys.KeyS || keys.ArrowDown || pedal.rev));
   let brake = !!(keys.Space || pedal.brake), slow = !!(keys.ShiftLeft || keys.ShiftRight || slowToggle);
   const key = +(!!(keys.KeyD || keys.ArrowRight)) - +(!!(keys.KeyA || keys.ArrowLeft));
   let stick = 0, horn=false, toss=false;
-  for (const p of (navigator.getGamepads?.() ?? [])) {
+  const pads=navigator.getGamepads?.() ?? [];
+  if(waitForPadRelease && !Array.from(pads).some(p=>p?.buttons.some(b=>b.pressed)))waitForPadRelease=false;
+  for (const p of waitForPadRelease ? [] : pads) {
     if (!p) continue;
-    const raw = p.axes[0] || 0, x = clamp((Math.abs(raw)-.1)/.9,0,1);
+    const raw = p.axes[0] || 0, dead=driverPrefs.dead/100, x = clamp((Math.abs(raw)-dead)/(1-dead),0,1);
     if (x > 0) stick = Math.sign(raw) * x * (.52+.48*x);
     const trigger = i => clamp(((p.buttons[i]?.value || 0)-.04)/.96,0,1);
     fwd = Math.max(fwd,trigger(7)); rev = Math.max(rev,trigger(6));
@@ -4960,12 +5350,12 @@ function steerCar(dt, {key,target}) {
     // Gentle first taps, fast counter-steer and full lock in under a second.
     const rate = key*car.steerTarget < 0 ? 2.85 :
       lerp(.78,1.86,clamp(car.steerTime/.36,0,1)) / (1+.095*speed);
-    car.steerTarget = approach(car.steerTarget,key,dt*rate);
+    car.steerTarget = approach(car.steerTarget,key,dt*rate*driverPrefs.steer/100);
   } else {
     const rate = .82 + .21*speed + .78*Math.abs(car.steerTarget);
     car.steerTarget = approach(car.steerTarget,0,dt*rate);
   }
-  car.steer = approach(car.steer,car.steerTarget,dt*3.5);
+  car.steer = approach(car.steer,car.steerTarget,dt*3.5*driverPrefs.steer/100);
   if (steeringSource !== 'wheel') touchWheelDeg = car.steer*WHEEL_LOCK;
 }
 function stepCar(dt, inp) {
@@ -4980,7 +5370,7 @@ function stepCar(dt, inp) {
   if (changing) car.shiftTime = .12;
   car.throttle = 0;
   if (car.braking) {
-    car.v = approach(v,0,(inp.brake ? 7 : 5.8)*dt);
+    car.v = approach(v,0,(inp.brake ? 7 : 5.8)*climate.grip*dt);
     car.driveTime = 0;
   } else if (dir && car.shiftTime === 0) {
     car.driveTime += dt;
@@ -4991,7 +5381,7 @@ function stepCar(dt, inp) {
     const ramp = clamp(car.driveTime/.42,0,1);
     const power = (dir<0 ? 1.55 : 2.05)*lerp(.47,1,ramp)*Math.sqrt(pressure);
     const slowing = Math.abs(target)<Math.abs(v);
-    const rate = slowing ? 3.2 : Math.max(.42, power-grade*dir*5.4);
+    const rate = slowing ? 3.2 : Math.max(.42, power*climate.grip-grade*dir*5.4);
     car.v = approach(v,target,rate*dt);
     car.throttle = slowing ? 0 : pressure*(inp.slow ? .25 : lerp(.5,1,ramp));
     car.braking = slowing && inp.slow;
@@ -5422,6 +5812,323 @@ function setStatus(txt, kind, prog) {
 /* =========================================================
    game flow
    ========================================================= */
+/* Local pace car. Compare each course and vehicle against its fastest clean
+   completion. Only poses are recorded: playback never runs physics or scoring. */
+const paceGhost=(()=>{
+  const storageKey='pace.v1', stride=16, limit=5000;
+  const read=()=>{
+    const raw=store.get(storageKey,[]);
+    return Array.isArray(raw)?raw.slice(0,100).filter(r=>r && typeof r.key==='string' &&
+      Number.isFinite(r.time) && r.time>0 && typeof r.data==='string' && r.data.length<110000):[];
+  };
+  let records=read(),enabled=store.get('paceEnabled',true)!==false,photo=false;
+  let run=null,rival=null,latest=null,silhouette=null,visual=null;
+  const review=$('paceReview'), replay=$('paceReplay');
+  const stamp=t=>recordTime(t);
+  const units=200;
+  function sample(t){
+    return {t,x:car.x,y:L.groundY?L.groundY(car.x,car.z):0,z:car.z,h:car.h,
+      pitch:L.grade?Math.atan(L.grade(car.x,car.z,car.h)):0,roll:0,steer:car.steer,v:car.v,brake:!!car.braking};
+  }
+  // 16 bytes / pose including brake, speed and steering. Time is relative
+  // to the run, so long-distance drives have no 16-bit clock wraparound.
+  function encode(points,duration){
+    const data=new Uint8Array(points.length*stride), b=new DataView(data.buffer);
+    const signed=(i,v)=>b.setInt16(i,clamp(Math.round(v),-32767,32767),true);
+    points.forEach((p,n)=>{
+      const i=n*stride;
+      b.setUint16(i,Math.round(65535*p.t/duration),true);
+      signed(i+2,p.x*units); signed(i+4,p.z*units); signed(i+6,p.y*100);
+      signed(i+8,wrapAngle(p.h)*10000); signed(i+10,p.v*100);
+      b.setInt8(i+12,Math.round(100*p.pitch));b.setInt8(i+13,Math.round(100*p.roll));
+      b.setInt8(i+14,Math.round(120*p.steer));b.setUint8(i+15,+p.brake);
+    });
+    let binary='';
+    for(let i=0;i<data.length;i+=4096)binary+=String.fromCharCode(...data.subarray(i,i+4096));
+    return btoa(binary);
+  }
+  function decode(entry){
+    if(!entry)return null;
+    try {
+      const b=new DataView(Uint8Array.from(atob(entry.data),s=>s.charCodeAt(0)).buffer);
+      if(b.byteLength%stride || b.byteLength<stride*2 || b.byteLength>limit*stride)return null;
+      const pts=[];
+      for(let i=0;i<b.byteLength;i+=stride){
+        const t=b.getUint16(i,true)/65535*entry.time;
+        if(pts.length && t<pts.at(-1).t)return null;
+        pts.push({t,x:b.getInt16(i+2,true)/units,z:b.getInt16(i+4,true)/units,y:b.getInt16(i+6,true)/100,
+          h:b.getInt16(i+8,true)/10000,v:b.getInt16(i+10,true)/100,pitch:b.getInt8(i+12)/100,
+          roll:b.getInt8(i+13)/100,steer:b.getInt8(i+14)/120,brake:b.getUint8(i+15)===1});
+      }
+      return pts[0].t===0 && pts.at(-1).t===entry.time ? pts : null;
+    }catch{return null;}
+  }
+  function pointAt(pts,t){
+    if(t<=0)return pts[0];
+    if(t>=pts.at(-1).t)return pts.at(-1);
+    let a=0,b=pts.length-1;
+    while(a+1<b){const m=(a+b)>>1;if(pts[m].t<=t)a=m;else b=m;}
+    const x=pts[a],y=pts[b];if(y.cut)return x;
+    const u=(t-x.t)/Math.max(.000001,y.t-x.t), mix=k=>lerp(x[k],y[k],u);
+    return {t,x:mix('x'),y:mix('y'),z:mix('z'),v:mix('v'),h:x.h+wrapAngle(y.h-x.h)*u,
+      pitch:mix('pitch'),roll:mix('roll'),steer:mix('steer'),brake:x.brake};
+  }
+  // Build one body and four wheel batches with private buffers. The real
+  // car can be replaced/disposed independently of the transparent replay.
+  function makeModel(){
+    if(silhouette?.source===player)return;
+    if(silhouette){
+      silhouette.root.removeFromParent();
+      silhouette.root.traverse(m=>m.geometry?.dispose());silhouette.material.dispose();
+    }
+    const root=new THREE.Group();root.scale.copy(player.root.scale);root.visible=false;
+    const material=new THREE.ShaderMaterial({
+      transparent:true,depthWrite:false,toneMapped:false,
+      uniforms:{opacity:{value:.4},stopping:{value:0}},
+      vertexShader:`
+        varying vec3 norm,eye,p;attribute float tone;varying float shade;
+        void main(){
+          vec4 v=modelViewMatrix*vec4(position,1.);
+          p=position; norm=normalMatrix*normal;eye=-v.xyz;shade=tone;
+          gl_Position=projectionMatrix*v;
+        }`,
+      fragmentShader:`
+        varying vec3 norm,eye,p;varying float shade;uniform float opacity,stopping;
+        void main(){
+          float rim=pow(1.-clamp(abs(dot(normalize(norm),normalize(eye))),0.,1.),2.);
+          float bar=smoothstep(.8,1.,sin(p.y*69.));
+          vec3 tint=mix(vec3(.01,.39,.68),vec3(.52,1.,1.),rim+.22*bar);
+          if(shade>1.5)tint=mix(vec3(.65,1.,1.),vec3(1.,.08,.19),stopping);
+          gl_FragColor=vec4(tint*min(shade,1.),opacity*(.26+.43*rim+.12*bar)*max(.68,shade));
+          #include <colorspace_fragment>
+        }`
+    });
+    function batch(source){
+      const pieces=[];
+      function collect(node,parent){
+        if(!node.visible)return;
+        node.updateMatrix();
+        const local=parent.clone().multiply(node.matrix);
+        if(node.isMesh && node.geometry.attributes.normal && !node.material.transparent && !node.isInstancedMesh){
+          const g=node.geometry.index?node.geometry.toNonIndexed():node.geometry.clone();
+          for(const a of Object.keys(g.attributes))if(a!=='position'&&a!=='normal')g.deleteAttribute(a);
+          g.applyMatrix4(local);
+          const shade=node.material===player.tailMat ? 2 : node.material===player.paint ? 1 : .58;
+          g.setAttribute('tone',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(shade),1));
+          pieces.push(g);
+        }
+        for(const child of node.children)collect(child,local);
+      }
+      const base=new THREE.Matrix4().makeScale(source.scale.x,source.scale.y,source.scale.z);
+      for(const child of source.children)collect(child,base);
+      if(!pieces.length)return new THREE.Group();
+      const mesh=new THREE.Mesh(mergeGeometries(pieces),material);
+      mesh.renderOrder=2;root.add(mesh);return mesh;
+    }
+    const body=batch(player.body);
+    const wheels=player.wheels.map(w=>{
+      const mesh=batch(w.spin);
+      mesh.position.copy(w.pivot.position);
+      return {mesh,front:w.front};
+    });
+    silhouette={root,material,body,wheels,source:player};scene.add(root);
+  }
+  function hide(){
+    visual=null;
+    if(silhouette)silhouette.root.visible=false;
+  }
+  const ramp=(a,b,v)=>{const u=clamp((v-a)/(b-a),0,1);return u*u*(3-2*u);};
+  function tick(t){
+    if(!run || !rival || !enabled || photo || t>=rival.time){hide();return;}
+    const p=pointAt(rival.points,t);
+    const d=Math.hypot(p.x-car.x,p.z-car.z);
+    const eye=Math.hypot(camera.position.x-p.x,camera.position.z-p.z,camera.position.y-p.y);
+    const alpha=ramp(.6,3.8,d)*ramp(2.3,4.8,eye)*(1-ramp(95,145,d));
+    if(alpha<.018){hide();return;}
+    makeModel();visual=p;
+    const {root,material,wheels}=silhouette;
+    root.visible=true;root.position.set(p.x,p.y+.03,p.z);root.rotation.set(-p.pitch,p.h,-p.roll,'YXZ');
+    material.uniforms.opacity.value=alpha;material.uniforms.stopping.value=p.brake?1:0;
+    for(const w of wheels){
+      if(w.front)w.mesh.rotation.y=frontAngle(Math.sign(w.mesh.position.x)*V.tx,p.steer);
+    }
+  }
+  function begin(key,title){
+    hide();latest=null;replay.hidden=true;
+    records=read();
+    const record=records.find(r=>r.key===key), points=decode(record);
+    rival=points?{time:record.time,points}:null;
+    run={key,title,points:[sample(0)],interval:.078,cut:false};
+  }
+  function capture(t,force=false){
+    if(!run)return;
+    const pts=run.points;
+    if(t<pts.at(-1).t)while(pts.length>1 && pts.at(-1).t>t)pts.pop();
+    if(!force && !run.cut && t-pts.at(-1).t<run.interval)return;
+    if(pts.length>=limit){
+      run.points=pts.filter((p,i)=>!(i%2)||p.cut);run.interval*=2;
+    }
+    const pose=sample(t);pose.cut=run.cut;run.cut=false;
+    if(run.points.at(-1).t===t) run.points.pop();
+    run.points.push(pose);
+  }
+  function cancel(){hide();run=null;rival=null;}
+  function finish(t,valid){
+    if(!run)return;
+    capture(t,true);
+    const {key,points,title}=run;
+    latest={key,points,time:t,title,rival};
+    cancel();
+    if(t<.12 || points.length<2)return;
+    // A faster run may have been saved in another tab during this attempt.
+    records=read();
+    const old=records.find(r=>r.key===key)?.time;
+    let note=valid?'':'僅供回放';
+    if(valid && (!old || t<old)){
+      let metres=0;
+      for(let n=1;n<points.length;n++)metres+=Math.hypot(points[n].x-points[n-1].x,points[n].z-points[n-1].z);
+      const best={key,time:t,metres:Math.round(metres),data:encode(points,t)};
+      const next=[best,...records.filter(r=>r.key!==key)].slice(0,100);
+      let bytes=next.reduce((n,r)=>n+r.data.length,0);
+      while(bytes>475000)bytes-=next.pop().data.length;
+      store.set(storageKey,next);
+      records=read();
+      note=records[0]?.key===key && records[0].time===t ? old?'快了 '+(old-t).toFixed(2)+' 秒':'已記錄最佳路線' : '儲存空間不足';
+    }else if(valid)note=t-old<.005?'追平最佳時間':'比最佳慢 '+(t-old).toFixed(2)+' 秒';
+    $('paceNote').textContent=note;replay.hidden=false;
+  }
+  // Review is drawn on an independent map. Seeking never moves the car,
+  // traffic, pedestrians, checkpoints or clocks in the active scene.
+  const canvas=$('paceMap'), ctx=canvas.getContext('2d'), slider=$('paceSeek');
+  let timeline=0,start=0,running=false,raf=0,scale=1,ox=0,oz=0;
+  const X=x=>x*scale+ox, Z=z=>z*scale+oz;
+  const backdrop=document.createElement('canvas');
+  backdrop.width=canvas.width;backdrop.height=canvas.height;
+  function line(g,pts,last){
+    g.beginPath();
+    for(const p of pts){
+      if(last && p.t>last.t)break;
+      if(p.cut)g.moveTo(X(p.x),Z(p.z));else g.lineTo(X(p.x),Z(p.z));
+    }
+    if(last)g.lineTo(X(last.x),Z(last.z));
+    g.stroke();
+  }
+  function baseMap(){
+    const g=backdrop.getContext('2d'),w=canvas.width,h=canvas.height;
+    let l=Infinity,r=-Infinity,a=Infinity,b=-Infinity;
+    function bound(x,z){l=Math.min(l,x);r=Math.max(r,x);a=Math.min(a,z);b=Math.max(b,z);}
+    for(const p of latest.points)bound(p.x,p.z);
+    if(latest.rival)for(const p of latest.rival.points)bound(p.x,p.z);
+    for(const [x,z] of corners(L.target.rect))bound(x,z);
+    scale=Math.min((w-132)/Math.max(6,r-l),(h-126)/Math.max(6,b-a));
+    ox=(w-scale*(l+r))*.5;oz=(h-scale*(a+b))*.5;
+    g.fillStyle='#0d1826';g.fillRect(0,0,w,h);
+    g.lineJoin=g.lineCap='round';
+    function obstacle(box,tint,stroke){
+      g.save();g.translate(X(box.cx),Z(box.cz));g.rotate(-box.rot);
+      const w=box.hw*scale,h=box.hl*scale;
+      g.fillStyle=tint;g.fillRect(-w,-h,2*w,2*h);
+      g.strokeStyle=stroke;g.lineWidth=2;g.strokeRect(-w,-h,2*w,2*h);
+      g.restore();
+    }
+    for(const o of L.solids)obstacle(o.r,'#334155','#4b5a6e');
+    for(const o of L.tire)obstacle(o.r,'#a46223','#d9a856');
+    obstacle(L.target.rect,'#14473e','#5debb1');
+    g.strokeStyle='#cefaff14';g.lineWidth=1;g.beginPath();
+    for(let j=0;j<w;j+=42){g.moveTo(j,0);g.lineTo(j,h);}
+    for(let j=0;j<h;j+=42){g.moveTo(0,j);g.lineTo(w,j);}g.stroke();
+    g.lineWidth=6;g.strokeStyle='#ecf5ff60';line(g,latest.points);
+    if(latest.rival){
+      g.setLineDash([12,9]);g.lineWidth=5;g.strokeStyle='#2deaf7';line(g,latest.rival.points);
+      g.setLineDash([]);
+    }
+    for(const p of [latest.points[0],latest.points.at(-1)]){
+      g.fillStyle='#e6edf6';g.beginPath();g.arc(X(p.x),Z(p.z),11,0,Math.PI*2);g.fill();
+      g.fillStyle='#122337';g.beginPath();g.arc(X(p.x),Z(p.z),6,0,Math.PI*2);g.fill();
+    }
+  }
+  function marker(p,color,size){
+    ctx.save();ctx.translate(X(p.x),Z(p.z));ctx.rotate(-p.h);ctx.scale(size,size);
+    ctx.strokeStyle='#031020';ctx.lineWidth=.2;ctx.fillStyle=color;
+    ctx.beginPath();ctx.moveTo(0,1.36);ctx.lineTo(.86,-.91);ctx.lineTo(0,-.58);ctx.lineTo(-.86,-.91);ctx.closePath();
+    ctx.stroke();ctx.fill();ctx.restore();
+  }
+  function draw(){
+    const p=pointAt(latest.points,timeline);
+    ctx.drawImage(backdrop,0,0);
+    ctx.strokeStyle='#ffd164';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=7;
+    line(ctx,latest.points,{...p,t:timeline});
+    if(latest.rival)marker(pointAt(latest.rival.points,timeline),'#2deaf7',17);
+    marker(p,p.brake?'#ff7183':'#ffd164',21);
+    slider.value=timeline;
+    $('paceTime').textContent=stamp(timeline)+' / '+stamp(latest.time);
+    $('paceSpeed').textContent=(p.brake?'煞車  ':p.v<-.03?'倒車  ':'')+Math.round(Math.abs(p.v)*3.6)+' km/h';
+  }
+  function play(on){
+    cancelAnimationFrame(raf);running=on;
+    $('pacePlay').textContent=on?'暫停':'播放';
+    if(!running)return;
+    if(timeline>=latest.time) timeline=0;
+    start=performance.now();
+    const frame=now=>{
+      timeline=Math.min(latest.time,timeline+Math.max(0,now-start)*.001*Number($('paceRate').value));start=now;
+      draw();if(timeline>=latest.time)play(false);else raf=requestAnimationFrame(frame);
+    };
+    raf=requestAnimationFrame(frame);
+  }
+  $('paceOpen').onclick=()=>{
+    if(!latest)return;
+    $('paceName').textContent=latest.title;
+    $('paceBest').textContent=latest.rival?'● 上一筆最佳 '+stamp(latest.rival.time):'';
+    slider.max=latest.time;timeline=0;
+    baseMap();draw();review.showModal();
+    play(!driverPrefs.motion);
+  };
+  slider.oninput=()=>{play(false);timeline=Number(slider.value);draw();};
+  $('pacePlay').onclick=()=>play(!running);
+  $('paceClose').onclick=()=>review.close();
+  review.onclose=()=>play(false);
+  review.addEventListener('keydown',e=>e.stopPropagation());
+  document.addEventListener('visibilitychange',()=>{if(review.open&&document.hidden)play(false);});
+  addEventListener('hashchange',()=>{if(review.open)review.close();});
+  function badge(parent,key){
+    const record=records.find(r=>r.key===key);
+    if(!record)return;
+    const tag=document.createElement('span');
+    tag.className='paceBadge';
+    tag.textContent='● 殘影 '+stamp(record.time);
+    tag.title=enabled?'挑戰自己的最佳路線':'已儲存最佳路線，殘影顯示已關閉';
+    parent.append(tag);
+  }
+  const current=()=>records.find(r=>r.key===(run?.key||latest?.key));
+  function resumeAt(t){
+    if(!latest)return;
+    const {key,title,points}=latest;
+    rival=latest.rival;
+    run={key,title,points:points.filter(p=>p.t<t),interval:.078,cut:false};
+    if(!run.points.length)run.points.push(sample(0));
+    capture(t,true);latest=null;replay.hidden=true;
+  }
+  return {resumeAt,begin,capture,finish,cancel,tick,hide,badge,
+    markCut(){if(run)run.cut=true;},
+    clear(){
+      store.set(storageKey,[]);records=read();
+      if(records.length)return;
+      hide();rival=null;if(latest)latest.rival=null;
+      document.querySelectorAll('.paceBadge').forEach(b=>b.remove());
+      document.querySelectorAll('[data-pace]').forEach(b=>delete b.dataset.pace);
+      if(latest)$('paceNote').textContent='僅供回放';
+    },
+    setEnabled(value){enabled=!!value;store.set('paceEnabled',enabled);if(!enabled)hide();},
+    setPhoto(value){photo=!!value;if(photo)hide();},
+    get reviewing(){return review.open;},
+    get available(){return !!current();},get enabled(){return enabled;},get count(){return records.length;},
+    get lastTime(){return current()?.time||0;},get active(){return !!visual;},get pose(){return visual;},
+    get totalKm(){return records.reduce((n,r)=>n+(Number(r.metres)||0),0)/1000;},
+    has(id){return records.some(r=>r.key===id || r.key.startsWith(id+':'));}
+  };
+})();
+
 let state = 'title', curLevel = 0, runT = 0, holdT = 0, ended = false, lastSuccess = false;
 let assisted = false, rewindsLeft = 2, failT = 0, bumped = 0, lastBumpT = 0;
 let practice = store.get('practice', false);
@@ -5545,6 +6252,8 @@ function plotMap() {
   }
   m.lineWidth=4/scale; m.strokeStyle=dir<0?'#52e7ff':'#fff';
   m.setLineDash([8/scale,7/scale]); m.stroke(); m.setLineDash([]);
+  const p=paceGhost.pose;
+  if(p)block(carRect(p.x,p.z,p.h),'#43def366','#45f2ff','#9bfaff');
   block(carRect(),'#f9fcff','#e9eeff','#151729');
 }
 function toggleMap(open) {
@@ -5566,6 +6275,7 @@ function renderLevels() {
     const n = starsOf(i); tot += n; const ok = unlocked(i);
     const b = document.createElement('button'); b.className = 'lv'; b.disabled = !ok;
     b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t"></span><span class="d"></span><span class="st"><b>${'★'.repeat(n)}</b>${'★'.repeat(3 - n)}</span>` + (ok ? `<span class="diff">${lv.diff}</span>` : '<span class="lock" title="通過上一關或在上一關失敗 3 次後解鎖">未解鎖</span>');
+    paceGhost.badge(b.querySelector('.n'),lv.id+':'+V.id);
     b.querySelector('.t').textContent = lv.name; b.querySelector('.d').textContent = lv.place;
     b.style.setProperty('--scene', 'url("' + artPath + 'stages/' + lv.id + '.webp")');
     if (records[lv.id]) b.querySelector('.d').textContent = '最佳 ' + recordTime(records[lv.id]);
@@ -5617,12 +6327,14 @@ function loadLevel(i) {
   if (L.drop && onTrip()) L.pickup = spec.target;
   L.target = spec.target; L.start = spec.start; L.cam = spec.cam;
   setLight(lv.light);
+  climate.step(0);
   if (!onDuty()) livingStreet.build(L,lv.id);
   setting(L,lv.id); setTarget(L,L.target);
   winUniform.value = lv.light === 'night' ? 1.1 : lv.light === 'sunset' ? 0.8 : 0.25;
   clearHint(); resetCar();
 }
 function resetCar() {
+  paceGhost.cancel();
   roadside.clear();
   const [x,z,h] = L.start;
   releaseControls();
@@ -5638,6 +6350,7 @@ function openIntro(i) {
   loadLevel(i); const lv = stages[i];
   $('inNo').textContent = onTrip() ? `${tripLabel()} · ${lv.place}` : `LEVEL ${i + 1} · ${lv.place}`; $('inName').textContent = lv.name; $('inDesc').textContent = lv.desc;
   $('inRules').innerHTML = ''; for (const r of [...lv.rules, `上限 ${fmtT(lv.time)}`, `目標 ${fmtT(lv.par)}`]) { const c = document.createElement('span'); c.className = 'chip' + (r.includes('失敗') ? ' red' : ''); c.textContent = r; $('inRules').append(c); }
+  paceGhost.badge($('inRules'),(onDaily()?'daily-'+lv.day:lv.id)+':'+V.id);
   $('inTips').innerHTML = ''; for (const t of lv.tips) { const li = document.createElement('li'); li.textContent = t; $('inTips').append(li); }
   const note = onDuty() ? '' : livingStreet.note(lv.id);
   if (note) { const li=document.createElement('li'); li.textContent=note; $('inTips').append(li); }
@@ -5678,6 +6391,7 @@ function beginDrive() {
   show(null); $('hud').hidden = false; $('touch').classList.add('on');
   confetti.visible = false;
   livingStreet.reset();roadside.clear();
+  paceGhost.begin((onDaily()?'daily-'+lv.day:lv.id)+':'+V.id,lv.name+' · '+V.name);
   $('hLv').textContent = onDaily() ? '每日' : onDuty() ? '勤務 ' + dutyNumber() : onTour() ? '環島 ' + stampNumber() : onTrip() ? '夜班 ' + portNumber(curLevel) : 'LV' + (curLevel + 1);
   $('hName').textContent = L.pickup ? (onTour() ? '接客  1/2' : '取貨  1/2') : lv.name;
   L.duty?.paint();
@@ -5692,8 +6406,9 @@ function pause(on) {
   if (on && state === 'play') {
     releaseControls(); state = 'pause'; show('pause'); $('pResume').focus();
     const ex = mode === 'exam';
+    $('pStudio').hidden=ex;
     $('pauseJob').hidden = $('pauseControls').hidden = ex;
-    $('pauseControls').textContent = (isTouch ? '點「鳴笛」可叫門。' : 'F 鳴笛、T 丟東西。') + '亂丟東西會收到警察罰單，每張加計 5 秒，倒帶不撤單。';
+    $('pauseControls').textContent = (isTouch ? '點「鳴笛」可叫門。' : club.label('KeyF')+' 鳴笛、'+club.label('KeyT')+' 丟東西。') + '亂丟東西會收到警察罰單，每張加計 5 秒，倒帶不撤單。';
     $('pauseFine').hidden = ex || !roadside.time();
     $('pauseFine').textContent = roadside.summary();
     if (onDaily()) {
@@ -5782,6 +6497,10 @@ function finish(success, reason) {
     dispatches[recordId] = entry;
     store.set(saveKey, dispatches);
   }
+  paceGhost.finish(runT,success && !practice && !assisted && !roadside.time());
+  $('clubMedal').hidden=true;
+  if(success && !practice)club.record({id:(onTrip()?saveKey:'normal')+'-'+lv.id,label:(onDaily()?'每日派車 · ':'')+lv.name,seconds:time,stars,penalty:roadside.time(),clean:!assisted && !roadside.time(),
+    perfect:Math.abs(u)<=.1 && !assisted,metric:'偏差 '+Math.round(Math.abs(u)*100)+' cm　換向 '+changes+' 次'});
   const canRewind = !success && reason !== '時間到' && rewindsLeft > 0 && history.length > 0;
   $('resRewind').hidden = !canRewind; if (canRewind) $('resRewind').firstElementChild.textContent = `倒帶 3 秒（剩 ${rewindsLeft} 次）`;
   $('resAssist').hidden = success ? (!assisted || practice) : !canRewind;
@@ -6016,6 +6735,7 @@ function rewind() {
   while (history.length && history[history.length - 1].t > snap.t) history.pop();
   releaseControls(); Object.assign(car, { ...stoppedDrive, x:snap.x, z:snap.z, h:snap.h, steer:snap.steer, steerTarget:snap.steer }); touchWheelDeg = snap.steer * WHEEL_LOCK;
   L.movers.forEach((m, i) => { m.t = snap.mv[i] ?? 0; m.update(0); });
+  paceGhost.resumeAt(snap.t);
   runT = snap.t; rewindsLeft--; assisted = true; ended = false; state = 'play'; holdT = 0; snapCam = true;
   show(null); $('hud').hidden = false; $('touch').classList.add('on'); toast('倒帶 3 秒'); updateHintBtn();
 }
@@ -6432,6 +7152,7 @@ function openStation(i) {
   L = newLevel(); L.groundY = null; L.grade = null;
   const spec = st.build(L); L.start = spec.start; L.cam = null;
   setLight('day');
+  climate.step(0);
   if (spec.target) { L.target = spec.target; setTarget(L, L.target); } else { L.target = { cx: 0, cz: 999, w: 1, l: 1, rot: 0, tol: 1 }; L.target.rect = Rect(0, 999, 0.5, 0.5); tgtMeshes.mesh = null; }
   if (st.id === 'signal') L.g.userData.lamps = L._lamps;
   setting(L,st.id); winUniform.value = 0.25;
@@ -6441,7 +7162,7 @@ function openStation(i) {
   $('inNo').textContent = `${X.full ? '完整模擬考' : '單項練習'} · 第 ${i + 1} / ${EXAM.length} 項`; $('inName').textContent = st.name; $('inDesc').textContent = st.desc;
   $('inRules').innerHTML = ''; for (const [p, r] of st.rules) { const c = document.createElement('span'); c.className = 'chip' + (p >= 32 ? ' red' : ''); c.textContent = p ? `−${p} ${r}` : r; $('inRules').append(c); }
   $('inTips').innerHTML = ''; for (const t of st.tips) { const li = document.createElement('li'); li.textContent = t; $('inTips').append(li); }
-  $('inVeh').textContent = `鍵盤：B 安全帶・Z/X 轉頭看左/右後方・Q/E 左/右方向燈・W 前進・S 倒車・空白鍵 煞車`;
+  $('inVeh').textContent = `鍵盤：B 安全帶・Z/X 轉頭看左/右後方・Q/E 左/右方向燈・${club.label('KeyW')} 前進・${club.label('KeyS')} 倒車・${club.label('Space')} 煞車`;
   $('inGo').disabled = false; $('inGo').style.opacity = ''; $('inGarage').hidden = true;
   $('inBack').firstElementChild.textContent = '考照選單';
   state = 'intro'; show('intro'); $('hud').hidden = true; $('touch').classList.remove('on'); $('inGo').focus();
@@ -6624,7 +7345,7 @@ function createShowroom() {
   scene.add(room); return room;
 }
 let showroom;
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reduceMotion = {get matches(){return driverPrefs.motion;}};
 function displayGarage(open) {
   if (open && !showroom) showroom = createShowroom();
   if (showroom) showroom.visible = open;
@@ -6760,7 +7481,7 @@ addEventListener('resize',()=>{fitView();snapCam=true;});
 // must never lower the quality of a new drive or affect the physics timestep.
 let sampledTime=0, sampledFrames=0;
 function adaptResolution(dt) {
-  if (economy===2) return;
+  if(economy===2 || driverPrefs.quality!=='auto')return;
   if (state!=='play' || searching || !$('coach').hidden || document.hidden) {
     sampledTime=sampledFrames=0;
     return;
@@ -6777,11 +7498,170 @@ function adaptResolution(dt) {
   }
   sampledTime=sampledFrames=0;
 }
+
+/* ---------- Road weather ---------- */
+const climate=(()=>{
+  const options=[['auto','依場景'],['clear','晴朗'],['rain','陣雨'],['fog','薄霧'],['cycle','晴雨交替']];
+  let choice=store.get('weather','auto');
+  if(!options.some(([k])=>k===choice)) choice='auto';
+  const liquid={value:0}, spray={value:0}, clock={value:0};
+  const roadTint={value:new THREE.Color()}, darkCloud=new THREE.Color(), overcast=new THREE.Color();
+  const fallCenter={value:new THREE.Vector3()};
+  const muted=matchMedia('(prefers-reduced-motion: reduce)');
+  let resetLight=false, photo=false, reduce=false, description=options.find(([id])=>choice===id)[1], phase=0, covered=0, current=null;
+  const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+
+  // One world-anchored cell of wind-driven rain. Repeating in world space
+  // prevents the rain from following a fast car through turns.
+  const random=mulberry32(240583);
+  const n=isTouch?1100:2400, drops=new Float32Array(n*6), phaseSeed=new Float32Array(n*4);
+  for(let i=0;i<n;i++){
+    const offset=[random(),random(),random()];
+    drops.set(offset,i*6);drops.set(offset,i*6+3);
+    const speed=random();phaseSeed.set([speed,0,speed,1],i*4);
+  }
+  const lines=new THREE.BufferGeometry();
+  lines.setAttribute('position',new THREE.BufferAttribute(drops,3));
+  lines.setAttribute('tail',new THREE.BufferAttribute(phaseSeed,2));
+  const rain=new THREE.LineSegments(lines,new THREE.ShaderMaterial({
+    uniforms:{fallCenter,rainTime:clock,spray},
+    transparent:true,depthWrite:false,
+    vertexShader:`uniform vec3 fallCenter;
+      uniform float rainTime,spray;
+      attribute vec2 tail;
+      varying float opacity;
+      void main(){
+        const vec3 span=vec3(26.,15.,26.);
+        vec3 velocity=vec3(2.7,-11.5-tail.x*4.,-.91);
+        vec3 p=mod(position*span+velocity*rainTime-fallCenter+span*.5,span)-span*.5;
+        float d=length(p.xz);
+        p+=fallCenter;
+        float distanceToEye=length(p-cameraPosition);
+        opacity=spray*(.26-.17*tail.y)*(.53+tail.x*.47)*smoothstep(1.35,2.7,distanceToEye)*(1.-smoothstep(9.,13.,d));
+        gl_Position=projectionMatrix*viewMatrix*vec4(p-velocity*(.022+tail.x*.013)*tail.y,1.);
+      }`,
+    fragmentShader:`varying float opacity;
+      void main(){gl_FragColor=vec4(.72,.89,1.,opacity);}`
+  }));
+  rain.frustumCulled=false;rain.renderOrder=9;rain.visible=false;scene.add(rain);
+
+  // The droplet pattern is attached to the windscreen. Angular distance
+  // behind each blade controls how much water can build up after its pass.
+  const glass=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({
+    uniforms:{rainTime:clock,spray},
+    side:THREE.DoubleSide,transparent:true,depthWrite:false,
+    vertexShader:`varying vec2 vGlass;
+      void main(){vGlass=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform float rainTime,spray;
+      varying vec2 vGlass;
+      vec2 hash(vec2 p){
+        vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
+        a+=dot(a,a.yzx+33.33);return fract((a.xx+a.yz)*a.zy);
+      }
+      vec2 wipe(vec2 p,float angle) {
+        float a=atan(p.y,p.x);
+        float rad=length(p);
+        vec2 dir=vec2(cos(angle),sin(angle));
+        float d=abs(dot(p,vec2(-dir.y,dir.x)));
+        float blade=1.-smoothstep(.008,.014,d);
+        float arm=1.-smoothstep(.004,.009,d);
+        float body=step(0.,dot(p,dir))*step(rad,.86)*mix(arm,blade,step(.26,rad));
+        float sweep=step(.18,rad)*step(rad,.88)*step(.036,a)*step(a,1.9);
+        float dry=sweep*(1.-smoothstep(.0,1.48,abs(a-angle)));
+        return vec2(body,dry);
+      }
+      void main(){
+        vec2 p=vGlass*vec2(2.55,1.);
+        float stroke=clamp((fract(rainTime*.625)-.14)/.86,0.,1.);
+        float angle=.06+.91*(1.-cos(stroke*6.283185));
+        vec2 blade=max(wipe(p-vec2(.52,-.055),angle),wipe(p-vec2(1.52,-.055),angle));
+        vec2 cell=p*36.;
+        vec2 seed=hash(floor(cell));
+        float life=fract(rainTime*(.28+seed.x*.32)+seed.y*5.);
+        vec2 local=fract(cell)-(.21+seed*.58)+vec2(0.,life*life*.09);
+        local.y*=1.-.35*life;
+        float r=length(local);
+        float size=.065+.142*seed.y*life;
+        float body=(1.-smoothstep(size*.68,size+.03,r))*smoothstep(0.,.29,life)*(1.-smoothstep(.68,1.,life));
+        float bright=smoothstep(-.42,.74,-local.y/size)*.72+.19;
+        float cover=smoothstep(.015,.086,vGlass.y)*(1.-smoothstep(.9,1.,vGlass.y));
+        float alpha=.49*cover*spray*body*(1.-blade.y)*smoothstep(.13,.46,seed.x);
+        vec3 col=vec3(.76,.93,1.)*bright;
+        gl_FragColor=vec4(mix(col,vec3(.012,.018,.026),blade.x),max(alpha,blade.x*.95));
+      }`
+  }));
+  glass.renderOrder=12;glass.visible=false;
+  glass.position.set(-.34,.07,.77);glass.scale.set(1.81,.557,1);
+  glass.rotation.y=Math.PI;cockpit.cabin.add(glass);
+
+  function step(dt=0){
+    const quiet=reduce || muted.matches;
+    const inCabin=cockpit.cabin.visible;
+    const running=state==='play' && !searching && $('coach').hidden,key=L,period=74;
+    const disabled=mode==='exam' ? '場考固定天候' : showroom?.visible ? '室內車庫' :
+      lightKey==='indoor' ? '室內無雨' : '';
+    const nativeRain=!!L?.coastalRain;
+    if(key!==current){current=key;phase=0;}
+    if(!photo && running)phase=(phase+dt)%period;
+    if(!photo && !quiet) clock.value+=dt;
+    const dynamic=choice==='cycle', timer=phase/period;
+    const shower=smooth((timer-.12)/.13)*(1-smooth((timer-.52)/.17));
+    const mist=smooth((timer-.49)/.17)*(1-smooth((timer-.84)/.15));
+    const moisture=smooth((timer-.14)/.17)*(1-smooth((timer-.62)/.36));
+    const intensity=disabled ? 0 : dynamic ? shower : choice==='rain' || choice==='auto' && nativeRain ? 1 : 0;
+    const haze=disabled ? 0 : dynamic ? mist : choice==='fog' ? 1 : 0;
+    const cloud=clamp(intensity*.89+haze*.73,0,1);
+    liquid.value=disabled ? 0 : dynamic ? moisture : intensity;
+    const label=intensity>.18 ? '陣雨' : haze>.18 ? '薄霧' : liquid.value>.1 ? '雨後' : '晴朗';
+    description=disabled || (dynamic?'交替 · ':'')+label+(covered>.55 && intensity>.2?' · 隧道內':'');
+    spray.value=intensity*(1-covered);
+    if(cloud>0 || resetLight){
+      resetLight=cloud>0;
+      const T=LIGHTS[lightKey],night=lightKey==='night';
+      const near=night?14:23,far=night?90:125,beamPower=night||lightKey==='indoor'?46:0;
+      const fog=scene.fog, over=overcast.set(night ? '#485c78' : '#b0c0cb');
+      darkCloud.set(night?'#1e2c43':'#747e8d');
+      fog.near=lerp(near,6,cloud);
+      fog.far=lerp(far,lerp(82,49,haze),Math.min(1,cloud*1.46));
+      fog.color.set(T.fog).lerp(over,cloud);
+      sun.color.set(T.sun).lerp(over,cloud*.81);
+      sun.intensity=T.sunI*(1-cloud*.77);
+      hemi.color.set(T.hs).lerp(over,cloud*.81);
+      hemi.groundColor.set(T.hg).lerp(darkCloud,cloud*.67);
+      hemi.intensity=T.hI*(1+cloud*(night ? 0.15:.56));
+      headSpot.intensity=Math.max(beamPower,cloud*25);
+      roadTint.value.copy(fog.color).multiplyScalar(night ? 0.22:.48);
+      horizon.high.value.set(T.high).lerp(darkCloud,cloud);
+      horizon.low.value.set(T.low).lerp(fog.color,Math.min(1,cloud*1.42));
+      horizon.weather.value=night?0:(1-cloud)*(1-cloud);
+    }
+    rain.visible=!quiet && spray.value>.015;
+    glass.visible=rain.visible && !photo && inCabin;
+    fallCenter.value.copy(camera.position);
+  }
+  return {options,step,liquid,clock,roadTint,
+    get mode(){return choice;},
+    get status(){return description;},
+    get wet(){return liquid.value;},
+    get rain(){return spray.value;},
+    get grip(){return 1-.15*liquid.value*(1-.88*covered);},
+    setMode(next){
+      if(!options.some(([k])=>k===next))return;
+      if(choice!==next)phase=0;
+      choice=next;store.set('weather',choice);step(0);
+    },
+    setReduced(v){reduce=!!v;step(0);},
+    setPhoto(v){photo=!!v;step(0);}
+  };
+})();
+
 const clock = new THREE.Clock();
 const eul = new THREE.Euler(0, 0, 0, 'YXZ');
 function frame() {
   requestAnimationFrame(frame);
-  const dt = clamp(clock.getDelta(), .0001, .08);
+  const raw=clock.getDelta(), dt=clamp(raw,.0001,.08);
+  if(club.active){club.renderFrame();return;}
+  club.frameTime(raw);
   adaptResolution(dt);
   audio.sync();
   // The title mural is opaque. No need to run the 3D passes behind it.
@@ -6807,6 +7687,7 @@ function frame() {
         bumped++; lastBumpT=performance.now(); toast(hit+'！'); audio.crash(); shakeT=.35;
       }
     }
+    if(!ended && !practice)club.tick(dt,car.v);
     if (!ended) { runT += dt; roadside.step(dt); evaluate(dt); }
     updateSensors(); paintSensors();
     const tl = stages[curLevel].time - scoredTime();
@@ -6837,6 +7718,8 @@ function frame() {
   updateConfetti(dt);
   if (tgtMeshes.mesh) tgtMeshes.mesh.material.opacity = reduceMotion.matches ? 1 : .94+.06*Math.sin(performance.now()/320);
   if (L) updateCamera(dt);
+  if(state==='play'&&mode==='game'){paceGhost.capture(runT);paceGhost.tick(runT);}
+  else if(state!=='pause')paceGhost.hide();
   if (state === 'play' && mode === 'game') { positionGoal(); plotMap(); }
   else $('waypoint').hidden = true;
   // Keep the driver camera and the overhead view free of bodywork and roofs.
@@ -6851,6 +7734,7 @@ function frame() {
   brakeSpill.position.set(car.x-s*(V.hl+.62),gy+.48,car.z-c*(V.hl+.62));
   sun.position.set(car.x + sunDir.x * 120, Math.max(0.2, sunDir.y) * 120, car.z + sunDir.z * 120); sun.target.position.set(car.x, 0, car.z);
   sky.position.copy(camera.position);
+  climate.step(state==='pause' ? 0 : dt);
   if (cockpit.cabin.visible) cockpit.reflect();
   renderReflections();
   composer.render();
@@ -6858,7 +7742,124 @@ function frame() {
   // rear-camera picture-in-picture
   if (state==='play' && !$('pip').hidden) renderRear();
 }
+// The centre borrows the active WebGL scene while simulation time is frozen.
+const club=(()=>{
+  let snapshot;
+  // Older saves gave practice passes one star. Preserve those, and
+  // distinguish new official finishes using the driver's journal.
+  if(store.get('priorWins',null)===null){
+    const prior=['stars2','daily','harbor','tour','district'].some(k=>
+      Object.values(store.get(k,{})||{}).some(r=>Number(r?.stars??r)>0));
+    store.set('priorWins',prior);
+  }
+  const otherProgress=()=>{
+    try{
+      const records=JSON.parse(localStorage.getItem('formosa.trips')||'{}');
+      return Object.values(records).some(row=>Number(row?.stars??row)>0);
+    }catch{return false;}
+  };
+  function studio(open){
+    const root=player.root;
+    if(open){
+      snapshot={
+        eye:camera.position.clone(),rot:camera.quaternion.clone(),near:camera.near,fov:camera.fov,
+        layers:camera.layers.mask,show:camera.visible,visible:root.visible,sky:sky.position.clone(),
+        pos:root.position.clone(),rotation:root.quaternion.clone()
+      };
+      camera.visible=false;
+      root.visible=true;
+      snapshot.room=state==='title'||state==='garage'||state==='levels';
+      if(snapshot.room)displayGarage(true);
+      snapshot.interior=cockpit.cabin.visible;cockpit.cabin.visible=false;
+      snapshot.roofs=L?.overhead?.map(roof=>roof.visible);
+      snapshot.goal=L?.goal?.visible;if(L?.goal)L.goal.visible=false;
+      root.position.set(car.x,snapshot.room?0:(L?.groundY?.(car.x,car.z)||0),car.z);
+      root.rotation.set(snapshot.room?0:-Math.atan(L?.grade?.(car.x,car.z,car.h)||0),car.h,0,'YXZ');
+      sun.position.set(car.x+sunDir.x*120,Math.max(.2,sunDir.y)*120,car.z+sunDir.z*120);
+      sun.target.position.set(car.x,0,car.z);
+    }else{
+      root.visible=snapshot.visible;root.position.copy(snapshot.pos);root.quaternion.copy(snapshot.rotation);
+      camera.position.copy(snapshot.eye);camera.quaternion.copy(snapshot.rot);
+      camera.fov=snapshot.fov;camera.near=snapshot.near;camera.visible=snapshot.show;
+      camera.layers.mask=snapshot.layers;
+      camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+      sky.position.copy(snapshot.sky);
+      if(snapshot.room)displayGarage(state==='garage');
+      cockpit.cabin.visible=snapshot.interior;
+      if(L?.goal)L.goal.visible=snapshot.goal;
+      snapshot.roofs?.forEach((visible,i)=>L.overhead[i].visible=visible);
+      snapshot=null;
+    }
+  }
+  return window.createDriverClub({
+    drive:false,store,pace:paceGhost,atelier,climate,pref:driverPrefs,canvas:$('gl'),camera,
+    studio,
+    draw(){
+      sky.position.copy(camera.position);
+      climate.step(0);
+      for(const roof of L?.overhead||[])roof.visible=camera.position.y<(L.ceiling??4);
+      if(!snapshot.room)renderReflections();
+      composer.render();reflectAmount.value=0;
+    },
+    target:()=>player.root.position,
+    sound(on){ if(on!=null) audio.setOn(on);return audio.on; },
+    refresh(key){
+      if(audio.ready) audio.master.gain.setTargetAtTime(audio.audible ? .64*driverPrefs.volume/100:0,audio.ctx.currentTime,.014);
+      if(key==='quality'||key==='init'){
+        economy=driverPrefs.quality==='low'?2:0;
+        sampledTime=sampledFrames=0;
+        bloom.enabled=highQuality&&economy!==2;
+        composer.renderTarget2.samples=economy===2?0:Math.min(Math.max(0,...samples),isTouch?2:4);
+        fitView();
+      }
+    },
+    reserved:['KeyB','KeyP','KeyR','KeyQ','KeyE','KeyH','KeyM','KeyZ','KeyX','KeyO','KeyK'],
+    model:()=>V.name+' · '+(V.en||V.id.toUpperCase()),
+    place:()=>snapshot.room?'停好停滿 · 車庫':stages[curLevel]?.name||'PARK FORMOSA',
+    size:()=>Math.max(6.8,V.hl*3.23), eye:()=>V.hw*.91, yaw:()=>car.h,
+    exam:()=>mode==='exam',
+    allowed:()=>player && ['title','garage','play','pause','result','intro','levels'].includes(state) && $('coach').hidden,
+    enter(){
+      const prior=state;
+      if(state==='play')pause(true);else releaseControls();
+      audio.sync();
+      return prior;
+    },
+    leave(prior,heldButtons){
+      releaseControls();waitForPadRelease=!!heldButtons;
+      if(prior==='play'&&state==='pause'&&!document.hidden)pause(false);
+      snapCam=true;clock.getDelta();
+    },
+    progress(visits){
+      const times=[],personal=store.get('best2',{})||{};
+      for(const [i,l] of LEVELS.entries())times.push({name:l.name,stars:starsOf(i),best:personal[l.id]});
+      for(const [list,key] of [[PORT,'harbor'],[TOUR,'tour'],[DISTRICT,'district']]){
+        const rows=store.get(key,{})||{};
+        for(const l of list){
+          const r=rows[l.id];
+          times.push({name:l.name,stars:r?.stars||0,best:r?.best});
+        }
+      }
+      const daily=Object.entries(store.get('daily',{})||{}).filter(([,r])=>r?.stars>0);
+      const stars=times.reduce((a,b)=>a+b.stars,0)+daily.reduce((n,[,r])=>n+r.stars,0);
+      for(const [day,r] of daily.sort((a,b)=>b[0]-a[0]).slice(0,7)){
+        const date=new Date(Number(day)*86400000);
+        if(Number.isFinite(date.getTime()))times.push({
+          name:'每日派車 · '+date.toISOString().slice(0,10),stars:r.stars,best:r.best
+        });
+      }
+      const wins=visits || +store.get('priorWins',false);
+      return {times,wins,stars,jobs:jobTotal(),
+        tour:TOUR.filter(t=>tourSave()[t.id]?.stars).length,both:wins>0&&otherProgress()};
+    }
+
+  });
+})();
+
+
 if (location.hash === '#dev') window.dev = {
+  club,atelier,climate,
+  paceGhost,
   car, LEVELS, PORT, TOUR, DISTRICT, VEH, startLevel, loadLevel, mountVehicle, hit: () => hitCheck(), goal: () => goalAt(car.x, car.z, car.h),
   place(x, z, h) { Object.assign(car, { x, z, h, v: 0 }); }, finish: () => finish(true), get state() { return state; }, get L() { return L; },
   setCam: m => { camMode = m; snapCam = true; },

@@ -45,7 +45,8 @@ def game_page(slug, game):
         ],
     }
     source = (ROOT / game['source']).read_text(encoding='utf8')
-    # Keep the standalone files runnable. Only replace their short title for Pages.
+    # The two source games can also be opened from the project root.
+    source = source.replace('"site/assets/driver-club.', '"../assets/driver-club.')
     head, body = source.split('</title>', 1)[1].split('</style>', 1)
     return f'''<!doctype html>
 <html lang="zh-Hant-TW">

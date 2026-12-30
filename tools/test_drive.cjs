@@ -8,7 +8,7 @@ const { chromium } = require('playwright-core');
 const root = path.resolve(__dirname, '..');
 const source = path.join(root, process.argv.includes('--built') ? '_site/drive/index.html' : 'drive.html');
 const three = path.resolve(path.dirname(require.resolve('three')), '..');
-const doc = fs.readFileSync(source, 'utf8');
+const doc = fs.readFileSync(source, 'utf8').replaceAll('"site/assets/driver-club.', '"../assets/driver-club.');
 const meta = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
 const errors = [];
 
@@ -25,7 +25,7 @@ async function setup(b,{width,height,mobile,init}) {
     if(u.hostname==='cdn.jsdelivr.net' && u.pathname.startsWith(modules)) return route.fulfill({
       path:path.join(three,u.pathname.slice(modules.length)),headers:{'Access-Control-Allow-Origin':'*'}
     });
-    if(u.hostname==='localhost' && u.pathname.startsWith('/assets/')) return route.fulfill({path:path.join(root,'site',u.pathname)});
+    if(u.hostname==='localhost' && u.pathname.startsWith('/assets/')) return route.fulfill({path:path.join(root,process.argv.includes('--built')?'_site':'site',u.pathname)});
     return route.fulfill({body:'',contentType:'text/css'});
   });
   await p.addInitScript(()=>localStorage.setItem('formosa.tutDone','true'));
@@ -294,6 +294,7 @@ const play=async ({speed,seconds})=>{
 async function tours(p){
   await p.keyboard.press('j');
   const ids=['pacific','postcard','express','line','apex','loop'];
+  let firstClean=-1;
   assert.equal(await p.locator('#paths button').count(),ids.length);
   for(let i=0;i<ids.length;i++){
     await p.locator('#paths button').nth(i).click();
@@ -305,12 +306,30 @@ async function tours(p){
     assert.equal(saved.splits.length,[5,3,3,7,5,24][i]);
     assert(saved.stars>=1 && saved.stars<=3);
     assert.equal(saved.splits.at(-1),saved.time);
+    const [charge,ghostTime]=await p.evaluate(()=>[dev.trip.charge,dev.paceGhost.lastTime]);
+    assert.equal(ghostTime,charge ? 0 : saved.time,ids[i]+' clean ghost');
+    if(!charge && firstClean<0){
+      firstClean=i;
+      await p.locator('#paceOpen').click();
+      await p.locator('#paceRate').selectOption('2');
+      await p.locator('#paceSeek').press('End');
+      assert.equal(await p.locator('#pacePlay').textContent(),'播放');
+      assert.equal(Number(await p.locator('#paceSeek').getAttribute('max')),saved.time);
+      await p.locator('#paceClose').click();
+    }
     log(ids[i],{time:saved.time,stars:saved.stars,metres:r.dist,offRoad:r.offRoad,impacts:r.impact});
   }
   await p.reload();await p.waitForFunction(()=>!!window.dev);
   await p.locator('#titleRoutes').click();
   assert.equal(await p.locator('#paths button b').count(),ids.length);
   assert.deepEqual(await p.evaluate(()=>Object.keys(JSON.parse(localStorage['formosa.trips']))),ids);
+  assert(firstClean>=0,'Expected at least one penalty-free route');
+  await p.locator('#paths button').nth(firstClean).click();
+  await p.locator('#routeName .paceBadge').waitFor();
+  await p.locator('#depart').click();
+  await p.keyboard.down('w');await wait(p,()=>dev.car.speed>7);await p.keyboard.up('w');
+  await wait(p,()=>dev.paceGhost.active);
+  log('Trip replay and restored ghost',{route:ids[firstClean]});
 }
 
 async function main(){
@@ -332,4 +351,5 @@ async function main(){
   }
  }finally{await browser.close();}
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={setup,errors};
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
